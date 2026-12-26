@@ -12,7 +12,8 @@ Group=whisper
 #Environment=HTTPS_PROXY=http://asr-server.example.com:3128
 #Environment=FTP_PROXY=http://asr-server.example.com:3128
 #Environment=NO_PROXY=localhost,127.0.0.1,::1,100.64.32.5,asr-server.example.com,.example.com
-Environment=CUDA_VISIBLE_DEVICES=1
+# Výchozí GPU je 0; hodnotu lze přepsat v /opt/whisper/.env.
+Environment=CUDA_VISIBLE_DEVICES=0
 
 # volitelně: instance-aware env
 Environment=WORKER_ID=%i

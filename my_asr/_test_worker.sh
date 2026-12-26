@@ -19,10 +19,8 @@ source "$PY_ENV_NAME/bin/activate"
 
   start=$(date +%s)
 
-    # selektivní GPU výběr
-    # na whisperu 0: RTX 4000 Ada 20GB, 1: RTX 5060 Ti 16GB
-    # Rucne nastav GPU; hodnota muze byt index nebo UUID.
-    export CUDA_VISIBLE_DEVICES=1
+    # Výchozí GPU je 0; hodnotu lze přepsat proměnnou CUDA_VISIBLE_DEVICES.
+    export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
     #pip install --upgrade pip
 

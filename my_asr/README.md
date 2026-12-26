@@ -114,6 +114,8 @@ selže, úloha skončí chybou; přepis se tiše nenahrazuje výstupem ASR model
 
 Worker se spouští jednotkou `deploy/whisper-worker@.service`. Po instalaci je jednotka na serveru typicky v `/etc/systemd/system/whisper-worker@.service` a instance workeru se spouští například jako `whisper-worker@1.service`.
 
+Výchozí grafická karta má index `0`. U nasazené služby lze `CUDA_VISIBLE_DEVICES` přepsat v `deploy/.env-prod`; při nasazení se tento soubor kopíruje do `/opt/whisper/.env`, který načítá systemd jednotka. Skript `_test_worker.sh` používá také výchozí index `0`; přepsat ho lze například příkazem `CUDA_VISIBLE_DEVICES=1 ./_test_worker.sh`.
+
 ### Proxy
 
 Pokud síť vyžaduje HTTP proxy, nastavuje se přímo v systemd šabloně pomocí `HTTP_PROXY`, `HTTPS_PROXY`, případně `FTP_PROXY` a `NO_PROXY`. Pokud proxy není potřebná nebo přestane fungovat, je nutné tyto řádky odstranit nebo zakomentovat. Jinak worker může při startu selhat na `ProxyError` při načítání modelu z Hugging Face.
