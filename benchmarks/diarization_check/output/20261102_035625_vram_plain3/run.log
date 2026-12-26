@@ -1,0 +1,802 @@
+MODE=plain
+Restart workerů (čistý stav VRAM): whisper-worker@1.service
+Čekám 180 s na načtení modelů...
+784985 whisper-worker@1.service
+Klidový stav 60 s...
+Spouštím plný běh bez diarizace (asr_eval, local_starnet_asr_api)...
+[starnet_asr_api] job=e4bf9fa6-f1f0-4a72-916e-83b7bfac4b68 status=queued eta=83.0s
+[starnet_asr_api] job=e4bf9fa6-f1f0-4a72-916e-83b7bfac4b68 status=processing
+[starnet_asr_api] job=e4bf9fa6-f1f0-4a72-916e-83b7bfac4b68 status=completed processing=32.26s
+call_001: WER=0.2383, CER=0.1546, MER=0.2337, RTFx=2.57, coverage=1.00
+[starnet_asr_api] job=22cc9543-156e-4cea-b93c-1e5c37c09c78 status=queued eta=76.0s
+[starnet_asr_api] job=22cc9543-156e-4cea-b93c-1e5c37c09c78 status=processing
+[starnet_asr_api] job=22cc9543-156e-4cea-b93c-1e5c37c09c78 status=completed processing=24.96s
+call_002: WER=0.3086, CER=0.1625, MER=0.3051, RTFx=3.08, coverage=1.00
+[starnet_asr_api] job=bc53c904-f12e-471c-9987-c9cb35537423 status=queued eta=21.0s
+[starnet_asr_api] job=bc53c904-f12e-471c-9987-c9cb35537423 status=processing
+[starnet_asr_api] job=bc53c904-f12e-471c-9987-c9cb35537423 status=completed processing=9.94s
+call_003: WER=0.5000, CER=0.5000, MER=0.4894, RTFx=2.19, coverage=1.00
+[starnet_asr_api] job=765103b0-103e-402a-bc47-3943d21ef25f status=queued eta=116.0s
+[starnet_asr_api] job=765103b0-103e-402a-bc47-3943d21ef25f status=processing
+[starnet_asr_api] job=765103b0-103e-402a-bc47-3943d21ef25f status=completed processing=33.76s
+call_004: WER=0.2271, CER=0.1314, MER=0.2235, RTFx=3.45, coverage=1.00
+[starnet_asr_api] job=ba7d783e-5552-4e43-bde6-2f524bcd7233 status=queued eta=24.0s
+[starnet_asr_api] job=ba7d783e-5552-4e43-bde6-2f524bcd7233 status=processing
+[starnet_asr_api] job=ba7d783e-5552-4e43-bde6-2f524bcd7233 status=completed processing=11.28s
+call_005: WER=0.2727, CER=0.1201, MER=0.2727, RTFx=2.15, coverage=1.00
+[starnet_asr_api] job=e21ec375-01a0-4bad-b0ce-7e96d0bfbee9 status=queued eta=40.0s
+[starnet_asr_api] job=e21ec375-01a0-4bad-b0ce-7e96d0bfbee9 status=processing
+[starnet_asr_api] job=e21ec375-01a0-4bad-b0ce-7e96d0bfbee9 status=completed processing=17.43s
+call_006: WER=0.3370, CER=0.2408, MER=0.3333, RTFx=2.33, coverage=1.00
+[starnet_asr_api] job=b0be62b1-e6da-43cb-be36-491b81a9ef45 status=queued eta=55.0s
+[starnet_asr_api] job=b0be62b1-e6da-43cb-be36-491b81a9ef45 status=processing
+[starnet_asr_api] job=b0be62b1-e6da-43cb-be36-491b81a9ef45 status=completed processing=21.78s
+call_007: WER=0.3500, CER=0.2810, MER=0.3475, RTFx=2.54, coverage=1.00
+[starnet_asr_api] job=f0b5a5db-b47c-41a5-a663-30abb968ca49 status=queued eta=57.0s
+[starnet_asr_api] job=f0b5a5db-b47c-41a5-a663-30abb968ca49 status=processing
+[starnet_asr_api] job=f0b5a5db-b47c-41a5-a663-30abb968ca49 status=completed processing=24.68s
+call_008: WER=0.3197, CER=0.2351, MER=0.3171, RTFx=2.32, coverage=1.00
+[starnet_asr_api] job=05151137-1170-4aa8-b549-1a75d0ffce0c status=queued eta=76.0s
+[starnet_asr_api] job=05151137-1170-4aa8-b549-1a75d0ffce0c status=processing
+[starnet_asr_api] job=05151137-1170-4aa8-b549-1a75d0ffce0c status=completed processing=32.12s
+call_009: WER=0.1607, CER=0.0606, MER=0.1579, RTFx=2.38, coverage=1.00
+[starnet_asr_api] job=95ea90ae-bf95-4b07-b106-fab85679edfa status=queued eta=74.0s
+[starnet_asr_api] job=95ea90ae-bf95-4b07-b106-fab85679edfa status=processing
+[starnet_asr_api] job=95ea90ae-bf95-4b07-b106-fab85679edfa status=completed processing=30.34s
+call_010: WER=0.1845, CER=0.0784, MER=0.1845, RTFx=2.45, coverage=1.00
+[progress] sample 10/? | elapsed 00:04:32 | avg 27.2s
+[starnet_asr_api] job=9442eacf-f9ae-4470-a314-d24a662b23e0 status=queued eta=223.0s
+[starnet_asr_api] job=9442eacf-f9ae-4470-a314-d24a662b23e0 status=processing
+[starnet_asr_api] job=9442eacf-f9ae-4470-a314-d24a662b23e0 status=completed processing=67.97s
+call_011: WER=0.1929, CER=0.1195, MER=0.1921, RTFx=3.29, coverage=1.00
+[starnet_asr_api] job=019bb298-a244-4a7a-8153-82548b44b923 status=queued eta=64.0s
+[starnet_asr_api] job=019bb298-a244-4a7a-8153-82548b44b923 status=processing
+[starnet_asr_api] job=019bb298-a244-4a7a-8153-82548b44b923 status=completed processing=17.03s
+call_012: WER=0.3313, CER=0.2506, MER=0.3313, RTFx=3.81, coverage=1.00
+[starnet_asr_api] job=cbf3329c-f34c-4ec8-b85a-ec2f3f86d88b status=queued eta=359.0s
+[starnet_asr_api] job=cbf3329c-f34c-4ec8-b85a-ec2f3f86d88b status=processing
+[starnet_asr_api] job=cbf3329c-f34c-4ec8-b85a-ec2f3f86d88b status=completed processing=93.41s
+call_013: WER=0.2517, CER=0.1603, MER=0.2494, RTFx=3.85, coverage=1.00
+[starnet_asr_api] job=402124c0-7878-40f6-9e4a-32c287adcd2c status=queued eta=109.0s
+[starnet_asr_api] job=402124c0-7878-40f6-9e4a-32c287adcd2c status=processing
+[starnet_asr_api] job=402124c0-7878-40f6-9e4a-32c287adcd2c status=completed processing=31.09s
+call_014: WER=0.2500, CER=0.1508, MER=0.2500, RTFx=3.53, coverage=1.00
+[starnet_asr_api] job=251bdd0f-2cba-4b9f-bcbc-428f26c0bffd status=queued eta=95.0s
+[starnet_asr_api] job=251bdd0f-2cba-4b9f-bcbc-428f26c0bffd status=processing
+[starnet_asr_api] job=251bdd0f-2cba-4b9f-bcbc-428f26c0bffd status=completed processing=24.75s
+call_015: WER=0.3307, CER=0.1416, MER=0.3256, RTFx=3.85, coverage=1.00
+[starnet_asr_api] job=db88a0a0-016c-4ff8-9c28-9a49b80a7bfa status=queued eta=108.0s
+[starnet_asr_api] job=db88a0a0-016c-4ff8-9c28-9a49b80a7bfa status=processing
+[starnet_asr_api] job=db88a0a0-016c-4ff8-9c28-9a49b80a7bfa status=completed processing=33.64s
+call_016: WER=0.1986, CER=0.1259, MER=0.1971, RTFx=3.22, coverage=1.00
+[starnet_asr_api] job=afb7b2a8-4973-4ed6-842b-f1c19ca9975a status=queued eta=65.0s
+[starnet_asr_api] job=afb7b2a8-4973-4ed6-842b-f1c19ca9975a status=processing
+[starnet_asr_api] job=afb7b2a8-4973-4ed6-842b-f1c19ca9975a status=completed processing=24.88s
+call_017: WER=0.1827, CER=0.0975, MER=0.1782, RTFx=2.63, coverage=1.00
+[starnet_asr_api] job=a30cd265-f14a-46e9-b67f-e8cb80f95c08 status=queued eta=80.0s
+[starnet_asr_api] job=a30cd265-f14a-46e9-b67f-e8cb80f95c08 status=processing
+[starnet_asr_api] job=a30cd265-f14a-46e9-b67f-e8cb80f95c08 status=completed processing=26.40s
+call_018: WER=0.4071, CER=0.3049, MER=0.4043, RTFx=3.06, coverage=1.00
+[starnet_asr_api] job=87c10e34-4c2e-4219-95ef-8e66df7ced5f status=queued eta=88.0s
+[starnet_asr_api] job=87c10e34-4c2e-4219-95ef-8e66df7ced5f status=processing
+[starnet_asr_api] job=87c10e34-4c2e-4219-95ef-8e66df7ced5f status=completed processing=32.98s
+call_019: WER=0.2500, CER=0.1220, MER=0.2411, RTFx=2.70, coverage=1.00
+[starnet_asr_api] job=e5e86fc4-d593-41ba-adaf-f4bda8ea7103 status=queued eta=435.0s
+[starnet_asr_api] job=e5e86fc4-d593-41ba-adaf-f4bda8ea7103 status=processing
+[starnet_asr_api] job=e5e86fc4-d593-41ba-adaf-f4bda8ea7103 status=completed processing=107.50s
+call_020: WER=0.3018, CER=0.1921, MER=0.2975, RTFx=4.05, coverage=1.00
+[progress] sample 20/? | elapsed 00:12:34 | avg 37.7s
+[starnet_asr_api] job=2e179231-29b8-42f6-b60f-e7c217128609 status=queued eta=355.0s
+[starnet_asr_api] job=2e179231-29b8-42f6-b60f-e7c217128609 status=processing
+[starnet_asr_api] job=2e179231-29b8-42f6-b60f-e7c217128609 status=completed processing=96.64s
+call_021: WER=0.2573, CER=0.1557, MER=0.2542, RTFx=3.67, coverage=1.00
+[starnet_asr_api] job=be5b73b6-4c03-4c5a-81cd-db724157c298 status=queued eta=160.0s
+[starnet_asr_api] job=be5b73b6-4c03-4c5a-81cd-db724157c298 status=processing
+[starnet_asr_api] job=be5b73b6-4c03-4c5a-81cd-db724157c298 status=completed processing=25.47s
+call_022: WER=0.2313, CER=0.1233, MER=0.2230, RTFx=6.29, coverage=1.00
+[starnet_asr_api] job=bd8b1385-6fb4-45a4-a24a-ce6b144f8c6d status=queued eta=69.0s
+[starnet_asr_api] job=bd8b1385-6fb4-45a4-a24a-ce6b144f8c6d status=processing
+[starnet_asr_api] job=bd8b1385-6fb4-45a4-a24a-ce6b144f8c6d status=completed processing=23.19s
+call_023: WER=0.3571, CER=0.2352, MER=0.3555, RTFx=2.99, coverage=1.00
+[starnet_asr_api] job=e9a666bf-e93d-4541-b06f-ccdf811ee301 status=queued eta=27.0s
+[starnet_asr_api] job=e9a666bf-e93d-4541-b06f-ccdf811ee301 status=processing
+[starnet_asr_api] job=e9a666bf-e93d-4541-b06f-ccdf811ee301 status=completed processing=13.63s
+call_024: WER=0.2923, CER=0.1838, MER=0.2879, RTFx=2.02, coverage=1.00
+[starnet_asr_api] job=929e784f-b771-413a-8c99-ab6f250a8c71 status=queued eta=63.0s
+[starnet_asr_api] job=929e784f-b771-413a-8c99-ab6f250a8c71 status=processing
+[starnet_asr_api] job=929e784f-b771-413a-8c99-ab6f250a8c71 status=completed processing=22.56s
+call_025: WER=0.2733, CER=0.1678, MER=0.2699, RTFx=2.81, coverage=1.00
+[starnet_asr_api] job=eb68aaae-7622-4b5b-82fb-1cf7b6d560c9 status=queued eta=126.0s
+[starnet_asr_api] job=eb68aaae-7622-4b5b-82fb-1cf7b6d560c9 status=processing
+[starnet_asr_api] job=eb68aaae-7622-4b5b-82fb-1cf7b6d560c9 status=completed processing=47.28s
+call_026: WER=0.2684, CER=0.1583, MER=0.2653, RTFx=2.68, coverage=1.00
+[starnet_asr_api] job=eb71ad9d-d345-4b62-b708-53f862e225f0 status=queued eta=64.0s
+[starnet_asr_api] job=eb71ad9d-d345-4b62-b708-53f862e225f0 status=processing
+[starnet_asr_api] job=eb71ad9d-d345-4b62-b708-53f862e225f0 status=completed processing=30.75s
+call_027: WER=0.2349, CER=0.1364, MER=0.2349, RTFx=2.09, coverage=1.00
+[starnet_asr_api] job=eeeb4399-15ad-466e-960c-06875115e2bd status=queued eta=179.0s
+[starnet_asr_api] job=eeeb4399-15ad-466e-960c-06875115e2bd status=processing
+[starnet_asr_api] job=eeeb4399-15ad-466e-960c-06875115e2bd status=completed processing=59.33s
+call_028: WER=0.2455, CER=0.1746, MER=0.2442, RTFx=3.03, coverage=1.00
+[starnet_asr_api] job=e62debf4-e1ef-400d-8d36-e46d6026e2a9 status=queued eta=43.0s
+[starnet_asr_api] job=e62debf4-e1ef-400d-8d36-e46d6026e2a9 status=processing
+[starnet_asr_api] job=e62debf4-e1ef-400d-8d36-e46d6026e2a9 status=completed processing=21.18s
+call_029: WER=0.2321, CER=0.1700, MER=0.2321, RTFx=2.07, coverage=1.00
+[starnet_asr_api] job=5fc1e2bf-f9fd-44ba-960c-1d08516f62cc status=queued eta=141.0s
+[starnet_asr_api] job=5fc1e2bf-f9fd-44ba-960c-1d08516f62cc status=processing
+[starnet_asr_api] job=5fc1e2bf-f9fd-44ba-960c-1d08516f62cc status=completed processing=47.90s
+call_030: WER=0.2120, CER=0.1104, MER=0.2047, RTFx=2.95, coverage=1.00
+[progress] sample 30/? | elapsed 00:19:32 | avg 39.1s
+[starnet_asr_api] job=7faa7cd5-ca05-4d8b-b8d3-72ab9fb21fd1 status=queued eta=119.0s
+[starnet_asr_api] job=7faa7cd5-ca05-4d8b-b8d3-72ab9fb21fd1 status=processing
+[starnet_asr_api] job=7faa7cd5-ca05-4d8b-b8d3-72ab9fb21fd1 status=completed processing=32.75s
+call_031: WER=0.2705, CER=0.2228, MER=0.2640, RTFx=3.63, coverage=1.00
+[starnet_asr_api] job=13ab5889-da3f-427d-be83-8f7ff5ccc1b6 status=queued eta=51.0s
+[starnet_asr_api] job=13ab5889-da3f-427d-be83-8f7ff5ccc1b6 status=processing
+[starnet_asr_api] job=13ab5889-da3f-427d-be83-8f7ff5ccc1b6 status=completed processing=15.16s
+call_032: WER=0.3540, CER=0.3021, MER=0.3540, RTFx=3.37, coverage=1.00
+[starnet_asr_api] job=191712fe-25fa-40a7-98bc-140fee460555 status=queued eta=206.0s
+[starnet_asr_api] job=191712fe-25fa-40a7-98bc-140fee460555 status=processing
+[starnet_asr_api] job=191712fe-25fa-40a7-98bc-140fee460555 status=completed processing=61.18s
+call_033: WER=0.2122, CER=0.1496, MER=0.2105, RTFx=3.37, coverage=1.00
+[starnet_asr_api] job=c24cfdbf-7e8b-4ff4-8145-1b6957f3058f status=queued eta=144.0s
+[starnet_asr_api] job=c24cfdbf-7e8b-4ff4-8145-1b6957f3058f status=processing
+[starnet_asr_api] job=c24cfdbf-7e8b-4ff4-8145-1b6957f3058f status=completed processing=41.83s
+call_034: WER=0.2747, CER=0.1498, MER=0.2706, RTFx=3.47, coverage=1.00
+[starnet_asr_api] job=7fc7d8f6-2cd2-483a-a1eb-a367b5775921 status=queued eta=57.0s
+[starnet_asr_api] job=7fc7d8f6-2cd2-483a-a1eb-a367b5775921 status=processing
+[starnet_asr_api] job=7fc7d8f6-2cd2-483a-a1eb-a367b5775921 status=completed processing=19.85s
+call_035: WER=0.2755, CER=0.2273, MER=0.2700, RTFx=2.90, coverage=1.00
+[starnet_asr_api] job=a75dd38b-b9f8-4a21-9106-ae6f6b58bd1e status=queued eta=223.0s
+[starnet_asr_api] job=a75dd38b-b9f8-4a21-9106-ae6f6b58bd1e status=processing
+[starnet_asr_api] job=a75dd38b-b9f8-4a21-9106-ae6f6b58bd1e status=completed processing=70.54s
+call_036: WER=0.2196, CER=0.1303, MER=0.2148, RTFx=3.16, coverage=1.00
+[starnet_asr_api] job=582f58d7-11b5-4e24-bf7c-108779ac0605 status=queued eta=378.0s
+[starnet_asr_api] job=582f58d7-11b5-4e24-bf7c-108779ac0605 status=processing
+[starnet_asr_api] job=582f58d7-11b5-4e24-bf7c-108779ac0605 status=completed processing=85.61s
+call_037: WER=0.2514, CER=0.1299, MER=0.2472, RTFx=4.42, coverage=1.00
+[starnet_asr_api] job=cf0b89fa-7ce6-41cf-a2f9-e518858380e6 status=queued eta=130.0s
+[starnet_asr_api] job=cf0b89fa-7ce6-41cf-a2f9-e518858380e6 status=processing
+[starnet_asr_api] job=cf0b89fa-7ce6-41cf-a2f9-e518858380e6 status=completed processing=41.59s
+call_038: WER=0.2099, CER=0.1146, MER=0.2069, RTFx=3.15, coverage=1.00
+[starnet_asr_api] job=eba184c4-495b-496e-913e-f356f138c17c status=queued eta=333.0s
+[starnet_asr_api] job=eba184c4-495b-496e-913e-f356f138c17c status=processing
+[starnet_asr_api] job=eba184c4-495b-496e-913e-f356f138c17c status=completed processing=95.45s
+call_039: WER=0.2107, CER=0.1401, MER=0.2087, RTFx=3.49, coverage=1.00
+[starnet_asr_api] job=d477ebe6-725a-40c7-9070-5fdb524db192 status=queued eta=333.0s
+[starnet_asr_api] job=d477ebe6-725a-40c7-9070-5fdb524db192 status=processing
+[starnet_asr_api] job=d477ebe6-725a-40c7-9070-5fdb524db192 status=completed processing=108.10s
+call_040: WER=0.3642, CER=0.2321, MER=0.3629, RTFx=3.08, coverage=1.00
+[progress] sample 40/? | elapsed 00:29:40 | avg 44.5s
+[starnet_asr_api] job=3054916a-78c5-49ff-9a78-75394393de24 status=queued eta=398.0s
+[starnet_asr_api] job=3054916a-78c5-49ff-9a78-75394393de24 status=processing
+[starnet_asr_api] job=3054916a-78c5-49ff-9a78-75394393de24 status=completed processing=112.59s
+call_041: WER=0.2478, CER=0.1447, MER=0.2457, RTFx=3.54, coverage=1.00
+[starnet_asr_api] job=d2de91af-5944-46fb-9328-1a36d3c93011 status=queued eta=99.0s
+[starnet_asr_api] job=d2de91af-5944-46fb-9328-1a36d3c93011 status=processing
+[starnet_asr_api] job=d2de91af-5944-46fb-9328-1a36d3c93011 status=completed processing=32.03s
+call_042: WER=0.3220, CER=0.2221, MER=0.3195, RTFx=3.09, coverage=1.00
+[starnet_asr_api] job=36105444-f1b9-45eb-a862-8854d8f7ed78 status=queued eta=227.0s
+[starnet_asr_api] job=36105444-f1b9-45eb-a862-8854d8f7ed78 status=processing
+[starnet_asr_api] job=36105444-f1b9-45eb-a862-8854d8f7ed78 status=completed processing=55.56s
+call_043: WER=0.3403, CER=0.2354, MER=0.3316, RTFx=4.10, coverage=1.00
+[starnet_asr_api] job=a6c4ef4d-1df9-4706-8bc7-8e43f61ebb47 status=queued eta=109.0s
+[starnet_asr_api] job=a6c4ef4d-1df9-4706-8bc7-8e43f61ebb47 status=processing
+[starnet_asr_api] job=a6c4ef4d-1df9-4706-8bc7-8e43f61ebb47 status=completed processing=36.05s
+call_044: WER=0.2282, CER=0.1389, MER=0.2254, RTFx=3.05, coverage=1.00
+[starnet_asr_api] job=6e93353f-5748-456b-b85f-4ea4fcc0d32b status=queued eta=98.0s
+[starnet_asr_api] job=6e93353f-5748-456b-b85f-4ea4fcc0d32b status=processing
+[starnet_asr_api] job=6e93353f-5748-456b-b85f-4ea4fcc0d32b status=completed processing=32.75s
+call_045: WER=0.2513, CER=0.1823, MER=0.2513, RTFx=2.99, coverage=1.00
+[starnet_asr_api] job=33f1cc24-5d2d-46b1-a6c0-3298231d40ad status=queued eta=235.0s
+[starnet_asr_api] job=33f1cc24-5d2d-46b1-a6c0-3298231d40ad status=processing
+[starnet_asr_api] job=33f1cc24-5d2d-46b1-a6c0-3298231d40ad status=completed processing=72.83s
+call_046: WER=0.3308, CER=0.2159, MER=0.3283, RTFx=3.24, coverage=1.00
+[starnet_asr_api] job=90992032-8f1d-4d4b-aafb-0e75252f7343 status=queued eta=242.0s
+[starnet_asr_api] job=90992032-8f1d-4d4b-aafb-0e75252f7343 status=processing
+[starnet_asr_api] job=90992032-8f1d-4d4b-aafb-0e75252f7343 status=completed processing=94.17s
+call_047: WER=0.2677, CER=0.1717, MER=0.2649, RTFx=2.58, coverage=1.00
+[starnet_asr_api] job=a90edf25-0b5b-48cc-8d2c-3f4ae57efcf9 status=queued eta=122.0s
+[starnet_asr_api] job=a90edf25-0b5b-48cc-8d2c-3f4ae57efcf9 status=processing
+[starnet_asr_api] job=a90edf25-0b5b-48cc-8d2c-3f4ae57efcf9 status=completed processing=48.84s
+call_048: WER=0.2456, CER=0.1299, MER=0.2441, RTFx=2.51, coverage=1.00
+[starnet_asr_api] job=6b29b663-eba1-407c-b78b-52f8f9e301c6 status=queued eta=92.0s
+[starnet_asr_api] job=6b29b663-eba1-407c-b78b-52f8f9e301c6 status=processing
+[starnet_asr_api] job=6b29b663-eba1-407c-b78b-52f8f9e301c6 status=completed processing=19.16s
+call_049: WER=0.2455, CER=0.1116, MER=0.2432, RTFx=4.84, coverage=1.00
+[starnet_asr_api] job=b7242ae2-3643-4261-8cb4-b53de03d4774 status=queued eta=172.0s
+[starnet_asr_api] job=b7242ae2-3643-4261-8cb4-b53de03d4774 status=processing
+[starnet_asr_api] job=b7242ae2-3643-4261-8cb4-b53de03d4774 status=completed processing=26.93s
+call_050: WER=0.2430, CER=0.1338, MER=0.2402, RTFx=6.41, coverage=1.00
+[progress] sample 50/? | elapsed 00:38:57 | avg 46.7s
+[starnet_asr_api] job=218c91d8-d30b-4a92-bd15-e3f679c7ea01 status=queued eta=156.0s
+[starnet_asr_api] job=218c91d8-d30b-4a92-bd15-e3f679c7ea01 status=processing
+[starnet_asr_api] job=218c91d8-d30b-4a92-bd15-e3f679c7ea01 status=completed processing=48.21s
+call_051: WER=0.2785, CER=0.1462, MER=0.2735, RTFx=3.24, coverage=1.00
+[starnet_asr_api] job=3872af61-b911-421d-b6ef-cef01e008f49 status=queued eta=102.0s
+[starnet_asr_api] job=3872af61-b911-421d-b6ef-cef01e008f49 status=processing
+[starnet_asr_api] job=3872af61-b911-421d-b6ef-cef01e008f49 status=completed processing=35.52s
+call_052: WER=0.3043, CER=0.2240, MER=0.3008, RTFx=2.89, coverage=1.00
+[starnet_asr_api] job=1051cf88-dcd8-42d2-ab04-a47d3b98986f status=queued eta=302.0s
+[starnet_asr_api] job=1051cf88-dcd8-42d2-ab04-a47d3b98986f status=processing
+[starnet_asr_api] job=1051cf88-dcd8-42d2-ab04-a47d3b98986f status=completed processing=75.23s
+call_053: WER=0.2203, CER=0.1303, MER=0.2188, RTFx=4.01, coverage=1.00
+[starnet_asr_api] job=b8142ebe-1f67-4469-bcf5-e5a8ca73915e status=queued eta=87.0s
+[starnet_asr_api] job=b8142ebe-1f67-4469-bcf5-e5a8ca73915e status=processing
+[starnet_asr_api] job=b8142ebe-1f67-4469-bcf5-e5a8ca73915e status=completed processing=32.94s
+call_054: WER=0.3070, CER=0.2359, MER=0.3070, RTFx=2.65, coverage=1.00
+[starnet_asr_api] job=2f7771d5-3a82-413f-b414-3657e6eb32c1 status=queued eta=93.0s
+[starnet_asr_api] job=2f7771d5-3a82-413f-b414-3657e6eb32c1 status=processing
+[starnet_asr_api] job=2f7771d5-3a82-413f-b414-3657e6eb32c1 status=completed processing=27.24s
+call_055: WER=0.2694, CER=0.1977, MER=0.2682, RTFx=3.43, coverage=1.00
+[starnet_asr_api] job=0321a4b6-3a00-4ab6-ba14-a3158623e962 status=queued eta=208.0s
+[starnet_asr_api] job=0321a4b6-3a00-4ab6-ba14-a3158623e962 status=processing
+[starnet_asr_api] job=0321a4b6-3a00-4ab6-ba14-a3158623e962 status=completed processing=65.56s
+call_056: WER=0.2136, CER=0.1635, MER=0.2121, RTFx=3.18, coverage=1.00
+[starnet_asr_api] job=bcfe02b7-2190-4743-87bb-eedde28b328a status=queued eta=151.0s
+[starnet_asr_api] job=bcfe02b7-2190-4743-87bb-eedde28b328a status=processing
+[starnet_asr_api] job=bcfe02b7-2190-4743-87bb-eedde28b328a status=completed processing=42.58s
+call_057: WER=0.1995, CER=0.1073, MER=0.1975, RTFx=3.57, coverage=1.00
+[starnet_asr_api] job=e31e20e5-dc9b-4db5-a53d-1738caa84c96 status=queued eta=77.0s
+[starnet_asr_api] job=e31e20e5-dc9b-4db5-a53d-1738caa84c96 status=processing
+[starnet_asr_api] job=e31e20e5-dc9b-4db5-a53d-1738caa84c96 status=completed processing=13.99s
+call_058: WER=0.5838, CER=0.5527, MER=0.5838, RTFx=5.56, coverage=1.00
+[starnet_asr_api] job=afa62eab-4db7-4c93-a30b-01198ba3fde1 status=queued eta=150.0s
+[starnet_asr_api] job=afa62eab-4db7-4c93-a30b-01198ba3fde1 status=processing
+[starnet_asr_api] job=afa62eab-4db7-4c93-a30b-01198ba3fde1 status=completed processing=41.26s
+call_059: WER=0.2100, CER=0.1404, MER=0.2036, RTFx=3.65, coverage=1.00
+[starnet_asr_api] job=7c7726a8-e9f1-4330-8801-4b81959ef3bf status=queued eta=107.0s
+[starnet_asr_api] job=7c7726a8-e9f1-4330-8801-4b81959ef3bf status=processing
+[starnet_asr_api] job=7c7726a8-e9f1-4330-8801-4b81959ef3bf status=completed processing=28.99s
+call_060: WER=0.2184, CER=0.1001, MER=0.2159, RTFx=3.70, coverage=1.00
+[progress] sample 60/? | elapsed 00:46:20 | avg 46.3s
+[starnet_asr_api] job=e465ec71-3aa1-4c12-9442-c429414bd169 status=queued eta=345.0s
+[starnet_asr_api] job=e465ec71-3aa1-4c12-9442-c429414bd169 status=processing
+[starnet_asr_api] job=e465ec71-3aa1-4c12-9442-c429414bd169 status=completed processing=85.94s
+call_061: WER=0.1987, CER=0.1070, MER=0.1958, RTFx=4.02, coverage=1.00
+[starnet_asr_api] job=a049000e-db2b-4e23-8d45-8f91d5898a07 status=queued eta=147.0s
+[starnet_asr_api] job=a049000e-db2b-4e23-8d45-8f91d5898a07 status=processing
+[starnet_asr_api] job=a049000e-db2b-4e23-8d45-8f91d5898a07 status=completed processing=32.71s
+call_062: WER=0.2243, CER=0.1371, MER=0.2225, RTFx=4.50, coverage=1.00
+[starnet_asr_api] job=9c1f26f5-f2d7-4fc3-8f6d-ebc18819a295 status=queued eta=57.0s
+[starnet_asr_api] job=9c1f26f5-f2d7-4fc3-8f6d-ebc18819a295 status=processing
+[starnet_asr_api] job=9c1f26f5-f2d7-4fc3-8f6d-ebc18819a295 status=completed processing=17.31s
+call_063: WER=0.2209, CER=0.1153, MER=0.2184, RTFx=3.35, coverage=1.00
+[starnet_asr_api] job=0310a265-b4bc-429f-96c9-8a9f727e2372 status=queued eta=77.0s
+[starnet_asr_api] job=0310a265-b4bc-429f-96c9-8a9f727e2372 status=processing
+[starnet_asr_api] job=0310a265-b4bc-429f-96c9-8a9f727e2372 status=completed processing=17.56s
+call_064: WER=0.3871, CER=0.1995, MER=0.3750, RTFx=4.40, coverage=1.00
+[starnet_asr_api] job=a90700f3-1867-4536-adf9-5dbbfcc35ca5 status=queued eta=240.0s
+[starnet_asr_api] job=a90700f3-1867-4536-adf9-5dbbfcc35ca5 status=processing
+[starnet_asr_api] job=a90700f3-1867-4536-adf9-5dbbfcc35ca5 status=completed processing=44.25s
+call_065: WER=0.1727, CER=0.0743, MER=0.1714, RTFx=5.45, coverage=1.00
+[starnet_asr_api] job=71bdc6df-5030-4674-98b8-92a0e2cef46d status=queued eta=276.0s
+[starnet_asr_api] job=71bdc6df-5030-4674-98b8-92a0e2cef46d status=processing
+[starnet_asr_api] job=71bdc6df-5030-4674-98b8-92a0e2cef46d status=completed processing=57.57s
+call_066: WER=0.2375, CER=0.1302, MER=0.2340, RTFx=4.79, coverage=1.00
+[starnet_asr_api] job=f379d491-39c3-4fb5-b50e-b30ad3feeefb status=queued eta=52.0s
+[starnet_asr_api] job=f379d491-39c3-4fb5-b50e-b30ad3feeefb status=processing
+[starnet_asr_api] job=f379d491-39c3-4fb5-b50e-b30ad3feeefb status=completed processing=15.91s
+call_067: WER=0.1280, CER=0.0220, MER=0.1240, RTFx=3.32, coverage=1.00
+[starnet_asr_api] job=822e9bd2-d047-47b3-92c4-1437ea92085f status=queued eta=151.0s
+[starnet_asr_api] job=822e9bd2-d047-47b3-92c4-1437ea92085f status=processing
+[starnet_asr_api] job=822e9bd2-d047-47b3-92c4-1437ea92085f status=completed processing=48.05s
+call_068: WER=0.2056, CER=0.1113, MER=0.2038, RTFx=3.14, coverage=1.00
+[starnet_asr_api] job=d12f0eff-72f2-4adf-a368-11a8a99d95de status=queued eta=98.0s
+[starnet_asr_api] job=d12f0eff-72f2-4adf-a368-11a8a99d95de status=processing
+[starnet_asr_api] job=d12f0eff-72f2-4adf-a368-11a8a99d95de status=completed processing=24.40s
+call_069: WER=0.2540, CER=0.1540, MER=0.2490, RTFx=4.02, coverage=1.00
+[starnet_asr_api] job=74e38149-bed3-4829-b4c9-4dfc5b9889b2 status=queued eta=162.0s
+[starnet_asr_api] job=74e38149-bed3-4829-b4c9-4dfc5b9889b2 status=processing
+[starnet_asr_api] job=74e38149-bed3-4829-b4c9-4dfc5b9889b2 status=completed processing=37.15s
+call_070: WER=0.2786, CER=0.1544, MER=0.2736, RTFx=4.38, coverage=1.00
+[progress] sample 70/? | elapsed 00:53:07 | avg 45.5s
+[starnet_asr_api] job=f0bc3b7d-21ae-485c-b596-a0164a0dbb9d status=queued eta=74.0s
+[starnet_asr_api] job=f0bc3b7d-21ae-485c-b596-a0164a0dbb9d status=processing
+[starnet_asr_api] job=f0bc3b7d-21ae-485c-b596-a0164a0dbb9d status=completed processing=29.43s
+call_071: WER=0.2168, CER=0.1343, MER=0.2159, RTFx=2.52, coverage=1.00
+[starnet_asr_api] job=50bc1600-c3ee-48ee-8850-4c87ae6bb90f status=queued eta=233.0s
+[starnet_asr_api] job=50bc1600-c3ee-48ee-8850-4c87ae6bb90f status=processing
+[starnet_asr_api] job=50bc1600-c3ee-48ee-8850-4c87ae6bb90f status=completed processing=60.52s
+call_072: WER=0.1769, CER=0.0934, MER=0.1738, RTFx=3.86, coverage=1.00
+[starnet_asr_api] job=0e50683f-d613-490d-b01c-2f2053768bea status=queued eta=108.0s
+[starnet_asr_api] job=0e50683f-d613-490d-b01c-2f2053768bea status=processing
+[starnet_asr_api] job=0e50683f-d613-490d-b01c-2f2053768bea status=completed processing=28.53s
+call_073: WER=0.2605, CER=0.1402, MER=0.2574, RTFx=3.79, coverage=1.00
+[starnet_asr_api] job=5bdae7a3-2f67-4db9-b6da-8d41d96a2c70 status=queued eta=107.0s
+[starnet_asr_api] job=5bdae7a3-2f67-4db9-b6da-8d41d96a2c70 status=processing
+[starnet_asr_api] job=5bdae7a3-2f67-4db9-b6da-8d41d96a2c70 status=completed processing=21.05s
+call_074: WER=0.3576, CER=0.2123, MER=0.3529, RTFx=5.11, coverage=1.00
+[starnet_asr_api] job=6380ad36-bb19-4bab-8e47-ff0c25cf4848 status=queued eta=82.0s
+[starnet_asr_api] job=6380ad36-bb19-4bab-8e47-ff0c25cf4848 status=processing
+[starnet_asr_api] job=6380ad36-bb19-4bab-8e47-ff0c25cf4848 status=completed processing=27.99s
+call_075: WER=0.3885, CER=0.2060, MER=0.3783, RTFx=2.94, coverage=1.00
+[starnet_asr_api] job=fec4e4cf-3713-4242-a23d-2832208f9c6d status=queued eta=75.0s
+[starnet_asr_api] job=fec4e4cf-3713-4242-a23d-2832208f9c6d status=processing
+[starnet_asr_api] job=fec4e4cf-3713-4242-a23d-2832208f9c6d status=completed processing=26.68s
+call_076: WER=0.2967, CER=0.1784, MER=0.2908, RTFx=2.82, coverage=1.00
+[starnet_asr_api] job=03632ff9-40c7-48b5-a418-251fc3040ad4 status=queued eta=46.0s
+[starnet_asr_api] job=03632ff9-40c7-48b5-a418-251fc3040ad4 status=processing
+[starnet_asr_api] job=03632ff9-40c7-48b5-a418-251fc3040ad4 status=completed processing=14.93s
+call_077: WER=0.3934, CER=0.1681, MER=0.3902, RTFx=3.09, coverage=1.00
+[starnet_asr_api] job=7e84b695-f7dd-4432-8530-927d726c30c9 status=queued eta=20.0s
+[starnet_asr_api] job=7e84b695-f7dd-4432-8530-927d726c30c9 status=processing
+[starnet_asr_api] job=7e84b695-f7dd-4432-8530-927d726c30c9 status=completed processing=6.78s
+call_078: WER=0.1667, CER=0.0739, MER=0.1667, RTFx=3.01, coverage=1.00
+[starnet_asr_api] job=6f6a5d46-26e4-4702-b9e5-30c68bf51b4f status=queued eta=156.0s
+[starnet_asr_api] job=6f6a5d46-26e4-4702-b9e5-30c68bf51b4f status=processing
+[starnet_asr_api] job=6f6a5d46-26e4-4702-b9e5-30c68bf51b4f status=completed processing=28.36s
+call_079: WER=0.3026, CER=0.1678, MER=0.2950, RTFx=5.52, coverage=1.00
+[starnet_asr_api] job=05fc043b-35d0-4ece-bf55-37648fe25fb0 status=queued eta=196.0s
+[starnet_asr_api] job=05fc043b-35d0-4ece-bf55-37648fe25fb0 status=processing
+[starnet_asr_api] job=05fc043b-35d0-4ece-bf55-37648fe25fb0 status=completed processing=49.56s
+call_080: WER=0.2313, CER=0.1023, MER=0.2252, RTFx=3.97, coverage=1.00
+[progress] sample 80/? | elapsed 00:58:34 | avg 43.9s
+[starnet_asr_api] job=132b6af5-6e75-4788-884e-2cbb3dd6cae6 status=queued eta=133.0s
+[starnet_asr_api] job=132b6af5-6e75-4788-884e-2cbb3dd6cae6 status=processing
+[starnet_asr_api] job=132b6af5-6e75-4788-884e-2cbb3dd6cae6 status=completed processing=44.98s
+call_081: WER=0.2100, CER=0.1069, MER=0.2086, RTFx=2.96, coverage=1.00
+[starnet_asr_api] job=a6d421c4-7ca9-4134-a54b-cb00e634943a status=queued eta=91.0s
+[starnet_asr_api] job=a6d421c4-7ca9-4134-a54b-cb00e634943a status=processing
+[starnet_asr_api] job=a6d421c4-7ca9-4134-a54b-cb00e634943a status=completed processing=24.96s
+call_082: WER=0.2911, CER=0.1717, MER=0.2911, RTFx=3.66, coverage=1.00
+[starnet_asr_api] job=73943710-5f1d-49b9-9a72-3a74437269b5 status=queued eta=49.0s
+[starnet_asr_api] job=73943710-5f1d-49b9-9a72-3a74437269b5 status=processing
+[starnet_asr_api] job=73943710-5f1d-49b9-9a72-3a74437269b5 status=completed processing=15.13s
+call_083: WER=0.3047, CER=0.1856, MER=0.3023, RTFx=3.28, coverage=1.00
+[starnet_asr_api] job=feb30008-1692-44c6-a1c3-6e5642621c6d status=queued eta=144.0s
+[starnet_asr_api] job=feb30008-1692-44c6-a1c3-6e5642621c6d status=processing
+[starnet_asr_api] job=feb30008-1692-44c6-a1c3-6e5642621c6d status=completed processing=39.70s
+call_084: WER=0.2697, CER=0.1498, MER=0.2657, RTFx=3.63, coverage=1.00
+[starnet_asr_api] job=4b972ec0-7b9b-4901-a0f4-ce2b138523c5 status=queued eta=124.0s
+[starnet_asr_api] job=4b972ec0-7b9b-4901-a0f4-ce2b138523c5 status=processing
+[starnet_asr_api] job=4b972ec0-7b9b-4901-a0f4-ce2b138523c5 status=completed processing=26.97s
+call_085: WER=0.1800, CER=0.1025, MER=0.1800, RTFx=4.62, coverage=1.00
+[starnet_asr_api] job=83baa87f-7db9-46c4-b5cf-c9b5eec0303f status=queued eta=96.0s
+[starnet_asr_api] job=83baa87f-7db9-46c4-b5cf-c9b5eec0303f status=processing
+[starnet_asr_api] job=83baa87f-7db9-46c4-b5cf-c9b5eec0303f status=completed processing=30.90s
+call_086: WER=0.2039, CER=0.1213, MER=0.2000, RTFx=3.14, coverage=1.00
+[starnet_asr_api] job=65d5e52e-f2a9-4d07-8dea-37aa7ca61712 status=queued eta=821.0s
+[starnet_asr_api] job=65d5e52e-f2a9-4d07-8dea-37aa7ca61712 status=processing
+[starnet_asr_api] job=65d5e52e-f2a9-4d07-8dea-37aa7ca61712 status=completed processing=223.08s
+call_087: WER=0.1865, CER=0.1122, MER=0.1846, RTFx=3.68, coverage=1.00
+[starnet_asr_api] job=17e4e1ef-e812-4a20-8313-ddba64df9130 status=queued eta=121.0s
+[starnet_asr_api] job=17e4e1ef-e812-4a20-8313-ddba64df9130 status=processing
+[starnet_asr_api] job=17e4e1ef-e812-4a20-8313-ddba64df9130 status=completed processing=36.96s
+call_088: WER=0.3333, CER=0.2073, MER=0.3274, RTFx=3.29, coverage=1.00
+[starnet_asr_api] job=8312526c-bab2-43d7-97ee-70d723a566ea status=queued eta=441.0s
+[starnet_asr_api] job=8312526c-bab2-43d7-97ee-70d723a566ea status=processing
+[starnet_asr_api] job=8312526c-bab2-43d7-97ee-70d723a566ea status=completed processing=74.36s
+call_089: WER=0.2781, CER=0.1922, MER=0.2761, RTFx=5.93, coverage=1.00
+[starnet_asr_api] job=f904ba05-982b-4928-a366-ad877707a626 status=queued eta=167.0s
+[starnet_asr_api] job=f904ba05-982b-4928-a366-ad877707a626 status=processing
+[starnet_asr_api] job=f904ba05-982b-4928-a366-ad877707a626 status=completed processing=38.01s
+call_090: WER=0.2754, CER=0.1725, MER=0.2681, RTFx=4.41, coverage=1.00
+[progress] sample 90/? | elapsed 01:08:32 | avg 45.7s
+[starnet_asr_api] job=03a8c258-48e6-4eb5-b238-b1c7ac339886 status=queued eta=243.0s
+[starnet_asr_api] job=03a8c258-48e6-4eb5-b238-b1c7ac339886 status=processing
+[starnet_asr_api] job=03a8c258-48e6-4eb5-b238-b1c7ac339886 status=completed processing=75.57s
+call_091: WER=0.2252, CER=0.1091, MER=0.2204, RTFx=3.23, coverage=1.00
+[starnet_asr_api] job=135d2006-b979-4115-a9c5-86ad8d19dab0 status=queued eta=549.0s
+[starnet_asr_api] job=135d2006-b979-4115-a9c5-86ad8d19dab0 status=processing
+[starnet_asr_api] job=135d2006-b979-4115-a9c5-86ad8d19dab0 status=completed processing=170.59s
+call_092: WER=0.2796, CER=0.1562, MER=0.2705, RTFx=3.22, coverage=1.00
+[starnet_asr_api] job=25148bee-7d1c-4b74-85d7-0885a05678ee status=queued eta=313.0s
+[starnet_asr_api] job=25148bee-7d1c-4b74-85d7-0885a05678ee status=processing
+[starnet_asr_api] job=25148bee-7d1c-4b74-85d7-0885a05678ee status=completed processing=77.49s
+call_093: WER=0.2659, CER=0.1550, MER=0.2625, RTFx=4.04, coverage=1.00
+[starnet_asr_api] job=52850ae1-7318-491b-8cb3-90c109242150 status=queued eta=114.0s
+[starnet_asr_api] job=52850ae1-7318-491b-8cb3-90c109242150 status=processing
+[starnet_asr_api] job=52850ae1-7318-491b-8cb3-90c109242150 status=completed processing=31.88s
+call_094: WER=0.3121, CER=0.1827, MER=0.3066, RTFx=3.60, coverage=1.00
+[starnet_asr_api] job=cc2e4f22-b9ff-42e0-8709-a0d993a3f672 status=queued eta=131.0s
+[starnet_asr_api] job=cc2e4f22-b9ff-42e0-8709-a0d993a3f672 status=processing
+[starnet_asr_api] job=cc2e4f22-b9ff-42e0-8709-a0d993a3f672 status=completed processing=45.42s
+call_095: WER=0.2169, CER=0.1453, MER=0.2143, RTFx=2.90, coverage=1.00
+[starnet_asr_api] job=c62920be-9fd3-40e5-8308-27cfa384d6f8 status=queued eta=167.0s
+[starnet_asr_api] job=c62920be-9fd3-40e5-8308-27cfa384d6f8 status=processing
+[starnet_asr_api] job=c62920be-9fd3-40e5-8308-27cfa384d6f8 status=completed processing=54.57s
+call_096: WER=0.2205, CER=0.1315, MER=0.2185, RTFx=3.07, coverage=1.00
+[starnet_asr_api] job=546e684f-9999-459c-89c4-554707f154a2 status=queued eta=170.0s
+[starnet_asr_api] job=546e684f-9999-459c-89c4-554707f154a2 status=processing
+[starnet_asr_api] job=546e684f-9999-459c-89c4-554707f154a2 status=completed processing=64.88s
+call_097: WER=0.2440, CER=0.1478, MER=0.2391, RTFx=2.64, coverage=1.00
+[starnet_asr_api] job=9f4def6f-5310-4d32-be89-f482e849a38b status=queued eta=225.0s
+[starnet_asr_api] job=9f4def6f-5310-4d32-be89-f482e849a38b status=processing
+[starnet_asr_api] job=9f4def6f-5310-4d32-be89-f482e849a38b status=completed processing=64.85s
+call_098: WER=0.2145, CER=0.1229, MER=0.2120, RTFx=3.48, coverage=1.00
+[starnet_asr_api] job=1169749c-91bb-4409-8141-5f2f8a0c7b2e status=queued eta=336.0s
+[starnet_asr_api] job=1169749c-91bb-4409-8141-5f2f8a0c7b2e status=processing
+[starnet_asr_api] job=1169749c-91bb-4409-8141-5f2f8a0c7b2e status=completed processing=82.09s
+call_099: WER=0.3251, CER=0.2156, MER=0.3188, RTFx=4.10, coverage=1.00
+[starnet_asr_api] job=64e3513a-4fb2-4767-84b5-c55532bfff9d status=queued eta=89.0s
+[starnet_asr_api] job=64e3513a-4fb2-4767-84b5-c55532bfff9d status=processing
+[starnet_asr_api] job=64e3513a-4fb2-4767-84b5-c55532bfff9d status=completed processing=21.10s
+call_100: WER=0.3289, CER=0.2201, MER=0.3268, RTFx=4.26, coverage=1.00
+[progress] sample 100/? | elapsed 01:20:40 | avg 48.4s
+[starnet_asr_api] job=3f17a105-988d-42de-8672-f22962ebdaaa status=queued eta=144.0s
+[starnet_asr_api] job=3f17a105-988d-42de-8672-f22962ebdaaa status=processing
+[starnet_asr_api] job=3f17a105-988d-42de-8672-f22962ebdaaa status=completed processing=49.82s
+call_101: WER=0.1926, CER=0.1363, MER=0.1912, RTFx=2.90, coverage=1.00
+[starnet_asr_api] job=ff43f917-8b67-4dc5-8ce9-323ee6d4cd1f status=queued eta=265.0s
+[starnet_asr_api] job=ff43f917-8b67-4dc5-8ce9-323ee6d4cd1f status=processing
+[starnet_asr_api] job=ff43f917-8b67-4dc5-8ce9-323ee6d4cd1f status=completed processing=73.41s
+call_102: WER=0.1992, CER=0.1145, MER=0.1984, RTFx=3.62, coverage=1.00
+[starnet_asr_api] job=59f3b20e-d1fc-44a0-a050-3ce8e2d339ab status=queued eta=247.0s
+[starnet_asr_api] job=59f3b20e-d1fc-44a0-a050-3ce8e2d339ab status=processing
+[starnet_asr_api] job=59f3b20e-d1fc-44a0-a050-3ce8e2d339ab status=completed processing=100.03s
+call_103: WER=0.3171, CER=0.1717, MER=0.3035, RTFx=2.47, coverage=1.00
+[starnet_asr_api] job=d864fe11-2dbc-4e82-85a0-d62f1192d699 status=queued eta=145.0s
+[starnet_asr_api] job=d864fe11-2dbc-4e82-85a0-d62f1192d699 status=processing
+[starnet_asr_api] job=d864fe11-2dbc-4e82-85a0-d62f1192d699 status=completed processing=43.82s
+call_104: WER=0.2447, CER=0.1667, MER=0.2428, RTFx=3.31, coverage=1.00
+[starnet_asr_api] job=5dd06b3a-b798-43f1-a493-d8b91d782f6d status=queued eta=122.0s
+[starnet_asr_api] job=5dd06b3a-b798-43f1-a493-d8b91d782f6d status=processing
+[starnet_asr_api] job=5dd06b3a-b798-43f1-a493-d8b91d782f6d status=completed processing=34.97s
+call_105: WER=0.2949, CER=0.1401, MER=0.2939, RTFx=3.49, coverage=1.00
+[starnet_asr_api] job=29f4e9ab-4ac6-4a8b-8351-03d16ef7a249 status=queued eta=189.0s
+[starnet_asr_api] job=29f4e9ab-4ac6-4a8b-8351-03d16ef7a249 status=processing
+[starnet_asr_api] job=29f4e9ab-4ac6-4a8b-8351-03d16ef7a249 status=completed processing=61.57s
+call_106: WER=0.2420, CER=0.1335, MER=0.2366, RTFx=3.08, coverage=1.00
+[starnet_asr_api] job=39532b54-6e51-460b-bf74-dd6369c1e3eb status=queued eta=216.0s
+[starnet_asr_api] job=39532b54-6e51-460b-bf74-dd6369c1e3eb status=processing
+[starnet_asr_api] job=39532b54-6e51-460b-bf74-dd6369c1e3eb status=completed processing=72.96s
+call_107: WER=0.2596, CER=0.1326, MER=0.2537, RTFx=2.97, coverage=1.00
+[starnet_asr_api] job=a0c29b83-54ce-4567-873f-55424fb1f886 status=queued eta=489.0s
+[starnet_asr_api] job=a0c29b83-54ce-4567-873f-55424fb1f886 status=processing
+[starnet_asr_api] job=a0c29b83-54ce-4567-873f-55424fb1f886 status=completed processing=120.28s
+call_108: WER=0.2011, CER=0.1115, MER=0.1987, RTFx=4.07, coverage=1.00
+[starnet_asr_api] job=9327882d-6a1e-4466-ba7b-5533472f8dd3 status=queued eta=117.0s
+[starnet_asr_api] job=9327882d-6a1e-4466-ba7b-5533472f8dd3 status=processing
+[starnet_asr_api] job=9327882d-6a1e-4466-ba7b-5533472f8dd3 status=completed processing=29.63s
+call_109: WER=0.2770, CER=0.1515, MER=0.2744, RTFx=3.97, coverage=1.00
+[starnet_asr_api] job=1e5b9cac-3ab0-41fa-99cd-b8beaf6abbb5 status=queued eta=276.0s
+[starnet_asr_api] job=1e5b9cac-3ab0-41fa-99cd-b8beaf6abbb5 status=processing
+[starnet_asr_api] job=1e5b9cac-3ab0-41fa-99cd-b8beaf6abbb5 status=completed processing=72.10s
+call_110: WER=0.2783, CER=0.1628, MER=0.2731, RTFx=3.83, coverage=1.00
+[progress] sample 110/? | elapsed 01:32:18 | avg 50.3s
+[starnet_asr_api] job=720d0cd7-53ee-465c-a2df-855acc93576b status=queued eta=129.0s
+[starnet_asr_api] job=720d0cd7-53ee-465c-a2df-855acc93576b status=processing
+[starnet_asr_api] job=720d0cd7-53ee-465c-a2df-855acc93576b status=completed processing=21.77s
+call_111: WER=0.4521, CER=0.3452, MER=0.4490, RTFx=5.95, coverage=1.00
+[starnet_asr_api] job=d6e844c4-398e-453a-baf1-1d23c72f958c status=queued eta=150.0s
+[starnet_asr_api] job=d6e844c4-398e-453a-baf1-1d23c72f958c status=processing
+[starnet_asr_api] job=d6e844c4-398e-453a-baf1-1d23c72f958c status=completed processing=35.99s
+call_112: WER=0.2308, CER=0.1054, MER=0.2269, RTFx=4.18, coverage=1.00
+[starnet_asr_api] job=f06478c0-f352-4bc8-9a80-921a749c13ae status=queued eta=27.0s
+[starnet_asr_api] job=f06478c0-f352-4bc8-9a80-921a749c13ae status=processing
+[starnet_asr_api] job=f06478c0-f352-4bc8-9a80-921a749c13ae status=completed processing=11.22s
+call_113: WER=0.2034, CER=0.0946, MER=0.2034, RTFx=2.41, coverage=1.00
+[starnet_asr_api] job=1a1fa2a7-28b0-4845-8ed9-b8200e27c475 status=queued eta=59.0s
+[starnet_asr_api] job=1a1fa2a7-28b0-4845-8ed9-b8200e27c475 status=processing
+[starnet_asr_api] job=1a1fa2a7-28b0-4845-8ed9-b8200e27c475 status=completed processing=19.40s
+call_114: WER=0.1579, CER=0.0780, MER=0.1565, RTFx=3.05, coverage=1.00
+[starnet_asr_api] job=06ca942d-9f5b-4366-b8e8-12f74eb35293 status=queued eta=46.0s
+[starnet_asr_api] job=06ca942d-9f5b-4366-b8e8-12f74eb35293 status=processing
+[starnet_asr_api] job=06ca942d-9f5b-4366-b8e8-12f74eb35293 status=completed processing=15.99s
+call_115: WER=0.1795, CER=0.0928, MER=0.1765, RTFx=2.93, coverage=1.00
+[starnet_asr_api] job=430345a5-f244-4531-83c8-959223d8094b status=queued eta=51.0s
+[starnet_asr_api] job=430345a5-f244-4531-83c8-959223d8094b status=processing
+[starnet_asr_api] job=430345a5-f244-4531-83c8-959223d8094b status=completed processing=13.53s
+call_116: WER=0.2203, CER=0.1181, MER=0.2167, RTFx=3.81, coverage=1.00
+[starnet_asr_api] job=c25ed57b-e005-443b-9ca5-06ff157fbf50 status=queued eta=32.0s
+[starnet_asr_api] job=c25ed57b-e005-443b-9ca5-06ff157fbf50 status=processing
+[starnet_asr_api] job=c25ed57b-e005-443b-9ca5-06ff157fbf50 status=completed processing=15.08s
+call_117: WER=0.1829, CER=0.0945, MER=0.1744, RTFx=2.16, coverage=1.00
+[starnet_asr_api] job=f0676581-735f-45c5-82ae-d5e7f6982991 status=queued eta=235.0s
+[starnet_asr_api] job=f0676581-735f-45c5-82ae-d5e7f6982991 status=processing
+[starnet_asr_api] job=f0676581-735f-45c5-82ae-d5e7f6982991 status=completed processing=57.92s
+call_118: WER=0.3942, CER=0.2738, MER=0.3935, RTFx=4.06, coverage=1.00
+[starnet_asr_api] job=a2d8a8ce-1de9-49ae-bb2c-776b4f681d22 status=queued eta=42.0s
+[starnet_asr_api] job=a2d8a8ce-1de9-49ae-bb2c-776b4f681d22 status=processing
+[starnet_asr_api] job=a2d8a8ce-1de9-49ae-bb2c-776b4f681d22 status=completed processing=15.61s
+call_119: WER=0.1913, CER=0.1119, MER=0.1880, RTFx=2.73, coverage=1.00
+[starnet_asr_api] job=9724ae31-4ae8-42d5-88d2-cc5760f7e512 status=queued eta=45.0s
+[starnet_asr_api] job=9724ae31-4ae8-42d5-88d2-cc5760f7e512 status=processing
+[starnet_asr_api] job=9724ae31-4ae8-42d5-88d2-cc5760f7e512 status=completed processing=9.44s
+call_120: WER=0.2041, CER=0.0925, MER=0.2000, RTFx=4.84, coverage=1.00
+[progress] sample 120/? | elapsed 01:36:30 | avg 48.3s
+[starnet_asr_api] job=1a285468-22d2-4b12-be8a-e70088b98098 status=queued eta=183.0s
+[starnet_asr_api] job=1a285468-22d2-4b12-be8a-e70088b98098 status=processing
+[starnet_asr_api] job=1a285468-22d2-4b12-be8a-e70088b98098 status=completed processing=68.82s
+call_121: WER=0.2453, CER=0.1388, MER=0.2416, RTFx=2.66, coverage=1.00
+[starnet_asr_api] job=b875663d-d519-4a1d-9d9a-a6295b61c7c7 status=queued eta=268.0s
+[starnet_asr_api] job=b875663d-d519-4a1d-9d9a-a6295b61c7c7 status=processing
+[starnet_asr_api] job=b875663d-d519-4a1d-9d9a-a6295b61c7c7 status=completed processing=58.11s
+call_122: WER=0.3547, CER=0.2164, MER=0.3430, RTFx=4.62, coverage=1.00
+[starnet_asr_api] job=5bbc3d58-8dd0-4bbe-9050-6951fd892afa status=queued eta=30.0s
+[starnet_asr_api] job=5bbc3d58-8dd0-4bbe-9050-6951fd892afa status=processing
+[starnet_asr_api] job=5bbc3d58-8dd0-4bbe-9050-6951fd892afa status=completed processing=8.50s
+call_123: WER=0.2297, CER=0.1130, MER=0.2208, RTFx=3.60, coverage=1.00
+[starnet_asr_api] job=55403813-ccf7-4109-8585-cb9dd304e7e7 status=queued eta=139.0s
+[starnet_asr_api] job=55403813-ccf7-4109-8585-cb9dd304e7e7 status=processing
+[starnet_asr_api] job=55403813-ccf7-4109-8585-cb9dd304e7e7 status=completed processing=34.29s
+call_124: WER=0.1553, CER=0.0570, MER=0.1541, RTFx=4.08, coverage=1.00
+[starnet_asr_api] job=40d81a58-7bf6-4de0-b6df-fc60084fc1ac status=queued eta=120.0s
+[starnet_asr_api] job=40d81a58-7bf6-4de0-b6df-fc60084fc1ac status=processing
+[starnet_asr_api] job=40d81a58-7bf6-4de0-b6df-fc60084fc1ac status=completed processing=20.76s
+call_125: WER=0.3598, CER=0.2478, MER=0.3560, RTFx=5.80, coverage=1.00
+[starnet_asr_api] job=d0331a87-e685-45aa-a22e-7c2e69620a0f status=queued eta=140.0s
+[starnet_asr_api] job=d0331a87-e685-45aa-a22e-7c2e69620a0f status=processing
+[starnet_asr_api] job=d0331a87-e685-45aa-a22e-7c2e69620a0f status=completed processing=31.11s
+call_126: WER=0.2073, CER=0.1390, MER=0.2067, RTFx=4.51, coverage=1.00
+[starnet_asr_api] job=ac97e2f4-5253-43c8-8dba-809c2a38de33 status=queued eta=132.0s
+[starnet_asr_api] job=ac97e2f4-5253-43c8-8dba-809c2a38de33 status=processing
+[starnet_asr_api] job=ac97e2f4-5253-43c8-8dba-809c2a38de33 status=completed processing=22.74s
+call_127: WER=0.2800, CER=0.1739, MER=0.2775, RTFx=5.85, coverage=1.00
+[starnet_asr_api] job=411cc91b-75a6-45b0-a5f9-2aabd41ca832 status=queued eta=123.0s
+[starnet_asr_api] job=411cc91b-75a6-45b0-a5f9-2aabd41ca832 status=processing
+[starnet_asr_api] job=411cc91b-75a6-45b0-a5f9-2aabd41ca832 status=completed processing=23.97s
+call_128: WER=0.2500, CER=0.1519, MER=0.2460, RTFx=5.15, coverage=1.00
+[starnet_asr_api] job=21ec7643-84c8-4012-978e-88ceeabc1d38 status=queued eta=478.0s
+[starnet_asr_api] job=21ec7643-84c8-4012-978e-88ceeabc1d38 status=processing
+[starnet_asr_api] job=21ec7643-84c8-4012-978e-88ceeabc1d38 status=completed processing=67.05s
+call_129: WER=0.3627, CER=0.2343, MER=0.3589, RTFx=7.13, coverage=1.00
+[starnet_asr_api] job=8b3d2156-67bf-4186-825e-17ec78174b6b status=queued eta=177.0s
+[starnet_asr_api] job=8b3d2156-67bf-4186-825e-17ec78174b6b status=processing
+[starnet_asr_api] job=8b3d2156-67bf-4186-825e-17ec78174b6b status=completed processing=33.68s
+call_130: WER=0.3115, CER=0.1669, MER=0.3006, RTFx=5.27, coverage=1.00
+[progress] sample 130/? | elapsed 01:43:03 | avg 47.6s
+[starnet_asr_api] job=627c28fb-ef58-4606-ae37-c7d585876db9 status=queued eta=286.0s
+[starnet_asr_api] job=627c28fb-ef58-4606-ae37-c7d585876db9 status=processing
+[starnet_asr_api] job=627c28fb-ef58-4606-ae37-c7d585876db9 status=completed processing=71.88s
+call_131: WER=0.2412, CER=0.1433, MER=0.2330, RTFx=3.98, coverage=1.00
+[starnet_asr_api] job=4379dafa-f096-40b5-9027-7a0300fa9b06 status=queued eta=94.0s
+[starnet_asr_api] job=4379dafa-f096-40b5-9027-7a0300fa9b06 status=processing
+[starnet_asr_api] job=4379dafa-f096-40b5-9027-7a0300fa9b06 status=completed processing=31.83s
+call_132: WER=0.2945, CER=0.2191, MER=0.2905, RTFx=2.98, coverage=1.00
+[starnet_asr_api] job=b8f919f2-e663-4c6d-a68a-fd86a3bd6ed6 status=queued eta=240.0s
+[starnet_asr_api] job=b8f919f2-e663-4c6d-a68a-fd86a3bd6ed6 status=processing
+[starnet_asr_api] job=b8f919f2-e663-4c6d-a68a-fd86a3bd6ed6 status=completed processing=56.47s
+call_133: WER=0.2063, CER=0.1347, MER=0.2022, RTFx=4.26, coverage=1.00
+[starnet_asr_api] job=5ae73838-56ae-4d3d-a5f6-01469f272088 status=queued eta=142.0s
+[starnet_asr_api] job=5ae73838-56ae-4d3d-a5f6-01469f272088 status=processing
+[starnet_asr_api] job=5ae73838-56ae-4d3d-a5f6-01469f272088 status=completed processing=35.80s
+call_134: WER=0.2304, CER=0.1705, MER=0.2297, RTFx=3.98, coverage=1.00
+[starnet_asr_api] job=2fe43e82-1e67-4f28-95d2-2428fee14ff7 status=queued eta=231.0s
+[starnet_asr_api] job=2fe43e82-1e67-4f28-95d2-2428fee14ff7 status=processing
+[starnet_asr_api] job=2fe43e82-1e67-4f28-95d2-2428fee14ff7 status=completed processing=54.98s
+call_135: WER=0.3052, CER=0.1766, MER=0.2983, RTFx=4.21, coverage=1.00
+[starnet_asr_api] job=a3ba3e71-db70-454d-8013-8d0cdac37d3a status=queued eta=200.0s
+[starnet_asr_api] job=a3ba3e71-db70-454d-8013-8d0cdac37d3a status=processing
+[starnet_asr_api] job=a3ba3e71-db70-454d-8013-8d0cdac37d3a status=completed processing=61.00s
+call_136: WER=0.2389, CER=0.1390, MER=0.2356, RTFx=3.29, coverage=1.00
+[starnet_asr_api] job=2e943548-0dcf-4370-810c-3791ad8957c9 status=queued eta=112.0s
+[starnet_asr_api] job=2e943548-0dcf-4370-810c-3791ad8957c9 status=processing
+[starnet_asr_api] job=2e943548-0dcf-4370-810c-3791ad8957c9 status=completed processing=38.41s
+call_137: WER=0.3514, CER=0.2085, MER=0.3464, RTFx=2.94, coverage=1.00
+[starnet_asr_api] job=6ddab582-4a92-483b-bc35-df329db565a6 status=queued eta=215.0s
+[starnet_asr_api] job=6ddab582-4a92-483b-bc35-df329db565a6 status=processing
+[starnet_asr_api] job=6ddab582-4a92-483b-bc35-df329db565a6 status=completed processing=38.39s
+call_138: WER=0.2455, CER=0.1576, MER=0.2391, RTFx=5.62, coverage=1.00
+[starnet_asr_api] job=96927edb-baf0-411e-b74d-9d51c3d2eb3a status=queued eta=131.0s
+[starnet_asr_api] job=96927edb-baf0-411e-b74d-9d51c3d2eb3a status=processing
+[starnet_asr_api] job=96927edb-baf0-411e-b74d-9d51c3d2eb3a status=completed processing=20.09s
+call_139: WER=0.4071, CER=0.2283, MER=0.3826, RTFx=6.56, coverage=1.00
+[starnet_asr_api] job=dc684da3-dafc-431a-9ef2-b86fb2f7fc25 status=queued eta=286.0s
+[starnet_asr_api] job=dc684da3-dafc-431a-9ef2-b86fb2f7fc25 status=processing
+[starnet_asr_api] job=dc684da3-dafc-431a-9ef2-b86fb2f7fc25 status=completed processing=74.93s
+call_140: WER=0.2586, CER=0.1627, MER=0.2538, RTFx=3.82, coverage=1.00
+[progress] sample 140/? | elapsed 01:51:45 | avg 47.9s
+[starnet_asr_api] job=316186d3-eeef-455a-af61-b5ebcf3490a3 status=queued eta=148.0s
+[starnet_asr_api] job=316186d3-eeef-455a-af61-b5ebcf3490a3 status=processing
+[starnet_asr_api] job=316186d3-eeef-455a-af61-b5ebcf3490a3 status=completed processing=29.31s
+call_141: WER=0.3204, CER=0.1888, MER=0.3143, RTFx=5.07, coverage=1.00
+[starnet_asr_api] job=7a1d9bf5-686b-4717-9e90-f990c0c293b8 status=queued eta=115.0s
+[starnet_asr_api] job=7a1d9bf5-686b-4717-9e90-f990c0c293b8 status=processing
+[starnet_asr_api] job=7a1d9bf5-686b-4717-9e90-f990c0c293b8 status=completed processing=23.84s
+call_142: WER=0.4795, CER=0.3561, MER=0.4730, RTFx=4.82, coverage=1.00
+[starnet_asr_api] job=913c575c-8e42-4f2d-9160-9b472a79dae2 status=queued eta=77.0s
+[starnet_asr_api] job=913c575c-8e42-4f2d-9160-9b472a79dae2 status=processing
+[starnet_asr_api] job=913c575c-8e42-4f2d-9160-9b472a79dae2 status=completed processing=21.83s
+call_143: WER=0.2331, CER=0.1114, MER=0.2331, RTFx=3.54, coverage=1.00
+[starnet_asr_api] job=2a83d658-4227-43c7-9dcc-5ff49701c20a status=queued eta=105.0s
+[starnet_asr_api] job=2a83d658-4227-43c7-9dcc-5ff49701c20a status=processing
+[starnet_asr_api] job=2a83d658-4227-43c7-9dcc-5ff49701c20a status=completed processing=31.47s
+call_144: WER=0.3120, CER=0.1966, MER=0.3071, RTFx=3.37, coverage=1.00
+[starnet_asr_api] job=3630ecea-20f2-446c-927c-a828c3db22e9 status=queued eta=141.0s
+[starnet_asr_api] job=3630ecea-20f2-446c-927c-a828c3db22e9 status=processing
+[starnet_asr_api] job=3630ecea-20f2-446c-927c-a828c3db22e9 status=completed processing=32.85s
+call_145: WER=0.2680, CER=0.1955, MER=0.2665, RTFx=4.30, coverage=1.00
+[starnet_asr_api] job=3df07699-8341-4f6c-b3f1-8190c3c300e8 status=queued eta=111.0s
+[starnet_asr_api] job=3df07699-8341-4f6c-b3f1-8190c3c300e8 status=processing
+[starnet_asr_api] job=3df07699-8341-4f6c-b3f1-8190c3c300e8 status=completed processing=27.21s
+call_146: WER=0.2093, CER=0.1229, MER=0.2077, RTFx=4.11, coverage=1.00
+[starnet_asr_api] job=055861ca-3eea-45f7-bafd-c2b82a31c5a9 status=queued eta=181.0s
+[starnet_asr_api] job=055861ca-3eea-45f7-bafd-c2b82a31c5a9 status=processing
+[starnet_asr_api] job=055861ca-3eea-45f7-bafd-c2b82a31c5a9 status=completed processing=46.88s
+call_147: WER=0.2951, CER=0.1429, MER=0.2866, RTFx=3.87, coverage=1.00
+[starnet_asr_api] job=be59bb34-eb88-4e2d-a5b8-e0451c9afcd7 status=queued eta=110.0s
+[starnet_asr_api] job=be59bb34-eb88-4e2d-a5b8-e0451c9afcd7 status=processing
+[starnet_asr_api] job=be59bb34-eb88-4e2d-a5b8-e0451c9afcd7 status=completed processing=30.23s
+call_148: WER=0.2718, CER=0.1309, MER=0.2650, RTFx=3.67, coverage=1.00
+[starnet_asr_api] job=3c873413-0c9d-4cbb-a034-fd7398303f33 status=queued eta=221.0s
+[starnet_asr_api] job=3c873413-0c9d-4cbb-a034-fd7398303f33 status=processing
+[starnet_asr_api] job=3c873413-0c9d-4cbb-a034-fd7398303f33 status=completed processing=38.34s
+call_149: WER=0.2513, CER=0.1834, MER=0.2469, RTFx=5.78, coverage=1.00
+[starnet_asr_api] job=808af053-8660-4a24-b060-50250924b58a status=queued eta=98.0s
+[starnet_asr_api] job=808af053-8660-4a24-b060-50250924b58a status=processing
+[starnet_asr_api] job=808af053-8660-4a24-b060-50250924b58a status=completed processing=30.72s
+call_150: WER=0.2875, CER=0.1435, MER=0.2840, RTFx=3.20, coverage=1.00
+[progress] sample 150/? | elapsed 01:57:28 | avg 47.0s
+[starnet_asr_api] job=e1e10d96-21f2-481d-a836-1d25947f5ed8 status=queued eta=247.0s
+[starnet_asr_api] job=e1e10d96-21f2-481d-a836-1d25947f5ed8 status=processing
+[starnet_asr_api] job=e1e10d96-21f2-481d-a836-1d25947f5ed8 status=completed processing=71.64s
+call_151: WER=0.2030, CER=0.1308, MER=0.2007, RTFx=3.46, coverage=1.00
+[starnet_asr_api] job=685e99ab-ae5c-4464-94ca-4ad3af000575 status=queued eta=127.0s
+[starnet_asr_api] job=685e99ab-ae5c-4464-94ca-4ad3af000575 status=processing
+[starnet_asr_api] job=685e99ab-ae5c-4464-94ca-4ad3af000575 status=completed processing=31.41s
+call_152: WER=0.2461, CER=0.1695, MER=0.2446, RTFx=4.05, coverage=1.00
+[starnet_asr_api] job=296cafe8-4bee-4350-8c41-6e58aac76604 status=queued eta=60.0s
+[starnet_asr_api] job=296cafe8-4bee-4350-8c41-6e58aac76604 status=processing
+[starnet_asr_api] job=296cafe8-4bee-4350-8c41-6e58aac76604 status=completed processing=17.49s
+call_153: WER=0.2464, CER=0.1488, MER=0.2464, RTFx=3.48, coverage=1.00
+[starnet_asr_api] job=adc6a7f1-cd6f-49a6-8ef0-54193543af93 status=queued eta=218.0s
+[starnet_asr_api] job=adc6a7f1-cd6f-49a6-8ef0-54193543af93 status=processing
+[starnet_asr_api] job=adc6a7f1-cd6f-49a6-8ef0-54193543af93 status=completed processing=55.94s
+call_154: WER=0.2072, CER=0.1004, MER=0.2019, RTFx=3.91, coverage=1.00
+[starnet_asr_api] job=23c6be1a-1b9d-4b2f-8a8b-734dd9fd5020 status=queued eta=88.0s
+[starnet_asr_api] job=23c6be1a-1b9d-4b2f-8a8b-734dd9fd5020 status=processing
+[starnet_asr_api] job=23c6be1a-1b9d-4b2f-8a8b-734dd9fd5020 status=completed processing=28.36s
+call_155: WER=0.2595, CER=0.1909, MER=0.2577, RTFx=3.11, coverage=1.00
+[starnet_asr_api] job=04ce38ce-8c24-4e77-a33e-c0fe1576aed9 status=queued eta=224.0s
+[starnet_asr_api] job=04ce38ce-8c24-4e77-a33e-c0fe1576aed9 status=processing
+[starnet_asr_api] job=04ce38ce-8c24-4e77-a33e-c0fe1576aed9 status=completed processing=56.53s
+call_156: WER=0.1940, CER=0.1220, MER=0.1919, RTFx=3.98, coverage=1.00
+[starnet_asr_api] job=ce776fc0-b8f0-4d37-9d21-99876fff0387 status=queued eta=168.0s
+[starnet_asr_api] job=ce776fc0-b8f0-4d37-9d21-99876fff0387 status=processing
+[starnet_asr_api] job=ce776fc0-b8f0-4d37-9d21-99876fff0387 status=completed processing=33.79s
+call_157: WER=0.5455, CER=0.4667, MER=0.5455, RTFx=4.98, coverage=1.00
+[starnet_asr_api] job=370a138a-e3b0-4b37-bfb2-9a097a69ec05 status=queued eta=114.0s
+[starnet_asr_api] job=370a138a-e3b0-4b37-bfb2-9a097a69ec05 status=processing
+[starnet_asr_api] job=370a138a-e3b0-4b37-bfb2-9a097a69ec05 status=completed processing=27.72s
+call_158: WER=0.2330, CER=0.1284, MER=0.2286, RTFx=4.12, coverage=1.00
+[starnet_asr_api] job=23c95d73-4ed1-4829-8596-807bf364f8f1 status=queued eta=409.0s
+[starnet_asr_api] job=23c95d73-4ed1-4829-8596-807bf364f8f1 status=processing
+[starnet_asr_api] job=23c95d73-4ed1-4829-8596-807bf364f8f1 status=completed processing=99.99s
+call_159: WER=0.2600, CER=0.1650, MER=0.2566, RTFx=4.10, coverage=1.00
+[starnet_asr_api] job=4467327a-0fe9-4a49-b565-9de40fc3fe33 status=queued eta=305.0s
+[starnet_asr_api] job=4467327a-0fe9-4a49-b565-9de40fc3fe33 status=processing
+[starnet_asr_api] job=4467327a-0fe9-4a49-b565-9de40fc3fe33 status=completed processing=68.68s
+call_160: WER=0.2805, CER=0.1743, MER=0.2740, RTFx=4.45, coverage=1.00
+[progress] sample 160/? | elapsed 02:06:05 | avg 47.3s
+[starnet_asr_api] job=833668e1-3a16-4dc7-aa70-dceca19e0673 status=queued eta=296.0s
+[starnet_asr_api] job=833668e1-3a16-4dc7-aa70-dceca19e0673 status=processing
+[starnet_asr_api] job=833668e1-3a16-4dc7-aa70-dceca19e0673 status=completed processing=57.92s
+call_161: WER=0.2945, CER=0.1718, MER=0.2900, RTFx=5.11, coverage=1.00
+[starnet_asr_api] job=201bda60-8349-4086-a9b9-599afefbfcf6 status=queued eta=101.0s
+[starnet_asr_api] job=201bda60-8349-4086-a9b9-599afefbfcf6 status=processing
+[starnet_asr_api] job=201bda60-8349-4086-a9b9-599afefbfcf6 status=completed processing=23.48s
+call_162: WER=0.3315, CER=0.2020, MER=0.3207, RTFx=4.31, coverage=1.00
+[starnet_asr_api] job=09264f0b-58b7-4372-9e66-b04dd6c39a82 status=queued eta=118.0s
+[starnet_asr_api] job=09264f0b-58b7-4372-9e66-b04dd6c39a82 status=processing
+[starnet_asr_api] job=09264f0b-58b7-4372-9e66-b04dd6c39a82 status=completed processing=33.80s
+call_163: WER=0.2695, CER=0.2025, MER=0.2677, RTFx=3.50, coverage=1.00
+[starnet_asr_api] job=960af61d-9a3a-437f-939b-e5efec274a6b status=queued eta=301.0s
+[starnet_asr_api] job=960af61d-9a3a-437f-939b-e5efec274a6b status=processing
+[starnet_asr_api] job=960af61d-9a3a-437f-939b-e5efec274a6b status=completed processing=42.40s
+call_164: WER=0.2670, CER=0.1257, MER=0.2630, RTFx=7.11, coverage=1.00
+[starnet_asr_api] job=4f8ff6a0-899d-46fe-a902-5bee434c225b status=queued eta=190.0s
+[starnet_asr_api] job=4f8ff6a0-899d-46fe-a902-5bee434c225b status=processing
+[starnet_asr_api] job=4f8ff6a0-899d-46fe-a902-5bee434c225b status=completed processing=59.62s
+call_165: WER=0.2943, CER=0.1786, MER=0.2932, RTFx=3.19, coverage=1.00
+[starnet_asr_api] job=2c5a7093-fb35-44b4-9039-4c71657e6075 status=queued eta=297.0s
+[starnet_asr_api] job=2c5a7093-fb35-44b4-9039-4c71657e6075 status=processing
+[starnet_asr_api] job=2c5a7093-fb35-44b4-9039-4c71657e6075 status=completed processing=58.49s
+call_166: WER=0.3607, CER=0.2641, MER=0.3607, RTFx=5.08, coverage=1.00
+[starnet_asr_api] job=e70cfe31-3a52-4a7f-82ba-fc29f36b5b31 status=queued eta=197.0s
+[starnet_asr_api] job=e70cfe31-3a52-4a7f-82ba-fc29f36b5b31 status=processing
+[starnet_asr_api] job=e70cfe31-3a52-4a7f-82ba-fc29f36b5b31 status=completed processing=51.38s
+call_167: WER=0.1988, CER=0.1028, MER=0.1954, RTFx=3.84, coverage=1.00
+[starnet_asr_api] job=5ee7cb47-1d64-4e55-ac90-64aebe86b1b0 status=queued eta=193.0s
+[starnet_asr_api] job=5ee7cb47-1d64-4e55-ac90-64aebe86b1b0 status=processing
+[starnet_asr_api] job=5ee7cb47-1d64-4e55-ac90-64aebe86b1b0 status=completed processing=56.90s
+call_x183(1): WER=0.2530, CER=0.1598, MER=0.2483, RTFx=3.39, coverage=1.00
+[starnet_asr_api] job=9f257cdb-46d4-4ada-bbfb-a004e36bf55f status=queued eta=168.0s
+[starnet_asr_api] job=9f257cdb-46d4-4ada-bbfb-a004e36bf55f status=processing
+[starnet_asr_api] job=9f257cdb-46d4-4ada-bbfb-a004e36bf55f status=completed processing=38.93s
+call_169: WER=0.3147, CER=0.1478, MER=0.3057, RTFx=4.34, coverage=1.00
+[starnet_asr_api] job=b8bb7062-a491-404c-ba57-c83d82bd06c7 status=queued eta=167.0s
+[starnet_asr_api] job=b8bb7062-a491-404c-ba57-c83d82bd06c7 status=processing
+[starnet_asr_api] job=b8bb7062-a491-404c-ba57-c83d82bd06c7 status=completed processing=26.44s
+call_170: WER=0.1741, CER=0.1040, MER=0.1733, RTFx=6.34, coverage=1.00
+[progress] sample 170/? | elapsed 02:14:03 | avg 47.3s
+[starnet_asr_api] job=0950535d-b7f4-4e31-b95f-fbe32ba98086 status=queued eta=198.0s
+[starnet_asr_api] job=0950535d-b7f4-4e31-b95f-fbe32ba98086 status=processing
+[starnet_asr_api] job=0950535d-b7f4-4e31-b95f-fbe32ba98086 status=completed processing=53.06s
+call_171: WER=0.2235, CER=0.1409, MER=0.2214, RTFx=3.75, coverage=1.00
+[starnet_asr_api] job=6866ce82-334c-43d2-81a6-02fd851af5fe status=queued eta=115.0s
+[starnet_asr_api] job=6866ce82-334c-43d2-81a6-02fd851af5fe status=processing
+[starnet_asr_api] job=6866ce82-334c-43d2-81a6-02fd851af5fe status=completed processing=22.52s
+call_172: WER=0.3110, CER=0.2143, MER=0.3034, RTFx=5.11, coverage=1.00
+[starnet_asr_api] job=8e96c9cc-8c42-4656-8f72-94c9247e95f7 status=queued eta=107.0s
+[starnet_asr_api] job=8e96c9cc-8c42-4656-8f72-94c9247e95f7 status=processing
+[starnet_asr_api] job=8e96c9cc-8c42-4656-8f72-94c9247e95f7 status=completed processing=24.15s
+call_173: WER=0.1400, CER=0.0726, MER=0.1386, RTFx=4.46, coverage=1.00
+[starnet_asr_api] job=341e51a0-4c11-49b8-9850-809afa1559c9 status=queued eta=78.0s
+[starnet_asr_api] job=341e51a0-4c11-49b8-9850-809afa1559c9 status=processing
+[starnet_asr_api] job=341e51a0-4c11-49b8-9850-809afa1559c9 status=completed processing=18.61s
+call_174: WER=0.2321, CER=0.1378, MER=0.2321, RTFx=4.22, coverage=1.00
+[starnet_asr_api] job=89ef53d1-66c8-407d-b1ac-42367a8fdf62 status=queued eta=63.0s
+[starnet_asr_api] job=89ef53d1-66c8-407d-b1ac-42367a8fdf62 status=processing
+[starnet_asr_api] job=89ef53d1-66c8-407d-b1ac-42367a8fdf62 status=completed processing=20.68s
+call_175: WER=0.2480, CER=0.1053, MER=0.2422, RTFx=3.05, coverage=1.00
+[starnet_asr_api] job=209f4f5b-8dfb-4f47-b8b1-d1c80e610649 status=queued eta=298.0s
+[starnet_asr_api] job=209f4f5b-8dfb-4f47-b8b1-d1c80e610649 status=processing
+[starnet_asr_api] job=209f4f5b-8dfb-4f47-b8b1-d1c80e610649 status=completed processing=69.51s
+call_176: WER=0.2199, CER=0.1494, MER=0.2180, RTFx=4.30, coverage=1.00
+[starnet_asr_api] job=bb4ee281-b487-4f9f-8869-ec38e895f002 status=queued eta=136.0s
+[starnet_asr_api] job=bb4ee281-b487-4f9f-8869-ec38e895f002 status=processing
+[starnet_asr_api] job=bb4ee281-b487-4f9f-8869-ec38e895f002 status=completed processing=28.27s
+call_177: WER=0.2411, CER=0.1193, MER=0.2400, RTFx=4.83, coverage=1.00
+[starnet_asr_api] job=80e06fb8-9cb5-471e-921f-f1abd76beaf1 status=queued eta=103.0s
+[starnet_asr_api] job=80e06fb8-9cb5-471e-921f-f1abd76beaf1 status=processing
+[starnet_asr_api] job=80e06fb8-9cb5-471e-921f-f1abd76beaf1 status=completed processing=31.13s
+call_178: WER=0.2624, CER=0.1557, MER=0.2604, RTFx=3.34, coverage=1.00
+[starnet_asr_api] job=10d2c93f-ec5a-4524-8029-15267e0bcc97 status=queued eta=558.0s
+[starnet_asr_api] job=10d2c93f-ec5a-4524-8029-15267e0bcc97 status=processing
+[starnet_asr_api] job=10d2c93f-ec5a-4524-8029-15267e0bcc97 status=completed processing=237.98s
+call_179: WER=0.3299, CER=0.2480, MER=0.3274, RTFx=2.35, coverage=1.00
+[starnet_asr_api] job=195f91fe-09d5-4869-ba68-bd1be131aacc status=queued eta=169.0s
+[starnet_asr_api] job=195f91fe-09d5-4869-ba68-bd1be131aacc status=processing
+[starnet_asr_api] job=195f91fe-09d5-4869-ba68-bd1be131aacc status=completed processing=32.19s
+call_180: WER=0.1951, CER=0.0857, MER=0.1938, RTFx=5.27, coverage=1.00
+[progress] sample 180/? | elapsed 02:23:26 | avg 47.8s
+[starnet_asr_api] job=ffe8c839-5b8a-4a42-8f68-674760093eaf status=queued eta=69.0s
+[starnet_asr_api] job=ffe8c839-5b8a-4a42-8f68-674760093eaf status=processing
+[starnet_asr_api] job=ffe8c839-5b8a-4a42-8f68-674760093eaf status=completed processing=20.58s
+call_181: WER=0.2273, CER=0.1056, MER=0.2247, RTFx=3.40, coverage=1.00
+[starnet_asr_api] job=6f185b61-5433-4603-858f-e29fdffc08fb status=queued eta=354.0s
+[starnet_asr_api] job=6f185b61-5433-4603-858f-e29fdffc08fb status=processing
+[starnet_asr_api] job=6f185b61-5433-4603-858f-e29fdffc08fb status=completed processing=85.87s
+call_182: WER=0.2361, CER=0.1496, MER=0.2323, RTFx=4.13, coverage=1.00
+[starnet_asr_api] job=372cd9f5-b097-42b4-a30b-f554c9adc3f8 status=queued eta=821.0s
+[starnet_asr_api] job=372cd9f5-b097-42b4-a30b-f554c9adc3f8 status=processing
+[starnet_asr_api] job=372cd9f5-b097-42b4-a30b-f554c9adc3f8 status=completed processing=183.82s
+record01: WER=0.2159, CER=0.1255, MER=0.2112, RTFx=4.47, coverage=1.00
+[metrics] Dopočítávám SemDist po dokončení inference.
+[W1102 06:29:05.452566050 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1025507328 bytes (free: 349437952, total: 20989804544).
+[W1102 06:29:05.452622167 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1025507328 bytes (free: 349437952, total: 20989804544).
+Traceback (most recent call last):
+  File "./benchmarks/asr_eval/eval_asr.py", line 518, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "./benchmarks/asr_eval/eval_asr.py", line 513, in main
+    evaluate(config, config_path)
+  File "./benchmarks/asr_eval/eval_asr.py", line 341, in evaluate
+    compute_semdist(
+  File "./benchmarks/asr_eval/metrics/text_metrics.py", line 54, in compute_semdist
+    model = load_semantic_model(model_name, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./benchmarks/asr_eval/metrics/text_metrics.py", line 37, in load_semantic_model
+    return SentenceTransformer(model_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./benchmarks/.venv/lib/python3.12/site-packages/sentence_transformers/util/decorators.py", line 41, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "./benchmarks/.venv/lib/python3.12/site-packages/sentence_transformers/sentence_transformer/model.py", line 188, in __init__
+    super().__init__(
+  File "./benchmarks/.venv/lib/python3.12/site-packages/sentence_transformers/base/model.py", line 261, in __init__
+    self.to(device)
+  File "./benchmarks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1383, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "./benchmarks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "./benchmarks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "./benchmarks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 1 more time]
+  File "./benchmarks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 964, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "./benchmarks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1369, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 978.00 MiB. GPU 0 has a total capacity of 19.55 GiB of which 333.25 MiB is free. Process 3044 has 19.05 GiB memory in use. Including non-PyTorch memory, this process has 160.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+!!! asr_eval skončil chybou
+whisper-worker@1.service (PID 784985): po načtení modelů 8628 MiB (8.43 GiB), maximum během běhu 8866 MiB (8.66 GiB)
+GPU 0: maximum obsazení celé karty 8876 / 16311 MiB
+GPU 1: maximum obsazení celé karty 19685 / 20475 MiB
+Hotovo: ./benchmarks/vram_measurement/output/20261102_035625_vram_plain3

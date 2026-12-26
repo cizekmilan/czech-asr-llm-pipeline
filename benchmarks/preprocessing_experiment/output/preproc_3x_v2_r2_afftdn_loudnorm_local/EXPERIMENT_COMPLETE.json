@@ -1,0 +1,39 @@
+{
+  "repetition": 2,
+  "variant": "afftdn_loudnorm",
+  "dataset": "local",
+  "pipeline_sha256": {
+    "asr_pipeline_pya.py": "d7e5d866fff150747dc5e92ec4976c252c796c6446baeeed80241f45bb61428d",
+    "db.py": "679e57ef3cd5e4ae6cd7d0c197de2b2ca22b7d6eca1b3cd03a7b268d244b58ab",
+    "worker.py": "e580eb43bd1cf799458dbace2139ec9829aee691d220ddd0df0750af3149cc8c",
+    "llm_refiner.py": "a7d4ea895cc6eb51f1420ae8ac0407e398dff3a25f14a5bd608e4ee19db597f1",
+    "asr_pipeline_testnoCT2.py": "43aefb95141936b4ad06da1a79d7b89ac31d0173ccf93f80833a965f32f9a8a4",
+    "audio_segmentation.py": "587eaceaf14d5d57338f8514bea81dfac1a3104ac61d2d2ba8dcef7c4d65b633",
+    "misc.py": "4975d630ce3a19b28d94249429a14c70cd2d0a6011a84f1f5fef1f65bd768ba2",
+    "asr_pipeline.py": "017fabebfe0b9774b73f8bf5fe004b1e39549184294c2668ffd55ee46d4c81d6",
+    "enums.py": "57f32e9b20afcd344952b8eed63e6685ab437cc12bd41e3a340e971c56f42d0f",
+    "job_queue.py": "dd6ebf8967ac939ef9dccaad2398621b71bcc2deba49f9dc4680710065230acd",
+    "api.py": "37c2128ae237110eadf75ed5df720626af1b8fdcf6eb31fed18db576dc1e3a2a"
+  },
+  "filters": "afftdn,loudnorm=I=-16:TP=-1.5:LRA=11",
+  "source_sha256": "d72742a31354f649a906245f686a77ed3a6f0b6d1c8bda83952a63fa68fd24b9",
+  "ffmpeg": [
+    "ffmpeg",
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-nostdin",
+    "-i",
+    "INPUT",
+    "-af",
+    "afftdn,loudnorm=I=-16:TP=-1.5:LRA=11",
+    "-ac",
+    "1",
+    "-ar",
+    "16000",
+    "-c:a",
+    "pcm_s16le",
+    "OUTPUT"
+  ]
+}

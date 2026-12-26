@@ -1,0 +1,10 @@
+=== Evaluating model: models/hf/openai/whisper-medium ===
+Evaluating on 9009 samples (split: validation)
+Inference: 100%|██████████| 9009/9009 [2:12:30<00:00,  1.13it/s]
+Sample-level results saved to: cv17_validation_baseline_medium.json
+
+Results:
+WER raw:  22.85 %
+CER raw:  6.27 %
+WER norm: 20.05 %
+CER norm: 5.65 %

@@ -1,0 +1,39 @@
+{
+  "run_name": "cv17_parakeet_tdt_0_6b_v3",
+  "dataset": {
+    "type": "common_voice",
+    "name": "cv17",
+    "dataset": "fixie-ai/common_voice_17_0",
+    "data_dir": "cs",
+    "split": "test",
+    "streaming": true,
+    "audio_column": "audio",
+    "text_column": "sentence"
+  },
+  "model": {
+    "runner": "parakeet_tdt",
+    "name": "nvidia/parakeet-tdt-0.6b-v3",
+    "device": "auto",
+    "fp16": true
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 9067,
+  "failed_count": 0,
+  "total_audio_duration_sec": 41714.47959183674,
+  "total_inference_elapsed_sec": 707.2495464992244,
+  "mean_segment_coverage": 1.0000000636273507,
+  "rtf": 0.016954533615651978,
+  "rtfx": 58.981274428971986,
+  "wer": 0.0627357916514543,
+  "mer": 0.06249526436224219,
+  "wil": 0.11218603787125025,
+  "wip": 0.8878139621287497,
+  "cer": 0.016599055402042057,
+  "mean_semdist": 0.022947289872172125,
+  "mean_semantic_similarity": 0.9770527101278279,
+  "mean_rtfx": 59.208261021855456,
+  "peak_rss_mb": 3513.9375,
+  "peak_cpu_percent": 345.3,
+  "peak_vram_mb": 5540.0,
+  "total_benchmark_elapsed_sec": 1701
+}

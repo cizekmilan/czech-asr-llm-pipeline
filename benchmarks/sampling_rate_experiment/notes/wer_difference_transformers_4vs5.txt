@@ -1,0 +1,30 @@
+transformers: 4.48.3
+
+"Čtyři"
+"Tři"
+"Dva"
+
+
+| Varianta              | SR pro ASR | Úprava signálu                                 | WER     | CER    | Změna WER | Změna CER |
+| ----------------------+------------+------------------------------------------------+---------+--------+-----------+---------- |
+| Baseline 16k          | 16 kHz     | original audio resampled to 16 kHz             | 10.67 % | 3.21 % | 0.00 %    | 0.00 %    |
+| 8k -> 16k             | 16 kHz     | 16 kHz -> 8 kHz -> 16 kHz                      | 12.49 % | 4.02 % | +1.82 %   | +0.82 %   |
+| Low-pass 4 kHz        | 16 kHz     | 16 kHz, frequencies above about 4 kHz removed  | 12.88 % | 4.29 % | +2.22 %   | +1.08 %   |
+| Telephone narrowband  | 16 kHz     | 16 kHz, band-pass about 300-3400 Hz            | 15.27 % | 5.22 % | +4.60 %   | +2.01 %   |
+
+
+transformers: 5.12.1 (nárůst chybovosti)
+
+"4"
+"3"
+"2"
+
+| Varianta              | SR pro ASR | Úprava signálu                                 | WER     | CER    | Změna WER | Změna CER |
+| --------------------- | ---------- | ---------------------------------------------- | ------- | ------ | --------- | --------- |
+| Baseline 16k          | 16 kHz     | original audio resampled to 16 kHz             | 12.22 % | 5.54 % | 0.00 %    | 0.00 %    |
+| 8k -> 16k             | 16 kHz     | 16 kHz -> 8 kHz -> 16 kHz                      | 14.99 % | 8.90 % | +2.77 %   | +3.35 %   |
+| Low-pass 4 kHz        | 16 kHz     | 16 kHz, frequencies above about 4 kHz removed  | 13.70 % | 6.48 % | +1.48 %   | +0.94 %   |
+| Telephone narrowband  | 16 kHz     | 16 kHz, band-pass about 300-3400 Hz            | 14.80 % | 5.54 % | +2.58 %   | -0.01 %   |
+
+
+řešeno zde: [odkaz odstraněn]

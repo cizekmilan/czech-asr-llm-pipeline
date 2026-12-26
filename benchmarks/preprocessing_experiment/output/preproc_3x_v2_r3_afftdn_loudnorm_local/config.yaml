@@ -1,0 +1,33 @@
+dataset:
+  audio_extensions:
+  - .wav
+  name: local_starnet
+  path: data/local/raw
+  recursive: false
+  type: local_dir
+metrics:
+  advanced_metrics: true
+  normalize_text: true
+  semdist:
+    device: auto
+    enabled: true
+    model_name: BAAI/bge-m3
+model:
+  api_key_env: STARNET_ASR_API_KEY
+  base_url: http://127.0.0.1:8000
+  cache: false
+  name: starnet-asr-api
+  poll_interval_sec: 5.0
+  priority: normal
+  runner: starnet_asr_api
+  timeout_sec: 3600
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+run:
+  name: preproc_3x_v2_r3_afftdn_loudnorm_local
+  output_root: .postproc_experiments/preproc_3x_v2/preproc_3x_v2_r3_afftdn_loudnorm_local/20261027_224643/output
+segmentation:
+  enabled: false
+  max_segment_seconds: 0
+  method: none

@@ -1,0 +1,19 @@
+{
+  "tag": "vram_full",
+  "started_at": "2026-11-01T14:18:58",
+  "base_url": "http://asr-server.example.com:8000",
+  "api_version": "0.2.2",
+  "git_commit": "4fbf029e7",
+  "num_speakers": 2,
+  "audio_dir": "../../../asr_eval/data/local/raw",
+  "plain_predictions": null,
+  "thresholds": {
+    "minor_share": 0.05,
+    "switches_per_min": 20.0,
+    "long_turn_sec": 120.0,
+    "plain_similarity": 0.9,
+    "end_tolerance_sec": 1.0
+  },
+  "num_files": 183,
+  "finished_at": "2026-11-01T16:54:28"
+}

@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "call_001",
+    "peak_rss_mb": 764.48828125,
+    "peak_cpu_percent": 5.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_002",
+    "peak_rss_mb": 770.62890625,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_003",
+    "peak_rss_mb": 770.62890625,
+    "peak_cpu_percent": 13.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_004",
+    "peak_rss_mb": 779.1015625,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_005",
+    "peak_rss_mb": 779.375,
+    "peak_cpu_percent": 3.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_006",
+    "peak_rss_mb": 779.37890625,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_007",
+    "peak_rss_mb": 779.41015625,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_008",
+    "peak_rss_mb": 779.42578125,
+    "peak_cpu_percent": 14.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_009",
+    "peak_rss_mb": 782.28125,
+    "peak_cpu_percent": 31.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_010",
+    "peak_rss_mb": 782.30859375,
+    "peak_cpu_percent": 3.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_011",
+    "peak_rss_mb": 811.36328125,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_012",
+    "peak_rss_mb": 811.36328125,
+    "peak_cpu_percent": 5.1,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_013",
+    "peak_rss_mb": 834.4296875,
+    "peak_cpu_percent": 7.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_014",
+    "peak_rss_mb": 783.8671875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_015",
+    "peak_rss_mb": 795.15234375,
+    "peak_cpu_percent": 7.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_016",
+    "peak_rss_mb": 795.15234375,
+    "peak_cpu_percent": 7.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_017",
+    "peak_rss_mb": 795.16015625,
+    "peak_cpu_percent": 9.2,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_018",
+    "peak_rss_mb": 795.40234375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_019",
+    "peak_rss_mb": 795.43359375,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_020",
+    "peak_rss_mb": 856.296875,
+    "peak_cpu_percent": 11.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_021",
+    "peak_rss_mb": 864.85546875,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_022",
+    "peak_rss_mb": 825.1875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_023",
+    "peak_rss_mb": 825.1875,
+    "peak_cpu_percent": 15.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_024",
+    "peak_rss_mb": 769.984375,
+    "peak_cpu_percent": 8.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_025",
+    "peak_rss_mb": 772.57421875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_026",
+    "peak_rss_mb": 795.796875,
+    "peak_cpu_percent": 4.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_027",
+    "peak_rss_mb": 795.81640625,
+    "peak_cpu_percent": 12.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_028",
+    "peak_rss_mb": 817.421875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_029",
+    "peak_rss_mb": 763.671875,
+    "peak_cpu_percent": 7.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_030",
+    "peak_rss_mb": 799.93359375,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_031",
+    "peak_rss_mb": 814.48828125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_032",
+    "peak_rss_mb": 814.48828125,
+    "peak_cpu_percent": 3.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_033",
+    "peak_rss_mb": 817.7734375,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_034",
+    "peak_rss_mb": 835.35546875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_035",
+    "peak_rss_mb": 781.44921875,
+    "peak_cpu_percent": 14.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_036",
+    "peak_rss_mb": 825.8203125,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_037",
+    "peak_rss_mb": 849.2109375,
+    "peak_cpu_percent": 10.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_038",
+    "peak_rss_mb": 792.73828125,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_039",
+    "peak_rss_mb": 845.64453125,
+    "peak_cpu_percent": 9.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_040",
+    "peak_rss_mb": 866.23046875,
+    "peak_cpu_percent": 16.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_041",
+    "peak_rss_mb": 866.234375,
+    "peak_cpu_percent": 9.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_042",
+    "peak_rss_mb": 785.71484375,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_043",
+    "peak_rss_mb": 813.39453125,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_044",
+    "peak_rss_mb": 813.39453125,
+    "peak_cpu_percent": 5.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_045",
+    "peak_rss_mb": 813.39453125,
+    "peak_cpu_percent": 7.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_046",
+    "peak_rss_mb": 823.91796875,
+    "peak_cpu_percent": 11.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_047",
+    "peak_rss_mb": 831.84765625,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_048",
+    "peak_rss_mb": 831.84765625,
+    "peak_cpu_percent": 8.2,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_049",
+    "peak_rss_mb": 831.84765625,
+    "peak_cpu_percent": 5.1,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_050",
+    "peak_rss_mb": 831.8515625,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_051",
+    "peak_rss_mb": 835.73046875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_052",
+    "peak_rss_mb": 835.9921875,
+    "peak_cpu_percent": 5.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_053",
+    "peak_rss_mb": 836.046875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_054",
+    "peak_rss_mb": 836.05859375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_055",
+    "peak_rss_mb": 776.87890625,
+    "peak_cpu_percent": 7.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_056",
+    "peak_rss_mb": 831.46484375,
+    "peak_cpu_percent": 21.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_057",
+    "peak_rss_mb": 831.4765625,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_058",
+    "peak_rss_mb": 831.48046875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_059",
+    "peak_rss_mb": 831.48828125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_060",
+    "peak_rss_mb": 831.50390625,
+    "peak_cpu_percent": 12.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_061",
+    "peak_rss_mb": 856.0703125,
+    "peak_cpu_percent": 9.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_062",
+    "peak_rss_mb": 797.2421875,
+    "peak_cpu_percent": 6.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_063",
+    "peak_rss_mb": 797.2421875,
+    "peak_cpu_percent": 11.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_064",
+    "peak_rss_mb": 797.2421875,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_065",
+    "peak_rss_mb": 846.1875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_066",
+    "peak_rss_mb": 846.43359375,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_067",
+    "peak_rss_mb": 773.5859375,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_068",
+    "peak_rss_mb": 810.29296875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_069",
+    "peak_rss_mb": 810.29296875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_070",
+    "peak_rss_mb": 818.34375,
+    "peak_cpu_percent": 6.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_071",
+    "peak_rss_mb": 818.34375,
+    "peak_cpu_percent": 8.1,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_072",
+    "peak_rss_mb": 841.9140625,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_073",
+    "peak_rss_mb": 841.9140625,
+    "peak_cpu_percent": 4.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_074",
+    "peak_rss_mb": 841.9140625,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_075",
+    "peak_rss_mb": 841.9140625,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_076",
+    "peak_rss_mb": 775.64453125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_077",
+    "peak_rss_mb": 778.99609375,
+    "peak_cpu_percent": 3.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_078",
+    "peak_rss_mb": 778.99609375,
+    "peak_cpu_percent": 4.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_079",
+    "peak_rss_mb": 811.45703125,
+    "peak_cpu_percent": 22.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_080",
+    "peak_rss_mb": 847.51953125,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_081",
+    "peak_rss_mb": 847.51953125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_082",
+    "peak_rss_mb": 847.51953125,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_083",
+    "peak_rss_mb": 773.5859375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_084",
+    "peak_rss_mb": 808.50390625,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_085",
+    "peak_rss_mb": 823.8203125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_086",
+    "peak_rss_mb": 823.8203125,
+    "peak_cpu_percent": 6.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_087",
+    "peak_rss_mb": 949.2890625,
+    "peak_cpu_percent": 17.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_088",
+    "peak_rss_mb": 803.24609375,
+    "peak_cpu_percent": 6.2,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_089",
+    "peak_rss_mb": 870.51171875,
+    "peak_cpu_percent": 11.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_090",
+    "peak_rss_mb": 870.51171875,
+    "peak_cpu_percent": 14.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_091",
+    "peak_rss_mb": 826.91796875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_092",
+    "peak_rss_mb": 896.52734375,
+    "peak_cpu_percent": 11.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_093",
+    "peak_rss_mb": 841.28515625,
+    "peak_cpu_percent": 7.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_094",
+    "peak_rss_mb": 841.28515625,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_095",
+    "peak_rss_mb": 841.28515625,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_096",
+    "peak_rss_mb": 841.28515625,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_097",
+    "peak_rss_mb": 841.28515625,
+    "peak_cpu_percent": 16.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_098",
+    "peak_rss_mb": 858.93359375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_099",
+    "peak_rss_mb": 859.12109375,
+    "peak_cpu_percent": 17.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_100",
+    "peak_rss_mb": 790.09765625,
+    "peak_cpu_percent": 13.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_101",
+    "peak_rss_mb": 816.43359375,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_102",
+    "peak_rss_mb": 832.6640625,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_103",
+    "peak_rss_mb": 847.7421875,
+    "peak_cpu_percent": 22.1,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_104",
+    "peak_rss_mb": 847.7421875,
+    "peak_cpu_percent": 5.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_105",
+    "peak_rss_mb": 847.7421875,
+    "peak_cpu_percent": 6.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_106",
+    "peak_rss_mb": 847.7421875,
+    "peak_cpu_percent": 6.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_107",
+    "peak_rss_mb": 855.21484375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_108",
+    "peak_rss_mb": 899.9609375,
+    "peak_cpu_percent": 13.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_109",
+    "peak_rss_mb": 832.234375,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_110",
+    "peak_rss_mb": 837.12890625,
+    "peak_cpu_percent": 28.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_111",
+    "peak_rss_mb": 837.12890625,
+    "peak_cpu_percent": 7.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_112",
+    "peak_rss_mb": 837.12890625,
+    "peak_cpu_percent": 7.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_113",
+    "peak_rss_mb": 773.6484375,
+    "peak_cpu_percent": 12.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_114",
+    "peak_rss_mb": 780.6640625,
+    "peak_cpu_percent": 12.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_115",
+    "peak_rss_mb": 780.6640625,
+    "peak_cpu_percent": 8.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_116",
+    "peak_rss_mb": 780.6640625,
+    "peak_cpu_percent": 16.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_117",
+    "peak_rss_mb": 780.6640625,
+    "peak_cpu_percent": 5.1,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_118",
+    "peak_rss_mb": 838.07421875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_119",
+    "peak_rss_mb": 773.6484375,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_120",
+    "peak_rss_mb": 778.92578125,
+    "peak_cpu_percent": 10.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_121",
+    "peak_rss_mb": 818.22265625,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_122",
+    "peak_rss_mb": 842.67578125,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_123",
+    "peak_rss_mb": 773.6484375,
+    "peak_cpu_percent": 8.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_124",
+    "peak_rss_mb": 807.65234375,
+    "peak_cpu_percent": 3.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_125",
+    "peak_rss_mb": 822.34765625,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_126",
+    "peak_rss_mb": 823.63671875,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_127",
+    "peak_rss_mb": 823.63671875,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_128",
+    "peak_rss_mb": 823.64453125,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_129",
+    "peak_rss_mb": 876.58203125,
+    "peak_cpu_percent": 13.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_130",
+    "peak_rss_mb": 816.88671875,
+    "peak_cpu_percent": 5.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_131",
+    "peak_rss_mb": 842.75,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_132",
+    "peak_rss_mb": 790.8984375,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_133",
+    "peak_rss_mb": 849.41796875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_134",
+    "peak_rss_mb": 849.41796875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_135",
+    "peak_rss_mb": 857.66796875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_136",
+    "peak_rss_mb": 857.66796875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_137",
+    "peak_rss_mb": 813.05078125,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_138",
+    "peak_rss_mb": 852.5078125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_139",
+    "peak_rss_mb": 852.5078125,
+    "peak_cpu_percent": 13.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_140",
+    "peak_rss_mb": 852.70703125,
+    "peak_cpu_percent": 24.4,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_141",
+    "peak_rss_mb": 852.5390625,
+    "peak_cpu_percent": 8.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_142",
+    "peak_rss_mb": 852.5390625,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_143",
+    "peak_rss_mb": 792.2265625,
+    "peak_cpu_percent": 6.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_144",
+    "peak_rss_mb": 811.30078125,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_145",
+    "peak_rss_mb": 828.57421875,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_146",
+    "peak_rss_mb": 828.57421875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_147",
+    "peak_rss_mb": 832.95703125,
+    "peak_cpu_percent": 11.3,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_148",
+    "peak_rss_mb": 832.90234375,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_149",
+    "peak_rss_mb": 846.82421875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_150",
+    "peak_rss_mb": 846.82421875,
+    "peak_cpu_percent": 8.2,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_151",
+    "peak_rss_mb": 860.23046875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_152",
+    "peak_rss_mb": 799.9453125,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_153",
+    "peak_rss_mb": 799.9453125,
+    "peak_cpu_percent": 8.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_154",
+    "peak_rss_mb": 839.6484375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_155",
+    "peak_rss_mb": 839.90625,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_156",
+    "peak_rss_mb": 854.6015625,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_157",
+    "peak_rss_mb": 854.8359375,
+    "peak_cpu_percent": 9.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_158",
+    "peak_rss_mb": 854.85546875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_159",
+    "peak_rss_mb": 881.9296875,
+    "peak_cpu_percent": 11.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_160",
+    "peak_rss_mb": 881.890625,
+    "peak_cpu_percent": 8.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_161",
+    "peak_rss_mb": 854.96875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_162",
+    "peak_rss_mb": 854.96875,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_163",
+    "peak_rss_mb": 854.96875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_164",
+    "peak_rss_mb": 854.96875,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_165",
+    "peak_rss_mb": 854.96875,
+    "peak_cpu_percent": 26.2,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_166",
+    "peak_rss_mb": 854.96875,
+    "peak_cpu_percent": 7.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_167",
+    "peak_rss_mb": 862.8515625,
+    "peak_cpu_percent": 7.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_x183(1)",
+    "peak_rss_mb": 862.82421875,
+    "peak_cpu_percent": 6.2,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_169",
+    "peak_rss_mb": 862.24609375,
+    "peak_cpu_percent": 13.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_170",
+    "peak_rss_mb": 803.046875,
+    "peak_cpu_percent": 7.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_171",
+    "peak_rss_mb": 836.546875,
+    "peak_cpu_percent": 5.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_172",
+    "peak_rss_mb": 833.30078125,
+    "peak_cpu_percent": 9.7,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_173",
+    "peak_rss_mb": 833.09375,
+    "peak_cpu_percent": 14.0,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_174",
+    "peak_rss_mb": 832.96875,
+    "peak_cpu_percent": 3.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_175",
+    "peak_rss_mb": 832.85546875,
+    "peak_cpu_percent": 10.1,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_176",
+    "peak_rss_mb": 847.87109375,
+    "peak_cpu_percent": 9.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_177",
+    "peak_rss_mb": 843.64453125,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_178",
+    "peak_rss_mb": 779.80078125,
+    "peak_cpu_percent": 3.9,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_179",
+    "peak_rss_mb": 881.46875,
+    "peak_cpu_percent": 15.6,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_180",
+    "peak_rss_mb": 803.4609375,
+    "peak_cpu_percent": 5.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_181",
+    "peak_rss_mb": 803.265625,
+    "peak_cpu_percent": 4.5,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "call_182",
+    "peak_rss_mb": 823.0234375,
+    "peak_cpu_percent": 9.8,
+    "peak_vram_mb": null
+  },
+  {
+    "id": "record01",
+    "peak_rss_mb": 983.8125,
+    "peak_cpu_percent": 19.6,
+    "peak_vram_mb": null
+  }
+]

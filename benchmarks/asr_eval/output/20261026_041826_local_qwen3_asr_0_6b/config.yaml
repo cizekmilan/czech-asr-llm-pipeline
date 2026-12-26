@@ -1,0 +1,39 @@
+run:
+  name: local_qwen3_asr_0_6b
+  output_root: output
+
+dataset:
+  type: local_dir
+  name: local_starnet
+  path: data/local/raw
+  audio_extensions:
+    - .wav
+  recursive: false
+  # max_samples: 20
+
+model:
+  runner: qwen3_asr
+  name: Qwen/Qwen3-ASR-0.6B
+  # volitelně lze použít lokální adresář se staženým modelem
+  model_path: models/hf/Qwen/Qwen3-ASR-0.6B
+  device: auto
+  dtype: bfloat16
+  language: cs
+  max_inference_batch_size: 1
+
+segmentation:
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

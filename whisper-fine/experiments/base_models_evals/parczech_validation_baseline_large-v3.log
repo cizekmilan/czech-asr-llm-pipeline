@@ -1,0 +1,10 @@
+=== Evaluating model: models/hf/openai/whisper-large-v3 ===
+Evaluating on 20428 samples (split: validation)
+Inference: 100%|██████████| 20428/20428 [5:44:28<00:00,  1.01s/it]
+Sample-level results saved to: parczech_validation_baseline_large-v3.json
+
+Results:
+WER raw:  16.48 %
+CER raw:  5.83 %
+WER norm: 8.75 %
+CER norm: 4.44 %

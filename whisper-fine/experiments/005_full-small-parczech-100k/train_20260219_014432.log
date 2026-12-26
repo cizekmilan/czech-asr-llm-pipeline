@@ -1,0 +1,97 @@
+Device: cuda
+Model: openai/whisper-small
+Dataset: parczech4speech
+Train samples: 100000 (203h56m55s)
+Validation samples: 20000 (42h32m16s)
+
+=== Epoch 1/15 ===
+Train loss: 3.396251442641382
+Val loss: 2.8769042194841767
+Val WER: 102.37931142508067
+Saved BEST model.
+
+=== Epoch 2/15 ===
+Train loss: 2.3245680522857683
+Val loss: 2.6264919153036783
+Val WER: 102.53814103568185
+No improvement (1/15)
+
+=== Epoch 3/15 ===
+Train loss: 2.0864035755262416
+Val loss: 2.5214486834340204
+Val WER: 99.7074026502929
+Saved BEST model.
+
+=== Epoch 4/15 ===
+Train loss: 1.7855158826897561
+Val loss: 2.2318100616954766
+Val WER: 101.58359700510636
+No improvement (1/15)
+
+=== Epoch 5/15 ===
+Train loss: 1.3498462099183925
+Val loss: 1.8618066261370723
+Val WER: 108.6667084364525
+No improvement (2/15)
+
+=== Epoch 6/15 ===
+Train loss: 0.9330765355190099
+Val loss: 1.5485958156113426
+Val WER: 111.05949061746185
+No improvement (3/15)
+
+=== Epoch 7/15 ===
+Train loss: 0.6461502584370755
+Val loss: 1.3909508479288972
+Val WER: 98.16515773315372
+Saved BEST model.
+
+=== Epoch 8/15 ===
+Train loss: 0.451000678066405
+Val loss: 1.227160825135228
+Val WER: 98.36126687760408
+No improvement (1/15)
+
+=== Epoch 9/15 ===
+Train loss: 0.3125370145034729
+Val loss: 1.1882161972240899
+Val WER: 98.11440744337584
+Saved BEST model.
+
+=== Epoch 10/15 ===
+Train loss: 0.232744498181938
+Val loss: 1.1288609731311616
+Val WER: 98.80454872967638
+No improvement (1/15)
+
+=== Epoch 11/15 ===
+Train loss: 0.15530235569635722
+Val loss: 1.1165849355082162
+Val WER: 103.03248645092573
+No improvement (2/15)
+
+=== Epoch 12/15 ===
+Train loss: 0.12234568737938246
+Val loss: 1.1035735287224522
+Val WER: 99.31518436139218
+No improvement (3/15)
+
+=== Epoch 13/15 ===
+Train loss: 0.09753636099631711
+Val loss: 1.0982419541849495
+Val WER: 100.50875599135365
+No improvement (4/15)
+
+=== Epoch 14/15 ===
+Train loss: 0.08691711349845391
+Val loss: 1.0856004218323925
+Val WER: 100.99057047084992
+No improvement (5/15)
+
+=== Epoch 15/15 ===
+Train loss: 0.06893314117886322
+Val loss: 1.10859266409097
+Val WER: 100.15851633720747
+No improvement (6/15)
+Training finished.
+Doba běhu: 395762 sekund

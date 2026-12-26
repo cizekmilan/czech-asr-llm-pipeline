@@ -1,0 +1,10 @@
+=== Evaluating model: models/hf/openai/whisper-small ===
+Evaluating on 9009 samples (split: validation)
+Inference: 100%|██████████| 9009/9009 [25:18<00:00,  5.93it/s]
+Sample-level results saved to: cv17_validation_baseline_small.json
+
+Results:
+WER raw:  40.09 %
+CER raw:  11.01 %
+WER norm: 37.16 %
+CER norm: 10.23 %

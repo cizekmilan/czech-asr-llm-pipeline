@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_qwen3_asr_1_7b`
+- Model: `Qwen/Qwen3-ASR-1.7B`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 183
+- Failed: 0
+- WER: 0.8767
+- MER: 0.7572
+- WIL: 0.9039
+- WIP: 0.0961
+- CER: 0.6455
+- Mean SemDist: 0.2533
+- Mean semantic similarity: 0.7467
+- Total RTF: 0.3039
+- Total RTFx: 3.2901
+- Mean RTFx: 5.3355
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 3064.1
+- Peak CPU %: 563.8
+- Peak VRAM MiB: 26448.0
+- Total inference seconds: 9455.900
+- Total benchmark seconds: 9495 (2h38m15s)

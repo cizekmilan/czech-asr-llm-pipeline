@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_cloud_google_chirp3`
+- Model: `chirp_3`
+- GPU name: `None`
+- Samples: 183
+- Failed: 0
+- WER: 0.2252
+- MER: 0.2179
+- WIL: 0.3039
+- WIP: 0.6961
+- CER: 0.1396
+- Mean SemDist: 0.0685
+- Mean semantic similarity: 0.9315
+- Total RTF: 0.1973
+- Total RTFx: 5.0696
+- Mean RTFx: 5.1836
+- Mean segment coverage: 0.8427
+- Peak RSS MiB: N/A
+- Peak CPU %: N/A
+- Peak VRAM MiB: N/A
+- Total inference seconds: 6136.768
+- Total benchmark seconds: 2497 (41m37s)

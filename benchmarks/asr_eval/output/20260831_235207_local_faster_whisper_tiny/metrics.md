@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_faster_whisper_tiny`
+- Model: `tiny-ct2`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 183
+- Failed: 0
+- WER: 0.9215
+- MER: 0.8349
+- WIL: 0.9652
+- WIP: 0.0348
+- CER: 0.5662
+- Mean SemDist: 0.3629
+- Mean semantic similarity: 0.6371
+- Total RTF: 0.0096
+- Total RTFx: 103.6711
+- Mean RTFx: 108.9228
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 1612.3
+- Peak CPU %: 608.3
+- Peak VRAM MiB: 756.0
+- Total inference seconds: 300.090
+- Total benchmark seconds: 319 (5m19s)

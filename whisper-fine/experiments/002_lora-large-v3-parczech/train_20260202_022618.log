@@ -1,0 +1,332 @@
+Device: cuda
+Base model: openai/whisper-large-v3
+
+========== TRAINING SETUP ==========
+-- Training hyperparameters --
+Epochs (max): 10
+Batch size: 16
+Learning rate: 1e-05
+Early stop patience: 2
+Min WER improvement: 0.05
+
+-- LoRA config (from model.peft_config) --
+Adapter: default
+  peft_type: PeftType.LORA
+  auto_mapping: None
+  base_model_name_or_path: openai/whisper-large-v3
+  revision: None
+  task_type: None
+  inference_mode: False
+  r: 16
+  target_modules: {'q_proj', 'v_proj'}
+  lora_alpha: 32
+  lora_dropout: 0.05
+  fan_in_fan_out: False
+  bias: none
+  use_rslora: False
+  modules_to_save: None
+  init_lora_weights: True
+  layers_to_transform: None
+  layers_pattern: None
+  rank_pattern: {}
+  alpha_pattern: {}
+  megatron_config: None
+  megatron_core: megatron.core
+  loftq_config: {}
+  use_dora: False
+  layer_replication: None
+  runtime_config: LoraRuntimeConfig(ephemeral_gpu_offload=False)
+  _custom_modules: None
+
+trainable params: 7,864,320 || all params: 1,551,354,880 || trainable%: 0.5069
+====================================
+
+trainable params: 7,864,320 || all params: 1,551,354,880 || trainable%: 0.5069
+Loading training dataset...
+Dataset: parczech4speech
+Train samples: 20000
+Validation samples: 3000
+
+=== Epoch 1/10 ===
+Step 0, loss: 2.1208
+Step 50, loss: 2.1711
+Step 100, loss: 0.9173
+Step 150, loss: 1.2541
+Step 200, loss: 0.8803
+Step 250, loss: 1.1871
+Step 300, loss: 0.7823
+Step 350, loss: 0.9443
+Step 400, loss: 0.8630
+Step 450, loss: 0.8194
+Step 500, loss: 0.6816
+Step 550, loss: 0.7705
+Step 600, loss: 0.6009
+Step 650, loss: 0.5399
+Step 700, loss: 0.3873
+Step 750, loss: 0.3559
+Step 800, loss: 0.3664
+Step 850, loss: 0.2242
+Step 900, loss: 0.2179
+Step 950, loss: 0.3103
+Step 1000, loss: 0.2510
+Step 1050, loss: 0.2470
+Step 1100, loss: 0.2554
+Step 1150, loss: 0.2225
+Step 1200, loss: 0.1794
+Training loss (avg.): 0.6398
+Validation loss: 0.1550
+Validation WER: 5.45 %
+WER improved, saving checkpoint.
+
+=== Epoch 2/10 ===
+Step 0, loss: 0.1646
+Step 50, loss: 0.1187
+Step 100, loss: 0.1049
+Step 150, loss: 0.0973
+Step 200, loss: 0.2078
+Step 250, loss: 0.1314
+Step 300, loss: 0.1352
+Step 350, loss: 0.1020
+Step 400, loss: 0.1117
+Step 450, loss: 0.1019
+Step 500, loss: 0.1719
+Step 550, loss: 0.1029
+Step 600, loss: 0.1261
+Step 650, loss: 0.1412
+Step 700, loss: 0.1052
+Step 750, loss: 0.1427
+Step 800, loss: 0.1594
+Step 850, loss: 0.1626
+Step 900, loss: 0.1344
+Step 950, loss: 0.1315
+Step 1000, loss: 0.1010
+Step 1050, loss: 0.1465
+Step 1100, loss: 0.1183
+Step 1150, loss: 0.1105
+Step 1200, loss: 0.0794
+Training loss (avg.): 0.1255
+Validation loss: 0.1072
+Validation WER: 4.96 %
+WER improved, saving checkpoint.
+
+=== Epoch 3/10 ===
+Step 0, loss: 0.1661
+Step 50, loss: 0.1148
+Step 100, loss: 0.0678
+Step 150, loss: 0.0947
+Step 200, loss: 0.1115
+Step 250, loss: 0.1130
+Step 300, loss: 0.0897
+Step 350, loss: 0.1228
+Step 400, loss: 0.1292
+Step 450, loss: 0.0875
+Step 500, loss: 0.1571
+Step 550, loss: 0.1168
+Step 600, loss: 0.1431
+Step 650, loss: 0.0930
+Step 700, loss: 0.0554
+Step 750, loss: 0.0975
+Step 800, loss: 0.1091
+Step 850, loss: 0.0981
+Step 900, loss: 0.1161
+Step 950, loss: 0.0919
+Step 1000, loss: 0.0894
+Step 1050, loss: 0.1353
+Step 1100, loss: 0.0731
+Step 1150, loss: 0.1078
+Step 1200, loss: 0.0844
+Training loss (avg.): 0.1073
+Validation loss: 0.1009
+Validation WER: 4.80 %
+WER improved, saving checkpoint.
+
+=== Epoch 4/10 ===
+Step 0, loss: 0.0802
+Step 50, loss: 0.1026
+Step 100, loss: 0.1071
+Step 150, loss: 0.0995
+Step 200, loss: 0.1117
+Step 250, loss: 0.1070
+Step 300, loss: 0.0820
+Step 350, loss: 0.0812
+Step 400, loss: 0.0942
+Step 450, loss: 0.0761
+Step 500, loss: 0.1406
+Step 550, loss: 0.1123
+Step 600, loss: 0.0795
+Step 650, loss: 0.0840
+Step 700, loss: 0.0811
+Step 750, loss: 0.0930
+Step 800, loss: 0.1022
+Step 850, loss: 0.0852
+Step 900, loss: 0.0760
+Step 950, loss: 0.0475
+Step 1000, loss: 0.1169
+Step 1050, loss: 0.0947
+Step 1100, loss: 0.0957
+Step 1150, loss: 0.1200
+Step 1200, loss: 0.0786
+Training loss (avg.): 0.0987
+Validation loss: 0.0969
+Validation WER: 4.67 %
+WER improved, saving checkpoint.
+
+=== Epoch 5/10 ===
+Step 0, loss: 0.1372
+Step 50, loss: 0.1156
+Step 100, loss: 0.0691
+Step 150, loss: 0.1016
+Step 200, loss: 0.0577
+Step 250, loss: 0.1458
+Step 300, loss: 0.0795
+Step 350, loss: 0.1239
+Step 400, loss: 0.0950
+Step 450, loss: 0.1233
+Step 500, loss: 0.0733
+Step 550, loss: 0.0893
+Step 600, loss: 0.0829
+Step 650, loss: 0.0627
+Step 700, loss: 0.0487
+Step 750, loss: 0.0704
+Step 800, loss: 0.1008
+Step 850, loss: 0.1476
+Step 900, loss: 0.0751
+Step 950, loss: 0.0949
+Step 1000, loss: 0.0864
+Step 1050, loss: 0.1104
+Step 1100, loss: 0.0907
+Step 1150, loss: 0.0693
+Step 1200, loss: 0.0685
+Training loss (avg.): 0.0929
+Validation loss: 0.0944
+Validation WER: 4.55 %
+WER improved, saving checkpoint.
+
+=== Epoch 6/10 ===
+Step 0, loss: 0.1249
+Step 50, loss: 0.1033
+Step 100, loss: 0.1261
+Step 150, loss: 0.1006
+Step 200, loss: 0.0682
+Step 250, loss: 0.0793
+Step 300, loss: 0.1250
+Step 350, loss: 0.0482
+Step 400, loss: 0.0759
+Step 450, loss: 0.0988
+Step 500, loss: 0.0747
+Step 550, loss: 0.1145
+Step 600, loss: 0.0928
+Step 650, loss: 0.1175
+Step 700, loss: 0.0617
+Step 750, loss: 0.0616
+Step 800, loss: 0.0972
+Step 850, loss: 0.0591
+Step 900, loss: 0.0897
+Step 950, loss: 0.0946
+Step 1000, loss: 0.0453
+Step 1050, loss: 0.0783
+Step 1100, loss: 0.0931
+Step 1150, loss: 0.0956
+Step 1200, loss: 0.1254
+Training loss (avg.): 0.0881
+Validation loss: 0.0928
+Validation WER: 4.55 %
+No improvement (patience 1/2)
+
+=== Epoch 7/10 ===
+Step 0, loss: 0.0747
+Step 50, loss: 0.0701
+Step 100, loss: 0.0758
+Step 150, loss: 0.1037
+Step 200, loss: 0.0837
+Step 250, loss: 0.0651
+Step 300, loss: 0.1078
+Step 350, loss: 0.0674
+Step 400, loss: 0.0791
+Step 450, loss: 0.1639
+Step 500, loss: 0.0989
+Step 550, loss: 0.0576
+Step 600, loss: 0.1521
+Step 650, loss: 0.0841
+Step 700, loss: 0.0462
+Step 750, loss: 0.0695
+Step 800, loss: 0.0660
+Step 850, loss: 0.1297
+Step 900, loss: 0.0941
+Step 950, loss: 0.0712
+Step 1000, loss: 0.0634
+Step 1050, loss: 0.1157
+Step 1100, loss: 0.0601
+Step 1150, loss: 0.1148
+Step 1200, loss: 0.0504
+Training loss (avg.): 0.0837
+Validation loss: 0.0917
+Validation WER: 4.43 %
+WER improved, saving checkpoint.
+
+=== Epoch 8/10 ===
+Step 0, loss: 0.1284
+Step 50, loss: 0.0685
+Step 100, loss: 0.0955
+Step 150, loss: 0.0638
+Step 200, loss: 0.0662
+Step 250, loss: 0.1075
+Step 300, loss: 0.0557
+Step 350, loss: 0.0461
+Step 400, loss: 0.0965
+Step 450, loss: 0.1425
+Step 500, loss: 0.0561
+Step 550, loss: 0.0833
+Step 600, loss: 0.0763
+Step 650, loss: 0.0813
+Step 700, loss: 0.1004
+Step 750, loss: 0.1070
+Step 800, loss: 0.1313
+Step 850, loss: 0.0608
+Step 900, loss: 0.0885
+Step 950, loss: 0.1051
+Step 1000, loss: 0.0630
+Step 1050, loss: 0.0779
+Step 1100, loss: 0.0881
+Step 1150, loss: 0.0926
+Step 1200, loss: 0.0655
+Training loss (avg.): 0.0801
+Validation loss: 0.0905
+Validation WER: 4.40 %
+No improvement (patience 1/2)
+
+=== Epoch 9/10 ===
+Step 0, loss: 0.0682
+Step 50, loss: 0.0623
+Step 100, loss: 0.0582
+Step 150, loss: 0.0829
+Step 200, loss: 0.0736
+Step 250, loss: 0.0835
+Step 300, loss: 0.1161
+Step 350, loss: 0.0795
+Step 400, loss: 0.0749
+Step 450, loss: 0.0532
+Step 500, loss: 0.0836
+Step 550, loss: 0.0867
+Step 600, loss: 0.0755
+Step 650, loss: 0.0919
+Step 700, loss: 0.1085
+Step 750, loss: 0.0599
+Step 800, loss: 0.0491
+Step 850, loss: 0.0751
+Step 900, loss: 0.0903
+Step 950, loss: 0.0594
+Step 1000, loss: 0.0678
+Step 1050, loss: 0.0973
+Step 1100, loss: 0.1171
+Step 1150, loss: 0.0557
+Step 1200, loss: 0.0586
+Training loss (avg.): 0.0772
+Validation loss: 0.0901
+Validation WER: 4.39 %
+No improvement (patience 2/2)
+Early stopping triggered.
+
+LoRA FINAL model (last epoch) saved to: models/whisper-large-v3-lora
+LoRA BEST model (lowest WER) saved to: models/whisper-large-v3-lora/best
+Doba běhu: 84512 sekund

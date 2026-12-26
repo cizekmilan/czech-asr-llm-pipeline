@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+
+from transformers import VoxtralForConditionalGeneration, AutoProcessor
+import torch
+
+AUDIO_FILE = "./record01_16k.wav"   # <- sem dej svoje audio
+
+device = "cuda"
+repo_id = "mistralai/Voxtral-Small-24B-2507"
+#repo_id = "mistralai/Voxtral-Mini-3B-2507"
+
+processor = AutoProcessor.from_pretrained(repo_id)
+model = VoxtralForConditionalGeneration.from_pretrained(repo_id, torch_dtype=torch.bfloat16, device_map=device)
+
+for name, param in model.named_parameters():  # ověření, model má váhy uložené v torch.float32
+    print(param.dtype)
+    break
+
+
+# Voxtral-Mini-3B-2507: bfloat16
+model.eval()
+
+
+#inputs = processor.apply_transcription_request(audio=AUDIO_FILE, language="cs", model_id=repo_id)
+
+prompt = "What is the speaker talking about? Answer in Czech language"
+
+inputs = processor.apply_chat_template(
+    conversation=[
+        {
+            "role": "user",
+            "content": [
+                {"type": "audio", "path": AUDIO_FILE},
+                {"type": "text", "text": prompt},
+            ],
+        }
+    ],
+    return_tensors="pt"
+)
+
+inputs = inputs.to(device, dtype=torch.bfloat16)
+
+outputs = model.generate(**inputs, max_new_tokens=1500)
+
+decoded_outputs = processor.batch_decode(outputs[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)
+
+print("\nGenerated responses:")
+print("=" * 80)
+for decoded_output in decoded_outputs:
+    print(decoded_output)
+    print("=" * 80)
+
+
+
+
+

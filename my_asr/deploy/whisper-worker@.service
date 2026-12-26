@@ -1,0 +1,37 @@
+[Unit]
+Description=Whisper ASR Worker (%i)
+After=network.target redis.service
+Requires=redis.service
+
+[Service]
+Type=simple
+User=whisper
+Group=whisper
+
+#Environment=HTTP_PROXY=http://asr-server.example.com:3128
+#Environment=HTTPS_PROXY=http://asr-server.example.com:3128
+#Environment=FTP_PROXY=http://asr-server.example.com:3128
+#Environment=NO_PROXY=localhost,127.0.0.1,::1,100.64.32.5,asr-server.example.com,.example.com
+Environment=CUDA_VISIBLE_DEVICES=1
+
+# volitelně: instance-aware env
+Environment=WORKER_ID=%i
+
+WorkingDirectory=/opt/whisper
+EnvironmentFile=/opt/whisper/.env
+
+# explicitně použijeme python z .venv
+ExecStart=/opt/whisper/.venv/bin/python worker.py --worker-id %i
+
+Restart=on-failure
+RestartSec=5
+
+# oddělené logy per worker
+StandardOutput=append:/var/log/whisper/worker-%i.log
+StandardError=append:/var/log/whisper/worker-%i.log
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

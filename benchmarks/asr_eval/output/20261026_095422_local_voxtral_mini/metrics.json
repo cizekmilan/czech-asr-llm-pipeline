@@ -1,0 +1,38 @@
+{
+  "run_name": "local_voxtral_mini",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "voxtral_local",
+    "name": "mistralai/Voxtral-Mini-3B-2507",
+    "model_path": "models/hf/mistralai/Voxtral-Mini-3B-2507",
+    "device": "auto"
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 16359.962065473082,
+  "mean_segment_coverage": 1.0,
+  "rtf": 0.5258628322907828,
+  "rtfx": 1.901636583904901,
+  "wer": 2.4787441891800848,
+  "mer": 0.9112479381009229,
+  "wil": 0.9782534177507118,
+  "wip": 0.021746582249288167,
+  "cer": 2.1898847405544344,
+  "mean_semdist": 0.21432600093018161,
+  "mean_semantic_similarity": 0.7856739990698184,
+  "mean_rtfx": 3.433295141886981,
+  "peak_rss_mb": 3261.73828125,
+  "peak_cpu_percent": 450.9,
+  "peak_vram_mb": 71094.0,
+  "total_benchmark_elapsed_sec": 16410
+}

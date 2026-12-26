@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_starnet_asr_api`
+- Model: `starnet-asr-api`
+- GPU name: `N/A`
+- Samples: 183
+- Failed: 0
+- WER: 0.2592
+- MER: 0.2554
+- WIL: 0.3602
+- WIP: 0.6398
+- CER: 0.1592
+- Mean SemDist: 0.0856
+- Mean semantic similarity: 0.9144
+- Total RTF: 0.2586
+- Total RTFx: 3.8667
+- Mean RTFx: 3.8655
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 934.5
+- Peak CPU %: 34.6
+- Peak VRAM MiB: N/A
+- Total inference seconds: 8045.861
+- Total benchmark seconds: 8699 (2h24m59s)

@@ -1,0 +1,20 @@
+Device: cuda
+GPU: NVIDIA GeForce RTX 5060 Ti
+Base model: DP2026/models/hf/openai/whisper-large-v3
+LoRA adapter: DP2026/models-fine/whisper-large-v3-lora/best
+Dataset: ufal/parczech4speech-unsegmented
+Evaluating on full validation split
+Loading validation dataset...
+Evaluating on 20428 samples (split: validation)
+Loading processor and base model...
+Loading E002 BEST LoRA adapter...
+Inference: 100%|██████████| 20428/20428 [3:54:23<00:00,  1.45it/s]
+
+RESULTS
+Samples:   20428
+WER raw:   10.97 %
+CER raw:   2.37 %
+WER norm:  10.97 %
+CER norm:  1.25 %
+Elapsed:   14070.2 s
+Samples with errors saved to: ./whisper-fine/experiments/002_lora-large-v3-parczech/eval_parczech_validation_full_best.json

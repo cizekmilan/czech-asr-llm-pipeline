@@ -1,0 +1,37 @@
+run:
+  name: local_whisper_cpp_base
+  output_root: output
+
+dataset:
+  type: local_dir
+  name: local_starnet
+  path: data/local/raw
+  audio_extensions:
+    - .wav
+  recursive: false
+
+model:
+  runner: whisper_cpp
+  name: whisper.cpp-base
+  model: base
+  binary_path: ../whisper.cpp/build/bin
+  model_path: ../whisper.cpp/models
+  language: cs
+
+segmentation:
+  # whisper.cpp si interni okna resi sama binarka.
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

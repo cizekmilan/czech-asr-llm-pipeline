@@ -1,0 +1,38 @@
+{
+  "run_name": "local_openai_whisper_large_v3_turbo",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "openai_whisper",
+    "name": "large-v3-turbo",
+    "device": "auto",
+    "language": "czech"
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 589.9687626112718,
+  "mean_segment_coverage": 1.0,
+  "rtf": 0.01896353079721402,
+  "rtfx": 52.73279594889115,
+  "wer": 0.4172337128612814,
+  "mer": 0.4015535642498671,
+  "wil": 0.5400179776851175,
+  "wip": 0.4599820223148825,
+  "cer": 0.27736458133275804,
+  "mean_semdist": 0.12132547950484063,
+  "mean_semantic_similarity": 0.8786745204951594,
+  "mean_rtfx": 54.23400587242885,
+  "peak_rss_mb": 2824.10546875,
+  "peak_cpu_percent": 371.2,
+  "peak_vram_mb": 5706.0,
+  "total_benchmark_elapsed_sec": 623
+}

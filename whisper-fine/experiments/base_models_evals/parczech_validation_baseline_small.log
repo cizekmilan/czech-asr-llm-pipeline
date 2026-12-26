@@ -1,0 +1,11 @@
+=== Evaluating model: models/hf/openai/whisper-small ===
+Evaluating on 20428 samples (split: validation)
+Inference: 100%|██████████| 20428/20428 [1:54:17<00:00,  2.98it/s]
+Sample-level results saved to: parczech_validation_baseline_small.json
+
+Results:
+WER raw:  59.93 %
+CER raw:  31.01 %
+WER norm: 51.99 %
+CER norm: 28.84 %
+Doba běhu: 27545 sekund

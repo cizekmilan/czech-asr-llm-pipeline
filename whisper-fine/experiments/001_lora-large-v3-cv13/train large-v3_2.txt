@@ -1,0 +1,72 @@
+EPOCHS = 10               # horní limit, ne cíl
+BATCH_SIZE = 16            # na RTX6000 24 je OK pro medium model, pokud je moc, pak spadne na CUDA out-of-memory
+LEARNING_RATE = 5e-5
+EARLY_STOP_PATIENCE = 2    # kolikrát po sobì se smí WER nezlepšit, než trénink ukonèím
+MIN_WER_IMPROVEMENT = 0.05  # minimální zlepšení WER (v procentech), které ještì považuji za skuteèné
+
+    lora_config = LoraConfig(
+        r=16, #8,
+        lora_alpha=32, #16,
+        #target_modules=["q_proj", "v_proj"],  # jen attention
+        target_modules = ["q_proj", "k_proj", "v_proj"],
+        lora_dropout=0.05,
+        bias="none"
+    )
+
+
+Device: cuda
+Base model: openai/whisper-large-v3
+Trainable parameters:
+trainable params: 11,796,480 || all params: 1,555,287,040 || trainable%: 0.7585
+Loading training dataset...
+Dataset: common_voice_17
+Train samples: 20144
+Validation samples: 9009
+
+=== Epoch 1/10 ===
+Average loss: 0.2160
+Validation loss: 0.1024
+Validation WER: 7.80 %
+WER improved, saving checkpoint.
+
+=== Epoch 2/10 ===
+Average loss: 0.0689
+Validation loss: 0.0985
+Validation WER: 7.54 %
+WER improved, saving checkpoint.
+
+=== Epoch 3/10 ===
+Average loss: 0.0545
+Validation loss: 0.0982
+Validation WER: 7.60 %
+No improvement (patience 1/2)
+
+=== Epoch 4/10 ===
+Average loss: 0.0424
+Validation loss: 0.1011
+Validation WER: 7.53 %
+No improvement (patience 2/2)
+Early stopping triggered.
+
+LoRA model uložen do: models/whisper-large-v3-lora
+Doba bìhu: 53894 sekund
+
+
+
+=== Evaluating model: models/openai/whisper-large-v3 ===
+Evaluating on 9067 samples
+Results:
+WER raw:  12.19 %
+CER raw:  3.24 %
+WER norm: 9.61 %
+CER norm: 9.61 %
+
+=== Evaluating model: models/whisper-large-v3-lora-merged ===
+Evaluating on 9067 samples
+Results:
+WER raw:  10.34 %
+CER raw:  2.46 %
+WER norm: 8.17 %
+CER norm: 8.17 %
+Doba bìhu: 11538 sekund
+

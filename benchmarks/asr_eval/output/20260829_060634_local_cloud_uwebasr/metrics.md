@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_cloud_uwebasr`
+- Model: `uwebasr_lindat_malach_cs`
+- GPU name: `None`
+- Samples: 183
+- Failed: 0
+- WER: 0.3172
+- MER: 0.3103
+- WIL: 0.4419
+- WIP: 0.5581
+- CER: 0.1957
+- Mean SemDist: 0.1121
+- Mean semantic similarity: 0.8879
+- Total RTF: 0.7368
+- Total RTFx: 1.3572
+- Mean RTFx: 1.4098
+- Mean segment coverage: 0.8427
+- Peak RSS MiB: N/A
+- Peak CPU %: N/A
+- Peak VRAM MiB: N/A
+- Total inference seconds: 22922.951
+- Total benchmark seconds: 8778 (2h26m18s)

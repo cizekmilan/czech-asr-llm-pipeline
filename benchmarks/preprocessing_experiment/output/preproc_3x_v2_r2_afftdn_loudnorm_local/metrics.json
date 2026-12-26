@@ -1,0 +1,42 @@
+{
+  "run_name": "preproc_3x_v2_r2_afftdn_loudnorm_local",
+  "dataset": {
+    "audio_extensions": [
+      ".wav"
+    ],
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "recursive": false,
+    "type": "local_dir"
+  },
+  "model": {
+    "api_key_env": "STARNET_ASR_API_KEY",
+    "base_url": "http://127.0.0.1:8000",
+    "cache": false,
+    "name": "starnet-asr-api",
+    "poll_interval_sec": 5.0,
+    "priority": "normal",
+    "runner": "starnet_asr_api",
+    "timeout_sec": 3600
+  },
+  "gpu_name": "N/A",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 8105.093,
+  "mean_segment_coverage": 1.0,
+  "rtf": 0.2605242691824633,
+  "rtfx": 3.8384139916716564,
+  "wer": 0.26687327359698176,
+  "mer": 0.26287079434600835,
+  "wil": 0.3650759402510292,
+  "wip": 0.6349240597489708,
+  "cer": 0.16703806113670386,
+  "mean_semdist": 0.08534516076572606,
+  "mean_semantic_similarity": 0.9146548392342739,
+  "mean_rtfx": 3.836615059035835,
+  "peak_rss_mb": 928.9921875,
+  "peak_cpu_percent": 32.1,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 8723
+}

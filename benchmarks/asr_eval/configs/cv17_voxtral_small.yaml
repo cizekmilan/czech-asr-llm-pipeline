@@ -1,0 +1,39 @@
+run:
+  name: cv17_voxtral_small
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  runner: voxtral_local
+  name: mistralai/Voxtral-Small-24B-2507
+  model_path: models/hf/mistralai/Voxtral-Small-24B-2507
+  device: auto
+
+segmentation:
+  # zde se nepoužívá, je předáno 16kHz audio v celé délce
+  # Voxtral má velikost kontextového okna cca 32k tokenů, to odpovídá zhruba 40 min. audio záznamu
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

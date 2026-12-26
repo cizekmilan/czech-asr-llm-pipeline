@@ -1,0 +1,40 @@
+{
+  "run_name": "local_cloud_openai_gpt4o_transcribe",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "cloud_openai",
+    "name": "gpt-4o-transcribe",
+    "model": "gpt-4o-transcribe",
+    "language": "cs-CZ",
+    "cache": true,
+    "timeout_seconds": 300
+  },
+  "gpu_name": null,
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 5773.211525863095,
+  "mean_segment_coverage": 0.8426748313407438,
+  "rtf": 0.1855699513393932,
+  "rtfx": 5.388803482364861,
+  "wer": 0.5123357811763121,
+  "mer": 0.5093366554144564,
+  "wil": 0.6234699951902104,
+  "wip": 0.3765300048097896,
+  "cer": 0.402326762238259,
+  "mean_semdist": 0.1365943349124304,
+  "mean_semantic_similarity": 0.8634056650875696,
+  "mean_rtfx": 5.954802419416874,
+  "peak_rss_mb": null,
+  "peak_cpu_percent": null,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 1919
+}

@@ -1,0 +1,40 @@
+{
+  "run_name": "cv17_openai_whisper_medium",
+  "dataset": {
+    "type": "common_voice",
+    "name": "cv17",
+    "dataset": "fixie-ai/common_voice_17_0",
+    "data_dir": "cs",
+    "split": "test",
+    "streaming": true,
+    "audio_column": "audio",
+    "text_column": "sentence"
+  },
+  "model": {
+    "runner": "openai_whisper",
+    "name": "medium",
+    "device": "auto",
+    "language": "czech",
+    "fp16": true
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 9067,
+  "failed_count": 0,
+  "total_audio_duration_sec": 41714.47959183674,
+  "total_inference_elapsed_sec": 6854.998624607688,
+  "mean_segment_coverage": 1.0000000636273507,
+  "rtf": 0.1643313950379275,
+  "rtfx": 6.085264472861081,
+  "wer": 0.19289278325422904,
+  "mer": 0.18999955047424966,
+  "wil": 0.3236111449287108,
+  "wip": 0.6763888550712892,
+  "cer": 0.052104768063966134,
+  "mean_semdist": 0.06988043853692819,
+  "mean_semantic_similarity": 0.9301195614630718,
+  "mean_rtfx": 6.557264092712305,
+  "peak_rss_mb": 3423.93359375,
+  "peak_cpu_percent": 291.5,
+  "peak_vram_mb": 5178.0,
+  "total_benchmark_elapsed_sec": 7890
+}

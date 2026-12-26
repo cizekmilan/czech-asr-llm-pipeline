@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_openai_whisper_large_v3`
+- Model: `large-v3`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 183
+- Failed: 0
+- WER: 0.5326
+- MER: 0.5297
+- WIL: 0.5921
+- WIP: 0.4079
+- CER: 0.4652
+- Mean SemDist: 0.1590
+- Mean semantic similarity: 0.8410
+- Total RTF: 0.0494
+- Total RTFx: 20.2492
+- Mean RTFx: 25.8962
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 4205.0
+- Peak CPU %: 400.9
+- Peak VRAM MiB: 10232.0
+- Total inference seconds: 1536.388
+- Total benchmark seconds: 1586 (26m26s)

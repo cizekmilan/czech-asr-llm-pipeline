@@ -1,0 +1,97 @@
+Device: cuda
+Model: openai/whisper-small
+Dataset: parczech4speech
+Train samples: 100 (0h12m27s)
+Validation samples: 20 (0h02m55s)
+
+=== Epoch 1/15 ===
+Train loss: 10.90242338180542
+Val loss: 10.697493553161621
+Val WER: 2627.2189349112427
+Saved BEST model.
+
+=== Epoch 2/15 ===
+Train loss: 10.551961421966553
+Val loss: 10.490129470825195
+Val WER: 100.0
+Saved BEST model.
+
+=== Epoch 3/15 ===
+Train loss: 10.325592994689941
+Val loss: 10.33851432800293
+Val WER: 100.0
+No improvement (1/20)
+
+=== Epoch 4/15 ===
+Train loss: 10.162143230438232
+Val loss: 10.218596458435059
+Val WER: 100.0
+No improvement (2/20)
+
+=== Epoch 5/15 ===
+Train loss: 10.021251201629639
+Val loss: 10.126219749450684
+Val WER: 100.0
+No improvement (3/20)
+
+=== Epoch 6/15 ===
+Train loss: 9.923820972442627
+Val loss: 10.053478240966797
+Val WER: 100.0
+No improvement (4/20)
+
+=== Epoch 7/15 ===
+Train loss: 9.81504487991333
+Val loss: 9.99264144897461
+Val WER: 100.0
+No improvement (5/20)
+
+=== Epoch 8/15 ===
+Train loss: 9.736292362213135
+Val loss: 9.9376802444458
+Val WER: 100.0
+No improvement (6/20)
+
+=== Epoch 9/15 ===
+Train loss: 9.687007427215576
+Val loss: 9.886893272399902
+Val WER: 100.0
+No improvement (7/20)
+
+=== Epoch 10/15 ===
+Train loss: 9.617685794830322
+Val loss: 9.840291976928711
+Val WER: 100.0
+No improvement (8/20)
+
+=== Epoch 11/15 ===
+Train loss: 9.574041843414307
+Val loss: 9.79935073852539
+Val WER: 100.0
+No improvement (9/20)
+
+=== Epoch 12/15 ===
+Train loss: 9.512164115905762
+Val loss: 9.762870788574219
+Val WER: 100.0
+No improvement (10/20)
+
+=== Epoch 13/15 ===
+Train loss: 9.485210418701172
+Val loss: 9.729458808898926
+Val WER: 100.0
+No improvement (11/20)
+
+=== Epoch 14/15 ===
+Train loss: 9.43223524093628
+Val loss: 9.699285507202148
+Val WER: 100.0
+No improvement (12/20)
+
+=== Epoch 15/15 ===
+Train loss: 9.41028118133545
+Val loss: 9.672079086303711
+Val WER: 100.0
+No improvement (13/20)
+Training finished.
+Doba běhu: 2009 sekund

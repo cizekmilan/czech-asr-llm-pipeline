@@ -1,0 +1,40 @@
+{
+  "run_name": "local_canary_1b_v2",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "canary",
+    "name": "nvidia/canary-1b-v2",
+    "device": "auto",
+    "fp16": true,
+    "source_lang": "cs",
+    "target_lang": "cs"
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 141.99182909616502,
+  "mean_segment_coverage": 1.0,
+  "rtf": 0.004564083040769503,
+  "rtfx": 219.10206082302136,
+  "wer": 0.3666239978441016,
+  "mer": 0.35298314803523473,
+  "wil": 0.47604506204459773,
+  "wip": 0.5239549379554023,
+  "cer": 0.24191855279808683,
+  "mean_semdist": 0.11062127807752682,
+  "mean_semantic_similarity": 0.8893787219224731,
+  "mean_rtfx": 220.01943966057814,
+  "peak_rss_mb": 5090.01171875,
+  "peak_cpu_percent": 304.3,
+  "peak_vram_mb": 13210.0,
+  "total_benchmark_elapsed_sec": 173
+}

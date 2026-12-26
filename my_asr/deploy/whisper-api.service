@@ -1,0 +1,30 @@
+[Unit]
+Description=Whisper ASR API
+After=network.target redis.service
+Requires=redis.service
+
+[Service]
+Type=simple
+User=whisper
+Group=whisper
+
+WorkingDirectory=/opt/whisper
+EnvironmentFile=/opt/whisper/.env
+
+# explicitně použijeme python z .venv
+#ExecStart=/opt/whisper/.venv/bin/python api.py
+ExecStart=/opt/whisper/.venv/bin/uvicorn api:app --host ${APP_API_HOST} --port ${APP_API_PORT}
+
+Restart=on-failure
+RestartSec=5
+
+# logování
+StandardOutput=append:/var/log/whisper/api.log
+StandardError=append:/var/log/whisper/api.log
+
+# bezpečnostní minimum
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

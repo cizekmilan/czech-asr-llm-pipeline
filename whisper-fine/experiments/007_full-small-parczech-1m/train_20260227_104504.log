@@ -1,0 +1,19 @@
+Device: cuda
+Model: openai/whisper-small
+Dataset: parczech4speech
+Train samples: 1000000 (1990h18m50s)
+Validation samples: 20428 (43h30m14s)
+
+=== Epoch 1/2 ===
+Train loss: 1.2757807226085662
+Val loss: 0.4168569928556914
+Val WER: 74.65443567257722
+Saved BEST model.
+
+=== Epoch 2/2 ===
+Train loss: 0.2255613780312538
+Val loss: 0.23215495548990783
+Val WER: 56.537963900418745
+Saved BEST model.
+Training finished.
+Doba běhu: 393967 sekund

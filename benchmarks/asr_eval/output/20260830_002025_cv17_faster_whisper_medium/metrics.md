@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `cv17_faster_whisper_medium`
+- Model: `medium-ct2`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 9067
+- Failed: 0
+- WER: 0.1891
+- MER: 0.1859
+- WIL: 0.3163
+- WIP: 0.6837
+- CER: 0.0514
+- Mean SemDist: 0.0685
+- Mean semantic similarity: 0.9315
+- Total RTF: 0.0461
+- Total RTFx: 21.6744
+- Mean RTFx: 21.8399
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 3238.1
+- Peak CPU %: 1780.3
+- Peak VRAM MiB: 2644.0
+- Total inference seconds: 1924.599
+- Total benchmark seconds: 3129 (52m09s)

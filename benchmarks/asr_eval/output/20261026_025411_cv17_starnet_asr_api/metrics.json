@@ -1,0 +1,43 @@
+{
+  "run_name": "cv17_starnet_asr_api",
+  "dataset": {
+    "type": "common_voice",
+    "name": "cv17",
+    "dataset": "fixie-ai/common_voice_17_0",
+    "data_dir": "cs",
+    "split": "test",
+    "streaming": true,
+    "audio_column": "audio",
+    "text_column": "sentence"
+  },
+  "model": {
+    "runner": "starnet_asr_api",
+    "name": "starnet-asr-api",
+    "base_url": "http://asr-server.example.com:8000",
+    "api_key_env": "STARNET_ASR_API_KEY",
+    "priority": "normal",
+    "poll_interval_sec": 0.5,
+    "cache": false,
+    "timeout_sec": 3600
+  },
+  "gpu_name": "N/A",
+  "sample_count": 9067,
+  "failed_count": 0,
+  "total_audio_duration_sec": 41714.47959183674,
+  "total_inference_elapsed_sec": 19903.444,
+  "mean_segment_coverage": 1.0000000636273507,
+  "rtf": 0.4771351385597767,
+  "rtfx": 2.0958422869849427,
+  "wer": 0.044252768650359015,
+  "mer": 0.04410449232075443,
+  "wil": 0.07852559975373952,
+  "wip": 0.9214744002462605,
+  "cer": 0.0122557665549611,
+  "mean_semdist": 0.01573477838456703,
+  "mean_semantic_similarity": 0.984265221615433,
+  "mean_rtfx": 2.614721836528218,
+  "peak_rss_mb": 1510.62890625,
+  "peak_cpu_percent": 49.5,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 29360
+}

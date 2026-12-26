@@ -1,0 +1,40 @@
+run:
+  name: cv17_parakeet_rnnt_1_1b
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  runner: parakeet_rnnt
+  name: nvidia/parakeet-rnnt-1.1b
+  # Volitelne: lokalni cesta k souboru .nemo.
+  # model_path: models/parakeet/parakeet-rnnt-1.1b.nemo
+  device: auto
+  fp16: true
+
+segmentation:
+  # Parakeet dostava cele 16kHz audio; interni zpracovani resi NeMo.
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

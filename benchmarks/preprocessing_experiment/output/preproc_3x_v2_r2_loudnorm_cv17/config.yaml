@@ -1,0 +1,36 @@
+dataset:
+  audio_column: audio
+  data_dir: cs
+  dataset: fixie-ai/common_voice_17_0
+  max_samples: 1000
+  name: cv17
+  split: test
+  streaming: true
+  text_column: sentence
+  type: common_voice
+metrics:
+  advanced_metrics: true
+  normalize_text: true
+  semdist:
+    device: auto
+    enabled: true
+    model_name: BAAI/bge-m3
+model:
+  api_key_env: STARNET_ASR_API_KEY
+  base_url: http://127.0.0.1:8000
+  cache: false
+  name: starnet-asr-api
+  poll_interval_sec: 0.5
+  priority: normal
+  runner: starnet_asr_api
+  timeout_sec: 3600
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+run:
+  name: preproc_3x_v2_r2_loudnorm_cv17
+  output_root: .postproc_experiments/preproc_3x_v2/preproc_3x_v2_r2_loudnorm_cv17/20261027_120100/output
+segmentation:
+  enabled: false
+  max_segment_seconds: 0
+  method: none

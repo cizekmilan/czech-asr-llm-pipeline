@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `cv17_whisper_cpp_large_v3`
+- Model: `whisper.cpp-large-v3`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 9067
+- Failed: 0
+- WER: 0.0907
+- MER: 0.0900
+- WIL: 0.1590
+- WIP: 0.8410
+- CER: 0.0248
+- Mean SemDist: 0.0331
+- Mean semantic similarity: 0.9669
+- Total RTF: 0.3756
+- Total RTFx: 2.6627
+- Mean RTFx: 2.6440
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 1981.4
+- Peak CPU %: 70.3
+- Peak VRAM MiB: 4590.0
+- Total inference seconds: 15666.316
+- Total benchmark seconds: 17128 (4h45m28s)

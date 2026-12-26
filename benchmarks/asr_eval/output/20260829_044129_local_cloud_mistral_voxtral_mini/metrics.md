@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_cloud_mistral_voxtral_mini`
+- Model: `voxtral-mini-2602`
+- GPU name: `None`
+- Samples: 183
+- Failed: 0
+- WER: 0.6577
+- MER: 0.6400
+- WIL: 0.8438
+- WIP: 0.1562
+- CER: 0.4554
+- Mean SemDist: 0.1811
+- Mean semantic similarity: 0.8189
+- Total RTF: 0.1087
+- Total RTFx: 9.1971
+- Mean RTFx: 9.8865
+- Mean segment coverage: 0.8427
+- Peak RSS MiB: N/A
+- Peak CPU %: N/A
+- Peak VRAM MiB: N/A
+- Total inference seconds: 3382.665
+- Total benchmark seconds: 1246 (20m46s)

@@ -1,0 +1,44 @@
+{
+  "run_name": "local_cloud_google_chirp3",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "cloud_google",
+    "name": "chirp_3",
+    "model": "chirp_3",
+    "language": "cs-CZ",
+    "language_codes": [
+      "cs-CZ"
+    ],
+    "location": "eu",
+    "cache": true,
+    "timeout_seconds": 300
+  },
+  "gpu_name": null,
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 6136.767870723415,
+  "mean_segment_coverage": 0.8426748313407438,
+  "rtf": 0.19725584452425643,
+  "rtfx": 5.069558280576222,
+  "wer": 0.22523748568348717,
+  "mer": 0.21786333363744184,
+  "wil": 0.3039246357752563,
+  "wip": 0.6960753642247437,
+  "cer": 0.1395794253602351,
+  "mean_semdist": 0.0684532653438589,
+  "mean_semantic_similarity": 0.9315467346561411,
+  "mean_rtfx": 5.183644019812254,
+  "peak_rss_mb": null,
+  "peak_cpu_percent": null,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 2497
+}

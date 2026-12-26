@@ -1,0 +1,38 @@
+run:
+  name: local_faster_whisper_large_v3
+  output_root: output
+
+dataset:
+  type: local_dir
+  name: local_starnet
+  path: data/local/raw
+  audio_extensions:
+    - .wav
+  recursive: false
+  # max_samples: 20
+
+model:
+  runner: faster_whisper
+  name: large-v3-ct2
+  model_path: models/ct2/openai/whisper-large-v3
+  device: auto
+  language: cs
+  fp16: true
+
+segmentation:
+  # faster-whisper si interní zpracování řeší sama
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

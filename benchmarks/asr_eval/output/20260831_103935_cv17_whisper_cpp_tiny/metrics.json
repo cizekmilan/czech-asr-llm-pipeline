@@ -1,0 +1,41 @@
+{
+  "run_name": "cv17_whisper_cpp_tiny",
+  "dataset": {
+    "type": "common_voice",
+    "name": "cv17",
+    "dataset": "fixie-ai/common_voice_17_0",
+    "data_dir": "cs",
+    "split": "test",
+    "streaming": true,
+    "audio_column": "audio",
+    "text_column": "sentence"
+  },
+  "model": {
+    "runner": "whisper_cpp",
+    "name": "whisper.cpp-tiny",
+    "model": "tiny",
+    "binary_path": "../whisper.cpp/build/bin",
+    "model_path": "../whisper.cpp/models",
+    "language": "cs"
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 9067,
+  "failed_count": 0,
+  "total_audio_duration_sec": 41714.47959183674,
+  "total_inference_elapsed_sec": 6921.240299206227,
+  "mean_segment_coverage": 1.0000000636273507,
+  "rtf": 0.16591937300736864,
+  "rtfx": 6.027023739750927,
+  "wer": 0.8088414263113058,
+  "mer": 0.7362736273627363,
+  "wil": 0.9185854606891373,
+  "wip": 0.08141453931086276,
+  "cer": 0.27191241891547613,
+  "mean_semdist": 0.350534801423267,
+  "mean_semantic_similarity": 0.649465198576733,
+  "mean_rtfx": 6.051766485822077,
+  "peak_rss_mb": 1942.08203125,
+  "peak_cpu_percent": 49.8,
+  "peak_vram_mb": 862.0,
+  "total_benchmark_elapsed_sec": 8272
+}

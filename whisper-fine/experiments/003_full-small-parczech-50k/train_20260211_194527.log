@@ -1,0 +1,48 @@
+Device: cuda
+Model: openai/whisper-small
+Dataset: parczech4speech
+
+=== Epoch 1/10 ===
+Train loss: 0.3789959165370068
+Val loss: 0.19878379374742508
+Val WER: 15.645249862712795
+Saved BEST model.
+
+=== Epoch 2/10 ===
+Train loss: 0.1351641238002521
+Val loss: 0.16768682765960694
+Val WER: 13.06032792029497
+Saved BEST model.
+
+=== Epoch 3/10 ===
+Train loss: 0.09398029208221399
+Val loss: 0.15832071042060852
+Val WER: 12.642974817604141
+Saved BEST model.
+
+=== Epoch 4/10 ===
+Train loss: 0.06780476574702642
+Val loss: 0.1571067197918892
+Val WER: 12.184827802620223
+Saved BEST model.
+
+=== Epoch 5/10 ===
+Train loss: 0.04880398639556392
+Val loss: 0.16164440852403641
+Val WER: 11.831803561622342
+Saved BEST model.
+
+=== Epoch 6/10 ===
+Train loss: 0.03409181468312621
+Val loss: 0.1712143419981003
+Val WER: 11.792578645955912
+No improvement (1/2)
+
+=== Epoch 7/10 ===
+Train loss: 0.02285705175598526
+Val loss: 0.18586888539791108
+Val WER: 12.122852435867262
+No improvement (2/2)
+Early stopping.
+Training finished.
+Doba běhu: 93618 sekund

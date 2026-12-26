@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `cv17_canary_1b_v2`
+- Model: `nvidia/canary-1b-v2`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 9067
+- Failed: 0
+- WER: 0.0772
+- MER: 0.0768
+- WIL: 0.1360
+- WIP: 0.8640
+- CER: 0.0213
+- Mean SemDist: 0.0294
+- Mean semantic similarity: 0.9706
+- Total RTF: 0.0553
+- Total RTFx: 18.0958
+- Mean RTFx: 18.1259
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 5117.0
+- Peak CPU %: 282.9
+- Peak VRAM MiB: 10522.0
+- Total inference seconds: 2305.208
+- Total benchmark seconds: 3349 (55m49s)

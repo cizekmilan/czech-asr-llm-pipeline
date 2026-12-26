@@ -1,0 +1,56 @@
+# základní balíčky pro načítání modelů z Hugging Face
+accelerate
+
+# práce s datasety a konfigurací
+datasets
+numpy
+pyyaml
+
+# zpracování audia
+librosa
+soundfile
+torchcodec
+scipy
+
+# transformers (využívají runnery)
+transformers>=4,<5
+
+# monitoring zdrojů
+psutil
+
+# výpočet metrik
+jiwer
+sentence-transformers
+
+# PyTorch cíleně podle CUDA na daném stroji, není ale potřeba, dotáhnou si ho jiné balíčky
+#torch
+
+# VAD pro segmentaci
+silero-vad
+
+# referenční Whisper
+openai-whisper
+
+# Mistral/Voxtral
+mistral-common
+
+# faster-Whisper a CUDA knihovny pro CTranslate2
+ctranslate2
+faster-whisper
+# pokud mám v systému CUDA13, pak ještě knihovny pro verzi 12, proti které je CTranslate2 zkompilován
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+
+# NVIDIA NeMo runnery pro Parakeet a Canary
+nemo_toolkit[asr]>=2.7,<3
+
+# Qwen3-ASR runner
+qwen-asr
+
+# závislosti cloudových runnerů
+openai
+elevenlabs
+mistralai
+google-cloud-speech
+google-auth
+requests

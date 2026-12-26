@@ -1,0 +1,40 @@
+run:
+  name: cv17_parakeet_tdt_0_6b_v3
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  runner: parakeet_tdt
+  name: nvidia/parakeet-tdt-0.6b-v3
+  # volitelně: lokální cesta k souboru .nemo
+  # model_path: models/parakeet/parakeet-tdt-0.6b-v3.nemo
+  device: auto
+  fp16: true
+
+segmentation:
+  # Parakeet dostává celé 16kHz audio; interní zpracování řeší NeMo
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

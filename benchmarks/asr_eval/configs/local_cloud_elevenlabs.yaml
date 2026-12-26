@@ -1,0 +1,42 @@
+run:
+  name: local_cloud_elevenlabs_scribe_v2
+  output_root: output
+
+dataset:
+  type: local_dir
+  name: local_starnet
+  path: data/local/raw
+  audio_extensions:
+    - .wav
+  # max_samples: 20
+  recursive: false
+
+model:
+  runner: cloud_elevenlabs
+  name: scribe_v2
+  model: scribe_v2
+  language: cs-CZ
+  cache: true
+  timeout_seconds: 300
+  # při chybě cache nastav: export ELEVENLABS_API_KEY=...
+  # api_key: ...
+
+segmentation:
+  enabled: true
+  method: silero_vad
+  max_segment_seconds: 30
+  threshold: 0.5
+  min_speech_duration_ms: 250
+  min_silence_duration_ms: 100
+  speech_pad_ms: 300
+
+monitoring:
+  enabled: false
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

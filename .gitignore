@@ -1,0 +1,31 @@
+# Lokální neveřejné poznámky
+ENVIRONMENT.secrets.md
+OPERATIONS.secrets.md
+
+# Python cache a build artefakty
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Virtuální prostředí
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Lokální velké artefakty
+models/
+.cache/
+
+# Lokální provozní databáze služby
+my_asr/jobs.db
+
+# OS/editor drobnosti
+.DS_Store
+Thumbs.db
+desktop.ini

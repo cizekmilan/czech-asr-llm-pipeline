@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `cv17_parakeet_tdt_0_6b_v3`
+- Model: `nvidia/parakeet-tdt-0.6b-v3`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 9067
+- Failed: 0
+- WER: 0.0627
+- MER: 0.0625
+- WIL: 0.1122
+- WIP: 0.8878
+- CER: 0.0166
+- Mean SemDist: 0.0229
+- Mean semantic similarity: 0.9771
+- Total RTF: 0.0170
+- Total RTFx: 58.9813
+- Mean RTFx: 59.2083
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 3513.9
+- Peak CPU %: 345.3
+- Peak VRAM MiB: 5540.0
+- Total inference seconds: 707.250
+- Total benchmark seconds: 1701 (28m21s)

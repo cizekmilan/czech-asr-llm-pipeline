@@ -1,0 +1,33 @@
+{
+  "tag": "full_v1",
+  "api_version": "0.2.2",
+  "git_commit": "3001b2810",
+  "num_speakers": 2,
+  "files": 183,
+  "completed": 183,
+  "errors": [],
+  "passed": 183,
+  "failed_checks": {},
+  "check_pass_counts": {
+    "adjacent_speakers_differ": 183,
+    "format_lines": 183,
+    "has_speaker_turns": 183,
+    "labels_sequential": 183,
+    "lines_match_turns": 183,
+    "no_empty_turns": 183,
+    "speaker_count_ok": 183,
+    "times_valid": 183
+  },
+  "flags": {
+    "plain_mismatch": 36,
+    "high_switch_rate": 1
+  },
+  "speaker_count_distribution": {
+    "2": 183
+  },
+  "median_minor_share": 0.3824,
+  "median_switches_per_min": 8.64,
+  "median_plain_similarity": 0.9408,
+  "audio_hours": 8.642,
+  "rtfx": 3.31
+}

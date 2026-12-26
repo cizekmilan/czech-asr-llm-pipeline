@@ -1,0 +1,40 @@
+run:
+  name: cv17_whisper_cpp_small
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  runner: whisper_cpp
+  name: whisper.cpp-small
+  model: small
+  binary_path: DP2026/whisper.cpp/build/bin
+  model_path: DP2026/whisper.cpp/models
+  language: cs
+
+segmentation:
+  # whisper.cpp dostává celé 16kHz audio a interní okna řeší sama binárka
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

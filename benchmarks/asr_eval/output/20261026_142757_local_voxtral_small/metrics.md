@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_voxtral_small`
+- Model: `mistralai/Voxtral-Small-24B-2507`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 183
+- Failed: 0
+- WER: 2.1075
+- MER: 0.8966
+- WIL: 0.9740
+- WIP: 0.0260
+- CER: 1.8170
+- Mean SemDist: 0.1867
+- Mean semantic similarity: 0.8133
+- Total RTF: 0.6979
+- Total RTFx: 1.4330
+- Mean RTFx: 3.0937
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 3227.4
+- Peak CPU %: 476.1
+- Peak VRAM MiB: 81160.0
+- Total inference seconds: 21710.859
+- Total benchmark seconds: 21766 (6h02m46s)

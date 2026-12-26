@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_cloud_openai_gpt_transcribe`
+- Model: `gpt-transcribe`
+- GPU name: `None`
+- Samples: 183
+- Failed: 0
+- WER: 0.2974
+- MER: 0.2944
+- WIL: 0.4097
+- WIP: 0.5903
+- CER: 0.1955
+- Mean SemDist: 0.1023
+- Mean semantic similarity: 0.8977
+- Total RTF: 0.2060
+- Total RTFx: 4.8532
+- Mean RTFx: 5.5455
+- Mean segment coverage: 0.8427
+- Peak RSS MiB: N/A
+- Peak CPU %: N/A
+- Peak VRAM MiB: N/A
+- Total inference seconds: 6410.346
+- Total benchmark seconds: 1932 (32m12s)

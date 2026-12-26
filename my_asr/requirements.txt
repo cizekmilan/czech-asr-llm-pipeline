@@ -1,0 +1,43 @@
+# ----- Core & API aplikace -----
+fastapi
+python-multipart
+uvicorn[standard]
+python-dotenv
+redis
+
+# ----- PyTorch (CUDA) -----
+# torch, torchaudio a torchcodec musí mít navzájem odpovídající verze
+torch==2.8.0
+torchaudio==2.8.0
+
+# ----- HuggingFace -----
+# transformers 5.x mění výstupy modelů (a tím metriky), proto je 4.x připnuto přesně;
+# transformers 4.x vyžaduje huggingface_hub <1.0, pyannote 4 naopak >=0.28
+transformers==4.48.3
+huggingface_hub>=0.28,<1.0
+
+# ----- CTranslate2 (nutné pro faster-whisper a převod ct2-transformers-converter) -----
+ctranslate2
+
+# ----- Pyannote 4 (diarizace) -----
+# na HF je třeba mít přijaté podmínky gated repa pyannote/speaker-diarization-community-1
+pyannote.audio>=4,<5
+# dekódování audia v pyannote 4; verze musí odpovídat torch (0.7 <-> torch 2.8)
+torchcodec==0.7.*
+
+# ----- Whisper toolchain -----
+faster-whisper
+# faster-whisper dekóduje audio přes PyAV a se změnou API v PyAV 19 zatím nepracuje
+av==18.0.0
+
+# ----- Práce s audiem -----
+soundfile
+librosa
+
+# ----- Práce s LLM API -----
+openai
+openwebui-client
+
+# ----- NVIDIA Parakeet TDT -----
+nemo_toolkit[asr]
+cuda-python>=12.3,<13

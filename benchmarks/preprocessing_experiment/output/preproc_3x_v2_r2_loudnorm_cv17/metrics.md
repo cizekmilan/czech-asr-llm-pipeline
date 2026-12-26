@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `preproc_3x_v2_r2_loudnorm_cv17`
+- Model: `starnet-asr-api`
+- GPU name: `N/A`
+- Samples: 1000
+- Failed: 0
+- WER: 0.0542
+- MER: 0.0539
+- WIL: 0.0946
+- WIP: 0.9054
+- CER: 0.0162
+- Mean SemDist: 0.0217
+- Mean semantic similarity: 0.9783
+- Total RTF: 0.4567
+- Total RTFx: 2.1897
+- Mean RTFx: 2.6344
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 1318.7
+- Peak CPU %: 31.2
+- Peak VRAM MiB: N/A
+- Total inference seconds: 2177.953
+- Total benchmark seconds: 3212 (53m32s)

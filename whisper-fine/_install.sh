@@ -1,0 +1,144 @@
+#!/bin/bash
+
+# author Milan Cizek <cizek.milan@seznam.cz>
+# rel. 2026-11-14
+
+# Instalace systémových a Python závislostí projektu whisper-fine.
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR" || exit 1
+
+source "$SCRIPT_DIR/.env"  # lokální konfigurace bez přístupových údajů
+
+API_KEYS_FILE="$SCRIPT_DIR/../../api_keys.sh"
+# soubor s klici je volitelny; bez nej se pouziji promenne prostredi (viz README.md v koreni repa)
+if [ -f "$API_KEYS_FILE" ]; then
+  source "$API_KEYS_FILE"
+else
+  echo "Soubor s API klici nenalezen ($API_KEYS_FILE), pouziji promenne prostredi." >&2
+fi
+
+if [ -z "${HF_TOKEN:-}" ]; then
+  echo "Chybi HF_TOKEN (nastav ho v $API_KEYS_FILE nebo v promennych prostredi)" >&2
+  exit 1
+fi
+export HF_TOKEN
+
+
+# execute function on_die() receiving signals
+trap 'on_die' TERM QUIT INT
+
+GREEN="$(tput setaf 2 2>/dev/null)"
+RED="$(tput setaf 1 2>/dev/null)"
+YELLOW="$(tput setaf 3 2>/dev/null)"
+MAGENTA="$(tput setaf 5 2>/dev/null)"
+CRESET="$(tput sgr0 2>/dev/null)"
+
+
+on_die() {
+  echo -e "${RED}Install script aborted!${CRESET}" >&2
+  exit 1
+}
+
+
+check_env() {
+  # kontrola lokální konfigurace a externích API klíčů
+  REQUIRED_ENV_VARS=("MODELS_DIR" "HF_TOKEN")
+
+  for VAR_NAME in "${REQUIRED_ENV_VARS[@]}"; do
+    if [ -z "${!VAR_NAME}" ]; then
+      echo -e "${RED}[ERR] Chybi promenna prostredi $VAR_NAME!${CRESET}" >&2
+      exit 1
+    fi
+  done
+}
+
+install_system() {
+  # vytvoří adresáře (pokud neexistují)
+  mkdir -p "$MODELS_DIR"
+
+  apt -y install redis
+  systemctl enable redis-server
+  systemctl start redis-server
+
+  apt -y install ffmpeg
+
+  # není úplně potřeba, používám jen v testech jako cli
+  apt -y install sqlite3
+
+  # instalace Python 3.12 (pokud není v systému přítomen)
+  if ! command -v python3.12 >/dev/null 2>&1; then
+    echo "[INFO] Python 3.12 nebyl nalezen. Instaluji přes deadsnakes PPA..."
+
+    add-apt-repository -y ppa:deadsnakes/ppa
+    apt update
+    apt -y install python3.12 python3.12-venv python3.12-dev
+
+    echo -e "${YELLOW}[INFO] Instalace Python 3.12 dokončena.${CRESET}" >&2
+  else
+    echo -e "${YELLOW}[INFO] Python 3.12 je již nainstalován.${CRESET}" >&2
+  fi
+}
+
+check_env
+install_system
+
+# aktivace prostředí
+
+source "$SCRIPT_DIR/_venv.sh"
+ensure_venv
+
+# aktivace prostředí
+source "$PY_ENV_NAME/bin/activate"
+
+  # kvůli CUDA/CT2 použije cuDNN z venv místo nekompatibilních systémových knihoven
+  set_libcudnn_path
+
+
+  # selektivní GPU výběr
+  # na whisperu 0: RTX 4000 Ada 20GB, 1: RTX 5060 Ti 16GB
+  #export CUDA_VISIBLE_DEVICES=0
+
+  #pip install --upgrade pip
+
+
+  # případná aktualizace
+  pip install --upgrade pip
+
+  # instalace potřebných balíčků a závislostí
+  pip install -r requirements.txt
+
+  # uložím si aktuální verze balíčků
+  pip list > "$PY_ENV_NAME/packages_$(date +'%Y%m%d_%H%M%S').txt"
+
+
+  # modely, které nejsou v CT2 formátu a je třeba je později převést
+  MODELS_HF=(
+    "openai/whisper-large-v3"
+    "openai/whisper-small"
+    "openai/whisper-medium"
+  )
+
+  # --- download HF (PyTorch) modelů ---
+  for MODEL in "${MODELS_HF[@]}"; do
+    HF_TARGET="$MODELS_DIR/$MODEL"
+
+    if [ -d "$HF_TARGET" ]; then
+      echo -e "${YELLOW}[OK] HF model již existuje: $MODEL${CRESET}" >&2
+    else
+      echo -e "${YELLOW}[...] Stahuji HF model: $MODEL${CRESET}" >&2
+      huggingface-cli download \
+        "$MODEL" \
+        --local-dir "$HF_TARGET" \
+        --token "$HF_TOKEN" \
+        --exclude "*.bin"  # optional
+    fi
+  done
+
+
+# deaktivace prostředí
+deactivate
+
+echo -e "${GREEN}DONE!${CRESET}" >&2

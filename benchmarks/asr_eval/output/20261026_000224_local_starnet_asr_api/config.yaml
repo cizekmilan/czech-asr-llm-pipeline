@@ -1,0 +1,42 @@
+run:
+  name: local_starnet_asr_api
+  output_root: output
+
+dataset:
+  type: local_dir
+  name: local_starnet
+  path: data/local/raw
+  audio_extensions:
+    - .wav
+  recursive: false
+  # max_samples: 20
+
+model:
+  runner: starnet_asr_api
+  name: starnet-asr-api
+  base_url: http://asr-server.example.com:8000
+  # nastav např. v Linuxu: export STARNET_ASR_API_KEY="..."
+  api_key_env: STARNET_ASR_API_KEY
+  priority: normal
+  poll_interval_sec: 5.0
+  cache: false
+  timeout_sec: 3600
+
+segmentation:
+  # zde se nepoužívá; API dostává 16kHz audio v celé délce
+  # segmentování zajišťuje ASR pipeline na serveru
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

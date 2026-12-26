@@ -1,0 +1,40 @@
+run:
+  name: local_canary_1b_v2
+  output_root: output
+
+dataset:
+  type: local_dir
+  name: local_starnet
+  path: data/local/raw
+  audio_extensions:
+    - .wav
+  recursive: false
+  # max_samples: 20
+
+model:
+  runner: canary
+  name: nvidia/canary-1b-v2
+  # volitelně: lokální cesta k souboru .nemo
+  # model_path: models/canary/canary-1b-v2.nemo
+  device: auto
+  fp16: true
+  source_lang: cs
+  target_lang: cs
+
+segmentation:
+  # Canary dostává celé 16kHz audio; interní zpracování řeší NeMo
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

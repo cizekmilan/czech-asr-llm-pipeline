@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_cloud_openai_gpt4o_transcribe`
+- Model: `gpt-4o-transcribe`
+- GPU name: `None`
+- Samples: 183
+- Failed: 0
+- WER: 0.5123
+- MER: 0.5093
+- WIL: 0.6235
+- WIP: 0.3765
+- CER: 0.4023
+- Mean SemDist: 0.1366
+- Mean semantic similarity: 0.8634
+- Total RTF: 0.1856
+- Total RTFx: 5.3888
+- Mean RTFx: 5.9548
+- Mean segment coverage: 0.8427
+- Peak RSS MiB: N/A
+- Peak CPU %: N/A
+- Peak VRAM MiB: N/A
+- Total inference seconds: 5773.212
+- Total benchmark seconds: 1919 (31m59s)

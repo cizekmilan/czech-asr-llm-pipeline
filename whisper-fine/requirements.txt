@@ -1,0 +1,34 @@
+# ----- Core -----
+python-dotenv
+
+# ----- HuggingFace kompatibilní verze -----
+huggingface_hub==0.24.3
+
+# ----- PyTorch (CPU only) -----
+# fixnutý na 2.9, protože není kompatibilní torchcodec pro poslední 2.10
+torch
+#==2.9.0
+
+# ----- CTranslate2 (nutné pro koverzi do CT2 pro faster-whisper) -----
+# aktuální verze 4.6.3 má problém a kvůli dtype a konverze nefunguje
+ctranslate2==4.6.2
+# nutné pro převod do CT2 pomocí ct2-transformers-converter
+transformers
+
+# ----- Práce s audiem -----
+#librosa
+soundfile
+
+# pro staré datasety na HF, které už nejsou kompatibilní (CV15) datasets<2.18
+datasets
+jiwer
+transformers
+peft
+accelerate
+torchcodec
+
+# využívám z něj normalizer před výpočtem metrik
+openai-whisper
+
+# pro hyperparameters search
+optuna

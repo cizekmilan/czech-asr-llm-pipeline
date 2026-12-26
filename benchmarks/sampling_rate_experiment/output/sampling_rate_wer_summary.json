@@ -1,0 +1,33 @@
+{
+  "model": "openai/whisper-large-v3",
+  "source": "hf",
+  "dataset": "fixie-ai/common_voice_17_0",
+  "config": null,
+  "data_dir": "cs",
+  "split": "test",
+  "count": 9067,
+  "source_sampling_rates": [
+    32000,
+    44100,
+    48000
+  ],
+  "variants": [
+    "8k_to_16k",
+    "lowpass_4k",
+    "telephone_nb"
+  ],
+  "wer_16k": 0.10055373007180236,
+  "cer_16k": 0.03711760440551081,
+  "wer_8k_to_16k": 0.11654192527686504,
+  "cer_8k_to_16k": 0.04422903560859937,
+  "wer_delta_8k_to_16k": 0.015988195205062672,
+  "cer_delta_8k_to_16k": 0.007111431203088561,
+  "wer_lowpass_4k": 0.1138189120116831,
+  "cer_lowpass_4k": 0.041975326787779016,
+  "wer_delta_lowpass_4k": 0.01326518193988073,
+  "cer_delta_lowpass_4k": 0.004857722382268205,
+  "wer_telephone_nb": 0.1343860289643422,
+  "cer_telephone_nb": 0.04786681560742352,
+  "wer_delta_telephone_nb": 0.033832298892539844,
+  "cer_delta_telephone_nb": 0.01074921120191271
+}

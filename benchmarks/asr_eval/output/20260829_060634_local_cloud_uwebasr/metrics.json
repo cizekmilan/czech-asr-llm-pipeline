@@ -1,0 +1,40 @@
+{
+  "run_name": "local_cloud_uwebasr",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "cloud_uwebasr",
+    "name": "uwebasr_lindat_malach_cs",
+    "language": "cs-CZ",
+    "url": "https://uwebasr.zcu.cz/api/v2/lindat/malach/cs",
+    "cache": true,
+    "timeout_seconds": 300
+  },
+  "gpu_name": null,
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 22922.950744013855,
+  "mean_segment_coverage": 0.8426748313407438,
+  "rtf": 0.7368188113436592,
+  "rtfx": 1.3571857620958467,
+  "wer": 0.31717307821868895,
+  "mer": 0.3103075523682719,
+  "wil": 0.4419055792205372,
+  "wip": 0.5580944207794628,
+  "cer": 0.19567796810830862,
+  "mean_semdist": 0.11214232379621496,
+  "mean_semantic_similarity": 0.8878576762037851,
+  "mean_rtfx": 1.4098142151750999,
+  "peak_rss_mb": null,
+  "peak_cpu_percent": null,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 8778
+}
