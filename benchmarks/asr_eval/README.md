@@ -93,7 +93,7 @@ Dostupné adaptéry zahrnují:
 - `nemotron_transcribe` – lokální NVIDIA Nemotron-3.5-Transcribe přes Transformers,
 - `qwen3_asr` – Qwen3-ASR přes Transformers,
 - `starnet_asr_api` – vlastní ASR služba přes REST API,
-- `cloud_*` – Google, OpenAI, Mistral, ElevenLabs a UWebASR.
+- `cloud_*` – Google, OpenAI, Mistral, ElevenLabs a UWebASR; ElevenLabs zahrnuje Scribe v2 a v3.
 
 `nemotron_transcribe` vyžaduje `transformers>=5.22`. Sdílené prostředí instalované pomocí `run.sh` omezuje Transformers na verzi pod 5, proto Nemotron spouštěj v samostatném prostředí s požadovanou verzí.
 
@@ -173,6 +173,10 @@ Stejné hodnoty parametrů nemusí mít v různých enginech totožný účinek.
 ## NVIDIA Nemotron-3.5-Transcribe
 
 Konfigurace `configs/cv17_nemotron_transcribe_30b_a4b.yaml` a `configs/local_nemotron_transcribe_30b_a4b.yaml` spouštějí lokální model NVIDIA Nemotron-3.5-Transcribe. Běh na Common Voice 17 zpracoval 9 067 vzorků (WER 0.066, CER 0.022); běh nad vlastním datasetem 183 vzorků (WER 0.759, CER 0.529). Souhrnné výsledky jsou v `output/summary.md` a `output/summary.tsv`.
+
+## ElevenLabs Scribe v3
+
+Konfigurace `configs/local_cloud_elevenlabs_scribe_v3.yaml` používá cloudový runner ElevenLabs nad vlastním datasetem. Zpracovala 183 vzorků bez selhání (WER 0.221, CER 0.139). Výstupy běhu jsou v `output/20261122_235332_local_cloud_elevenlabs_scribe_v3/`; přepisy v nich jsou pro veřejnou verzi redigované.
 
 ## Voxtral na Common Voice 17
 

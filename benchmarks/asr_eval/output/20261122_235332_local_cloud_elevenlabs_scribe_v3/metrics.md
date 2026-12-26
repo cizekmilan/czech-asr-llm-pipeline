@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_cloud_elevenlabs_scribe_v3`
+- Model: `scribe_v3`
+- GPU name: `N/A`
+- Samples: 183
+- Failed: 0
+- WER: 0.2205
+- MER: 0.2148
+- WIL: 0.3320
+- WIP: 0.6680
+- CER: 0.1395
+- Mean SemDist: 0.0814
+- Mean semantic similarity: 0.9186
+- Total RTF: 0.2191
+- Total RTFx: 4.5633
+- Mean RTFx: 4.6884
+- Mean segment coverage: 0.8427
+- Peak RSS MiB: N/A
+- Peak CPU %: N/A
+- Peak VRAM MiB: N/A
+- Total inference seconds: 6817.630
+- Total benchmark seconds: 7459 (2h04m19s)

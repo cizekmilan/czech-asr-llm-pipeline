@@ -1,0 +1,40 @@
+{
+  "run_name": "local_cloud_elevenlabs_scribe_v3",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "cloud_elevenlabs",
+    "name": "scribe_v3",
+    "model": "scribe_v3",
+    "language": "cs-CZ",
+    "cache": true,
+    "timeout_seconds": 300
+  },
+  "gpu_name": "N/A",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 6817.630259946687,
+  "mean_segment_coverage": 0.8426748313407438,
+  "rtf": 0.21914099456093322,
+  "rtfx": 4.563272161849868,
+  "wer": 0.2205214579262952,
+  "mer": 0.21480509253182833,
+  "wil": 0.3319912333194188,
+  "wip": 0.6680087666805812,
+  "cer": 0.13947155872548994,
+  "mean_semdist": 0.08143703826789647,
+  "mean_semantic_similarity": 0.9185629617321035,
+  "mean_rtfx": 4.688385960904349,
+  "peak_rss_mb": null,
+  "peak_cpu_percent": null,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 7459
+}
