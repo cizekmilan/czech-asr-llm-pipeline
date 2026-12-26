@@ -16,6 +16,7 @@ RUNNER_MODULES = {
     "parakeet_rnnt": "runners.parakeet_rnnt",
     "voxtral_local": "runners.voxtral_local",
     "qwen3_asr": "runners.qwen3_asr",
+    "nemotron_transcribe": "runners.nemotron_transcribe",
     "whisper_hf": "runners.whisper_hf",
     "cloud_openai": "runners.cloud_openai",
     "cloud_google": "runners.cloud_google",

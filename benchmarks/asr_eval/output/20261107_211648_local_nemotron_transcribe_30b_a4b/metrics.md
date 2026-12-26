@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_nemotron_transcribe_30b_a4b`
+- Model: `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`
+- GPU name: `NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition`
+- Samples: 183
+- Failed: 0
+- WER: 0.7590
+- MER: 0.5539
+- WIL: 0.7067
+- WIP: 0.2933
+- CER: 0.5293
+- Mean SemDist: 0.1234
+- Mean semantic similarity: 0.8766
+- Total RTF: 0.3125
+- Total RTFx: 3.1999
+- Mean RTFx: 4.8803
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 3084.1
+- Peak CPU %: 734.3
+- Peak VRAM MiB: 71026.0
+- Total inference seconds: 9722.266
+- Total benchmark seconds: 9791 (2h43m11s)

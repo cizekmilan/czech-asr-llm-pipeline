@@ -1,0 +1,38 @@
+{
+  "run_name": "cv17_nemotron_transcribe_30b_a4b",
+  "dataset": {
+    "type": "common_voice",
+    "name": "cv17",
+    "dataset": "fixie-ai/common_voice_17_0",
+    "data_dir": "cs",
+    "split": "test",
+    "streaming": true,
+    "audio_column": "audio",
+    "text_column": "sentence"
+  },
+  "model": {
+    "runner": "nemotron_transcribe",
+    "name": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "device": "auto"
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 9067,
+  "failed_count": 0,
+  "total_audio_duration_sec": 41714.47959183674,
+  "total_inference_elapsed_sec": 8644.478150780778,
+  "mean_segment_coverage": 1.0000000636273507,
+  "rtf": 0.20722967744927706,
+  "rtfx": 4.825563656271031,
+  "wer": 0.06646282098089328,
+  "mer": 0.06601991628511417,
+  "wil": 0.11550720850112495,
+  "wip": 0.884492791498875,
+  "cer": 0.022377858780645542,
+  "mean_semdist": 0.030107068429777346,
+  "mean_semantic_similarity": 0.9698929315702226,
+  "mean_rtfx": 4.912342279629053,
+  "peak_rss_mb": 3183.609375,
+  "peak_cpu_percent": 240.2,
+  "peak_vram_mb": 64120.0,
+  "total_benchmark_elapsed_sec": 9638
+}

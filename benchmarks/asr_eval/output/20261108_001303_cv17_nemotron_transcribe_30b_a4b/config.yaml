@@ -1,0 +1,39 @@
+run:
+  name: cv17_nemotron_transcribe_30b_a4b
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  runner: nemotron_transcribe
+  name: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+  device: auto
+
+segmentation:
+  # zde se nepoužívá, je předáno 16kHz audio v celé délce
+  # Nemotron-3.5-Transcribe zpracuje nahrávku do 1 hodiny (kontext 65 536 tokenů),
+  # vnitřní 30s okna enkodéru řídí model
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

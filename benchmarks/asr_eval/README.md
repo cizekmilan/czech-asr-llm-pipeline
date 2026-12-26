@@ -90,9 +90,12 @@ Dostupné adaptéry zahrnují:
 - `voxtral_local` – lokální Mistral Voxtral přes Transformers,
 - `parakeet_tdt` a `parakeet_rnnt` – NVIDIA NeMo Parakeet,
 - `canary` – NVIDIA Canary,
+- `nemotron_transcribe` – lokální NVIDIA Nemotron-3.5-Transcribe přes Transformers,
 - `qwen3_asr` – Qwen3-ASR přes Transformers,
 - `starnet_asr_api` – vlastní ASR služba přes REST API,
 - `cloud_*` – Google, OpenAI, Mistral, ElevenLabs a UWebASR.
+
+`nemotron_transcribe` vyžaduje `transformers>=5.22`. Sdílené prostředí instalované pomocí `run.sh` omezuje Transformers na verzi pod 5, proto Nemotron spouštěj v samostatném prostředí s požadovanou verzí.
 
 ## Segmentace
 
@@ -166,6 +169,10 @@ Základní parametry dekódování jsou nastavené v jednotlivých runnerech a d
 `openai_whisper` používá také `condition_on_previous_text=False`, `without_timestamps=True` a `beam_size=5`. `faster_whisper` má nastavené `temperature=0`, `beam_size=5`, `condition_on_previous_text=False` a `vad_filter=False`, protože segmentaci zajišťuje benchmark.
 
 Stejné hodnoty parametrů nemusí mít v různých enginech totožný účinek. Parametry se proto nesjednocují za cenu odlišného chování knihoven. Při interpretaci výsledků uváděj runner, model a verze použitých knihoven. Parametry nejsou laděny na testovacím splitu.
+
+## NVIDIA Nemotron-3.5-Transcribe
+
+Konfigurace `configs/cv17_nemotron_transcribe_30b_a4b.yaml` a `configs/local_nemotron_transcribe_30b_a4b.yaml` spouštějí lokální model NVIDIA Nemotron-3.5-Transcribe. Běh na Common Voice 17 zpracoval 9 067 vzorků (WER 0.066, CER 0.022); běh nad vlastním datasetem 183 vzorků (WER 0.759, CER 0.529). Souhrnné výsledky jsou v `output/summary.md` a `output/summary.tsv`.
 
 ## Voxtral na Common Voice 17
 
