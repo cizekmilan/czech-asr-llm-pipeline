@@ -1,0 +1,42 @@
+run:
+  name: cv17_qwen3_asr_cs_1_7b
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  runner: qwen3_asr_transformers
+  name: inferRouter/qwen3-asr-cs-1.7b
+  model_path: inferRouter/qwen3-asr-cs-1.7b
+  # runner vyžaduje Transformers s nativní podporou Qwen3-ASR (>= 5.13)
+  device: auto
+  dtype: bfloat16
+  language: cs
+  max_inference_batch_size: 1
+
+segmentation:
+  # Qwen3-ASR dostává celé 16kHz audio a zpracování řídí model
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto

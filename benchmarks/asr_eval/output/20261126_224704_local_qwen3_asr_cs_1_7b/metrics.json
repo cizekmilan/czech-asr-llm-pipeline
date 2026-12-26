@@ -1,0 +1,41 @@
+{
+  "run_name": "local_qwen3_asr_cs_1_7b",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "qwen3_asr_transformers",
+    "name": "inferRouter/qwen3-asr-cs-1.7b",
+    "model_path": "inferRouter/qwen3-asr-cs-1.7b",
+    "device": "auto",
+    "dtype": "bfloat16",
+    "language": "cs",
+    "max_inference_batch_size": 1
+  },
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 8260.17099731625,
+  "mean_segment_coverage": 1.0,
+  "rtf": 0.26550898458512384,
+  "rtfx": 3.766350888511623,
+  "wer": 0.8709694805632284,
+  "mer": 0.6825443755741635,
+  "wil": 0.8184122790127691,
+  "wip": 0.18158772098723083,
+  "cer": 0.7378393523792486,
+  "mean_semdist": 0.214703448971764,
+  "mean_semantic_similarity": 0.785296551028236,
+  "mean_rtfx": 10.834635154036475,
+  "peak_rss_mb": 2705.31640625,
+  "peak_cpu_percent": 571.4,
+  "peak_vram_mb": 23542.0,
+  "total_benchmark_elapsed_sec": 8303
+}

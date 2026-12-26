@@ -92,10 +92,13 @@ Dostupné adaptéry zahrnují:
 - `canary` – NVIDIA Canary,
 - `nemotron_transcribe` – lokální NVIDIA Nemotron-3.5-Transcribe přes Transformers,
 - `qwen3_asr` – Qwen3-ASR přes Transformers,
+- `qwen3_asr_transformers` – Qwen3-ASR-CS přes nativní multimodální API Transformers,
 - `starnet_asr_api` – vlastní ASR služba přes REST API,
 - `cloud_*` – Google, OpenAI, Mistral, ElevenLabs a UWebASR; ElevenLabs zahrnuje Scribe v2 a v3.
 
 `nemotron_transcribe` vyžaduje `transformers>=5.22`. Sdílené prostředí instalované pomocí `run.sh` omezuje Transformers na verzi pod 5, proto Nemotron spouštěj v samostatném prostředí s požadovanou verzí.
+
+`qwen3_asr_transformers` vyžaduje `transformers>=5.13`. Protože `run.sh` při každém spuštění obnovuje společné závislosti s verzí pod 5, Qwen konfigurace spouštěj v samostatném prostředí.
 
 ## Segmentace
 
