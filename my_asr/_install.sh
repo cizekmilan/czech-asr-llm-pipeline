@@ -92,6 +92,7 @@ source "$PY_ENV_NAME/bin/activate"
   MODELS_HF=(
     "openai/whisper-large-v3"
     "mikr/whisper-large-v3-czech-cv13"
+    "twobe3/whisper-large-v3-czech-cz-max"
   )
 
   # --- download HF (PyTorch) modelů ---
@@ -110,6 +111,14 @@ source "$PY_ENV_NAME/bin/activate"
     fi
   done
 
+  CONVERTER_DEPS_DIR="$MODELS_DIR/ct2_converter_transformers5"
+  if [ ! -f "$CONVERTER_DEPS_DIR/.ready" ]; then
+    echo -e "${YELLOW}[...] Připravuji izolované závislosti konvertoru (Transformers 5.17.0).${CRESET}" >&2
+    mkdir -p "$CONVERTER_DEPS_DIR"
+    python -m pip install --target "$CONVERTER_DEPS_DIR" "transformers==5.17.0"
+    touch "$CONVERTER_DEPS_DIR/.ready"
+  fi
+
   # --- konverze HF -> CT2 (pokud CT2 ještě neexistuje)
   for MODEL in "${MODELS_HF[@]}"; do
     HF_SOURCE="$MODELS_DIR_HF/$MODEL"
@@ -119,11 +128,16 @@ source "$PY_ENV_NAME/bin/activate"
       echo -e "${YELLOW}[OK] CT2 model již existuje: $MODEL${CRESET}" >&2
     else
       echo -e "${YELLOW}[...] Převádím do CT2: $MODEL${CRESET}" >&2
-      ct2-transformers-converter \
+      if [ ! -f "$HF_SOURCE/preprocessor_config.json" ] && [ -f "$HF_SOURCE/processor_config.json" ]; then
+        # Novější Transformers ukládá WhisperFeatureExtractor do vnořené sekce processor_config.json.
+        python -c 'import json, sys; from pathlib import Path; source, destination = map(Path, sys.argv[1:]); config = json.loads(source.read_text()); feature = config["feature_extractor"]; destination.write_text(json.dumps(feature, indent=2) + "\n")' \
+          "$HF_SOURCE/processor_config.json" "$HF_SOURCE/preprocessor_config.json"
+      fi
+      PYTHONPATH="$CONVERTER_DEPS_DIR${PYTHONPATH:+:$PYTHONPATH}" ct2-transformers-converter \
         --model "$HF_SOURCE" \
         --output_dir "$CT2_TARGET" \
         --copy_files tokenizer.json preprocessor_config.json \
-#        --quantization float16
+        --quantization float16
     fi
   done
 
