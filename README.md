@@ -1,13 +1,13 @@
 # Czech ASR Ensemble with an LLM Referee
 
-**Self-hosted Czech speech-to-text service and benchmark. Two open-weight ASR models transcribe the audio, a language model picks the better transcript.**
+**Self-hosted Czech speech-to-text service and benchmark. Two open-weight ASR models transcribe the audio, a language model picks the better transcript and corrects obvious errors.**
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Language: Czech](https://img.shields.io/badge/speech-Czech-d7141a)
 ![GPU: 16 GB VRAM](https://img.shields.io/badge/GPU-16%20GB%20VRAM-6f42c1)
 
-No single ASR model gets Czech right everywhere: one is best on read speech, another on phone calls, and they make *different* mistakes. This project runs both on the same speech segments and lets a language model pick the more plausible transcript, segment by segment. Everything can run on your own hardware, so recordings do not have to leave your network.
+No single ASR model gets Czech right everywhere: one is best on read speech, another on phone calls, and they make *different* mistakes. This project runs both on the same speech segments and lets a language model pick the more plausible transcript, segment by segment, and fix obvious errors. Everything can run on your own hardware, so recordings do not have to leave your network.
 
 | | Result |
 | --- | --- |
@@ -28,7 +28,7 @@ It started as the practical part of a master's thesis at the University of Ostra
 > [!NOTE]
 > **This is a living project.** The `main` branch keeps changing as [development continues](#discussion-and-next-steps) and new models are tested. The exact state that belongs to the thesis is preserved in the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag.
 
-**Contents:** [How it works](#how-it-works) · [What made the difference](#what-made-the-difference) · [Results](#results) · [my_asr](#my_asr-the-transcription-service) · [asr_eval](#asr_eval-the-benchmark) · [Experiments](#additional-experiments) · [Fine-tuning](#fine-tuning-whisper-for-czech) · [Next steps](#discussion-and-next-steps) · [Limitations](#limitations) · [Repository layout](#repository-layout) · [Citation](#citation)
+**Contents:** [How it works](#how-it-works) · [What made the difference](#what-made-the-difference) · [Results](#results) · [my_asr](#my_asr-the-transcription-service) · [asr_eval](#asr_eval-the-benchmark) · [API keys and models](#api-keys-and-models) · [Experiments](#additional-experiments) · [Fine-tuning](#fine-tuning-whisper-for-czech) · [Next steps](#discussion-and-next-steps) · [Limitations](#limitations) · [Repository layout](#repository-layout) · [Citation](#citation)
 
 ## How it works
 
@@ -380,9 +380,47 @@ cd benchmarks/asr_eval
 ./run.sh --run configs/cv17_parakeet_tdt_0_6b_v3.yaml
 ```
 
-The `run.sh` script skips a configuration that already has results in `output/`. To repeat an archived run, remove its output folder first. To test your own model, add a config, and a runner if the engine is new. Details are in the [benchmark guide](benchmarks/asr_eval/README.md) (in Czech).
+The `run.sh` script skips a configuration that already has results in `output/`. To repeat an archived run, remove its output folder first. Cloud services need an API key and some configurations a local model file, see [API keys and models](#api-keys-and-models). To test your own model, add a config, and a runner if the engine is new. Details are in the [benchmark guide](benchmarks/asr_eval/README.md) (in Czech).
 
 The [pipeline analysis](benchmarks/pipeline_analysis/README.md) scripts reproduce the bootstrap tests, the oracle and the error categories from the archived runs without any new inference.
+
+## API keys and models
+
+The benchmark and the fine-tuning scripts need API keys and model files. Neither belongs in Git, so both live next to the repository, one level above its root:
+
+```text
+workspace/
+├── api_keys.sh                  ← your keys, loaded by the scripts
+├── service-account.json         ← only for Google Cloud
+├── models/                      ← shared model files
+└── czech-asr-llm-pipeline/      ← this repository
+```
+
+### API keys
+
+The launch scripts (`benchmarks/asr_eval/run.sh`, `benchmarks/diarization_check/*.sh` and `whisper-fine/_run_*.sh`) load `api_keys.sh` automatically. Fill in only the services you want to use:
+
+```bash
+# cloud ASR services, only for benchmarking them in asr_eval
+export OPENAI_API_KEY="..."
+export ELEVENLABS_API_KEY="..."
+export MISTRAL_API_KEY="..."
+export GOOGLE_APPLICATION_CREDENTIALS="../../../service-account.json"
+
+# Hugging Face, for downloading models and datasets; required by whisper-fine
+export HF_TOKEN="hf_..."
+
+# your my_asr service, the same value as APP_API_KEY in my_asr/.env
+export STARNET_ASR_API_KEY="..."
+```
+
+The file is a shell script with your secrets, so make it readable only for you with `chmod 600 api_keys.sh`. The relative path to the Google key is resolved from `benchmarks/asr_eval/`, which is why it goes three levels up.
+
+If you prefer environment variables, leave the file out. The scripts print a notice and use whatever is set in your shell. The `my_asr` service does not read this file, it has its own configuration in `my_asr/.env`.
+
+### Models
+
+For local runs, replace the small `models` path files in `my_asr`, `benchmarks/asr_eval` and `whisper-fine` with symbolic links to the shared `models/` folder one level above the repository, so each model is stored only once. Some benchmark configurations load a model by its Hugging Face name, others expect a local copy, for example `models/ct2/openai/whisper-large-v3`. Check `model_path` in the configuration before the first run. The paths to whisper.cpp depend on where you built it and always need to be adjusted.
 
 ## Additional experiments
 
@@ -506,7 +544,7 @@ The service and the benchmark are independent, each with its own environment and
 | [`experiments/`](experiments), [`prototypes/`](prototypes) | supporting experiments and early prototypes |
 | [`docs/`](docs) | results workbook, transcription rules and figures; `docs/figures/generate_charts.py` rebuilds the charts |
 
-Code comments and the guides in subfolders are in Czech. Model weights and API credentials are not included.
+Code comments and the guides in subfolders are in Czech. Model weights and API credentials are not included, see [API keys and models](#api-keys-and-models).
 
 ## Citation
 
