@@ -256,7 +256,7 @@ The `my_asr` project turns the pipeline into a service that other applications c
 - **Workers** load the models once and process jobs independently. Start more of them, on more GPUs, to raise throughput.
 - **Checked LLM output.** Every target segment has to come back exactly once. Incomplete or invalid answers are retried and a failed job is reported as failed, never silently replaced.
 - **Privacy by default.** Old jobs and their recordings are deleted automatically (after 30 days by default) and pyannote telemetry is off.
-- **Optional result cache** keyed by the SHA-256 of the audio, plus unit tests and systemd units for deployment.
+- **Optional result cache** keyed by the SHA-256 of the audio, plus unit tests and [scripts for installing it as a systemd service](#installing-as-a-system-service).
 
 ### Long recordings
 
@@ -336,7 +336,42 @@ cd czech-asr-llm-pipeline/my_asr
 CUDA_VISIBLE_DEVICES=1 ./_test_worker.sh
 ```
 
-Configuration, segmentation parameters and the systemd deployment are described in the [service guide](my_asr/README.md) (in Czech).
+This is the quickest way to try the service. For permanent use, install it as a system service as described below. Configuration and segmentation parameters are covered in the [service guide](my_asr/README.md) (in Czech).
+
+### Installing as a system service
+
+The [`my_asr/deploy/`](my_asr/deploy) folder contains everything needed to install the service on a Linux server with systemd, and to remove it again. The API and the workers then run under their own user, start after a reboot and restart after a crash.
+
+```bash
+cd my_asr/deploy
+# 1. fill in .env-prod, it becomes /opt/whisper/.env
+# 2. set the number of workers in _deploy.sh (WORKER_COUNT, 1 by default)
+sudo ./_deploy.sh
+```
+
+| Script | What it does |
+| --- | --- |
+| `_deploy.sh` | creates the `whisper` user, copies the code, configuration and models to `/opt/whisper`, builds the Python environment, sets up log rotation, then installs and starts the services |
+| `_restart.sh` | restarts the API and all workers, for example after a change in `/opt/whisper/.env` |
+| `_undeploy.sh` | removes the services, logs, the user and the whole `/opt/whisper` folder, **including the recordings and transcripts stored there**, without asking for confirmation |
+
+Run `_deploy.sh` again to update an existing installation. It keeps the stored jobs, but replaces the configuration, clears the logs and sets the number of workers back to `WORKER_COUNT`.
+
+The first start downloads the Parakeet and pyannote models, so check the worker log before sending the first recording:
+
+```bash
+systemctl status whisper-api 'whisper-worker@*'
+tail -f /var/log/whisper/worker-1.log
+```
+
+All workers use GPU 0 by default. To move the second one to another card, run `sudo systemctl edit whisper-worker@2`, add `Environment=CUDA_VISIBLE_DEVICES=1` under `[Service]` and restart it.
+
+**Before you start:**
+
+- Install Python 3.12 with the `venv` module, Redis, FFmpeg, `rsync` and `logrotate`.
+- Put the Whisper model in `my_asr/models`, which must be a real folder or a symbolic link, see [Models](#models). The script copies everything in it, so check the size if you share the folder with the benchmark.
+- `.env-prod` is tracked by Git. Do not commit it with your keys.
+- The scripts were developed on Ubuntu. They do not use a package manager, so they should also work on other distributions with systemd 240 or newer, but this has not been tested. The service files expect Redis to run as `redis.service`. Change the name there if your distribution uses another one or ships Valkey instead.
 
 ### Scripts and tests
 
