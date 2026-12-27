@@ -11,8 +11,8 @@ No single ASR model gets Czech right everywhere: one is best on read speech, ano
 
 | | Result |
 | --- | --- |
-| **Common Voice 17**, Czech test split (9,067 recordings) | **4.43% WER**, the lowest of the 26 systems in the thesis benchmark and **29% fewer errors** than the best standalone model |
-| **Real phone calls** (183 calls, 8 kHz) | **25.93% WER**, ahead of all 25 self-hosted configurations and OpenAI, on par with ElevenLabs Scribe v2, behind Google Chirp 3 |
+| **Common Voice 17**, Czech test split (9,067 recordings) | **4.43% WER**, the lowest of all 28 tested systems and **29% fewer errors** than the best standalone model |
+| **Real phone calls** (183 calls, 8 kHz) | **25.93% WER**, the best of all 28 self-hosted systems, ahead of OpenAI and on par with ElevenLabs Scribe v2, behind Google Chirp 3 and the newer Scribe v3 |
 | **Hardware** | one worker peaks at **10.7 GiB VRAM** with diarization, measured on a GeForce RTX 5060 Ti 16 GB (the LLM runs on a separate server) |
 | **Speed** | one hour of phone calls in **about 15 minutes** per worker |
 
@@ -105,7 +105,7 @@ On read speech the LLM step removes 29% of the errors. On phone calls the improv
 
 All systems receive the same recordings and references, and the same text normalization is applied before scoring. WER and CER are computed over the whole corpus. Lower is better.
 
-**The charts and tables in this chapter show the state of the thesis.** Some models were tested only after the thesis benchmark was closed: ElevenLabs Scribe v3, NVIDIA Nemotron and Qwen3-ASR-CS (the original Qwen3-ASR models are part of the thesis). They are listed separately in [Added after the thesis](#added-after-the-thesis) so that you can compare them, but the charts and rankings do not include them.
+The charts and tables show the current state of the benchmark. Three systems marked with an asterisk (\*) were tested in November 2026, after the thesis benchmark was closed: NVIDIA Nemotron-3.5-Transcribe, Qwen3-ASR-CS and ElevenLabs Scribe v3. The thesis itself does not include them, its results are preserved in the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag.
 
 ### Common Voice 17: read speech
 
@@ -113,7 +113,7 @@ All systems receive the same recordings and references, and the same text normal
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/cv17_wer_dark.svg">
-  <img src="docs/figures/cv17_wer.svg" alt="Bar chart of word error rate on Common Voice 17. The my_asr pipeline has 4.43%, followed by Parakeet TDT 0.6B v3 with 6.27% and Canary 1B v2 with 7.72%">
+  <img src="docs/figures/cv17_wer.svg" alt="Bar chart of word error rate on Common Voice 17. The my_asr pipeline has 4.43%, followed by Parakeet TDT 0.6B v3 with 6.27%, Nemotron-3.5-Transcribe with 6.65% and Canary 1B v2 with 7.72%">
 </picture>
 
 | | WER | CER | SemDist |
@@ -134,11 +134,11 @@ The second dataset consists of 183 real customer-support calls (8.6 hours) recor
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/calls_wer_dark.svg">
-  <img src="docs/figures/calls_wer.svg" alt="Bar chart of word error rate on phone calls. Google Chirp 3 has 22.52%, the my_asr pipeline 25.93%, ElevenLabs Scribe v2 26.65%, OpenAI GPT Transcribe 29.74% and the best standalone local model, Whisper large-v3 in Faster Whisper, 32.16%">
+  <img src="docs/figures/calls_wer.svg" alt="Bar chart of word error rate on phone calls. ElevenLabs Scribe v3 has 22.05%, Google Chirp 3 22.52%, the my_asr pipeline 25.93%, ElevenLabs Scribe v2 26.65%, OpenAI GPT Transcribe 29.74% and the best standalone local model, Whisper large-v3 in Faster Whisper, 32.16%">
 </picture>
 
-- **On par with commercial services, without sending audio anywhere.** The pipeline is significantly better than OpenAI GPT Transcribe (−3.8 points). The differences from ElevenLabs Scribe v2 (−0.7) and Google Chirp 3 (+3.4) are not statistically significant on this dataset.
-- **19% fewer errors than the best standalone self-hosted model.** Here the gain comes mainly from segmentation, not from the LLM, see [What made the difference](#what-made-the-difference).
+- **Competitive with commercial services, without sending audio anywhere.** The pipeline is significantly better than OpenAI GPT Transcribe (−3.8 points). The differences from ElevenLabs Scribe v2 (−0.7) and Google Chirp 3 (+3.4) are not statistically significant on this dataset. The newer Scribe v3 is significantly better, by 3.9 points (95% CI 2.8 to 4.9).
+- **Best self-hosted result, 19% fewer errors than the best standalone self-hosted model.** Here the gain comes mainly from segmentation, not from the LLM, see [What made the difference](#what-made-the-difference).
 
 ### Accuracy vs. speed
 
@@ -153,17 +153,18 @@ The comparison is only indicative. Standalone models ran on an RTX PRO 6000, whi
 
 ### Full results
 
-The tables below list every system from the thesis benchmark, sorted by WER. RTFx is speed relative to real time, SemDist is the semantic distance between the transcript and the reference. MER and WIL are error rates related to WER (lower is better), WIP is the share of preserved word information (higher is better). The tables scroll sideways. CPU, RAM and VRAM are peak values of the benchmark process, so they are not available for cloud services.
+The tables below list every tested system, sorted by WER. RTFx is speed relative to real time, SemDist is the semantic distance between the transcript and the reference. MER and WIL are error rates related to WER (lower is better), WIP is the share of preserved word information (higher is better). The tables scroll sideways. CPU, RAM and VRAM are peak values of the benchmark process, so they are not available for cloud services.
 
 † For `my_asr` they cover only the API client, not the server. One worker needs at most 10.7 GiB of VRAM on the server.
 
 <details>
-<summary><b>Common Voice 17: all 26 systems</b></summary>
+<summary><b>Common Voice 17: all 28 systems</b></summary>
 
 | Engine | Model | WER | CER | MER | WIL | WIP | SemDist | RTFx | Inference [s] | Peak CPU [%] | Peak RAM [GiB] | Peak VRAM [GiB] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **my_asr (REST API)** | **Parakeet + Whisper + gpt-oss-120b** | **0.044** | **0.012** | **0.044** | **0.079** | **0.921** | **0.016** | **2.1** | 19,903 | 49.5† | 1.5† | – |
 | parakeet_tdt | nvidia/parakeet-tdt-0.6b-v3 | 0.063 | 0.017 | 0.062 | 0.112 | 0.888 | 0.023 | 59.0 | 707 | 345.3 | 3.4 | 5.4 |
+| nemotron_transcribe | nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B \* | 0.066 | 0.022 | 0.066 | 0.116 | 0.884 | 0.030 | 4.8 | 8,644 | 240.2 | 3.1 | 62.6 |
 | canary | nvidia/canary-1b-v2 | 0.077 | 0.021 | 0.077 | 0.136 | 0.864 | 0.029 | 18.1 | 2,305 | 282.9 | 5.0 | 10.3 |
 | whisper_cpp | whisper.cpp-large-v3 | 0.091 | 0.025 | 0.090 | 0.159 | 0.841 | 0.033 | 2.7 | 15,666 | 70.3 | 1.9 | 4.5 |
 | faster_whisper | large-v3-ct2 | 0.094 | 0.025 | 0.093 | 0.164 | 0.836 | 0.034 | 17.6 | 2,371 | 1816.8 | 2.3 | 4.2 |
@@ -171,6 +172,7 @@ The tables below list every system from the thesis benchmark, sorted by WER. RTF
 | openai_whisper | large-v3 | 0.099 | 0.028 | 0.098 | 0.173 | 0.827 | 0.036 | 4.6 | 9,050 | 242.9 | 4.4 | 10.0 |
 | faster_whisper | large-v3-turbo-ct2 | 0.106 | 0.029 | 0.105 | 0.186 | 0.814 | 0.040 | 39.5 | 1,056 | 2506.7 | 2.0 | 2.6 |
 | whisper_cpp | whisper.cpp-large-v3-turbo | 0.106 | 0.028 | 0.105 | 0.185 | 0.815 | 0.041 | 3.7 | 11,308 | 53.9 | 1.9 | 2.4 |
+| qwen3_asr_transformers | inferRouter/qwen3-asr-cs-1.7b \* | 0.107 | 0.038 | 0.106 | 0.183 | 0.817 | 0.048 | 6.0 | 6,942 | 231.1 | 2.9 | 4.7 |
 | openai_whisper | large-v3-turbo | 0.112 | 0.031 | 0.111 | 0.195 | 0.805 | 0.042 | 23.4 | 1,784 | 408.8 | 3.1 | 5.6 |
 | voxtral_local | mistralai/Voxtral-Mini-3B-2507 | 0.150 | 0.055 | 0.149 | 0.259 | 0.741 | 0.048 | 7.2 | 5,816 | 245.5 | 2.9 | 9.9 |
 | faster_whisper | medium-ct2 | 0.189 | 0.051 | 0.186 | 0.316 | 0.684 | 0.069 | 21.7 | 1,925 | 1780.3 | 3.2 | 2.6 |
@@ -192,10 +194,11 @@ The tables below list every system from the thesis benchmark, sorted by WER. RTF
 </details>
 
 <details>
-<summary><b>Phone calls: all 32 systems</b></summary>
+<summary><b>Phone calls: all 35 systems</b></summary>
 
 | Engine | Model | WER | CER | MER | WIL | WIP | SemDist | RTFx | Inference [s] | Peak CPU [%] | Peak RAM [GiB] | Peak VRAM [GiB] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| cloud_elevenlabs | scribe_v3 \* | 0.221 | 0.139 | 0.215 | 0.332 | 0.668 | 0.081 | 4.6 | 6,818 | – | – | – |
 | cloud_google | chirp_3 | 0.225 | 0.140 | 0.218 | 0.304 | 0.696 | 0.068 | 5.1 | 6,137 | – | – | – |
 | **my_asr (REST API)** | **Parakeet + Whisper + gpt-oss-120b** | **0.259** | **0.160** | **0.256** | **0.360** | **0.640** | **0.089** | **4.0** | 7,794 | 30.5† | 0.9† | – |
 | cloud_elevenlabs | scribe_v2 | 0.266 | 0.156 | 0.254 | 0.391 | 0.609 | 0.097 | 4.2 | 7,376 | – | – | – |
@@ -217,9 +220,11 @@ The tables below list every system from the thesis benchmark, sorted by WER. RTF
 | cloud_mistral | voxtral-mini-2602 | 0.658 | 0.455 | 0.640 | 0.844 | 0.156 | 0.181 | 9.2 | 3,383 | – | – | – |
 | whisper_cpp | whisper.cpp-small | 0.663 | 0.517 | 0.649 | 0.777 | 0.223 | 0.219 | 52.6 | 591 | 50.8 | 1.5 | 1.4 |
 | openai_whisper | small | 0.687 | 0.553 | 0.676 | 0.796 | 0.204 | 0.222 | 49.2 | 632 | 545.3 | 2.4 | 2.2 |
+| nemotron_transcribe | nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B \* | 0.759 | 0.529 | 0.554 | 0.707 | 0.293 | 0.123 | 3.2 | 9,722 | 734.3 | 3.0 | 69.4 |
 | faster_whisper | base-ct2 | 0.778 | 0.459 | 0.726 | 0.906 | 0.094 | 0.289 | 86.6 | 359 | 564.3 | 1.8 | 0.8 |
 | openai_whisper | base | 0.804 | 0.585 | 0.789 | 0.923 | 0.077 | 0.315 | 65.2 | 477 | 367.2 | 2.2 | 1.1 |
 | whisper_cpp | whisper.cpp-base | 0.831 | 0.604 | 0.809 | 0.937 | 0.063 | 0.317 | 63.9 | 487 | 49.7 | 1.5 | 1.0 |
+| qwen3_asr_transformers | inferRouter/qwen3-asr-cs-1.7b \* | 0.871 | 0.738 | 0.683 | 0.818 | 0.182 | 0.215 | 3.8 | 8,260 | 571.4 | 2.6 | 23.0 |
 | qwen3_asr | Qwen/Qwen3-ASR-1.7B | 0.877 | 0.645 | 0.757 | 0.904 | 0.096 | 0.253 | 3.3 | 9,456 | 563.8 | 3.0 | 25.8 |
 | openai_whisper | tiny | 0.885 | 0.626 | 0.860 | 0.970 | 0.030 | 0.379 | 72.9 | 427 | 364.9 | 2.2 | 0.9 |
 | whisper_cpp | whisper.cpp-tiny | 0.901 | 0.654 | 0.879 | 0.975 | 0.025 | 0.389 | 73.7 | 422 | 50.3 | 1.6 | 0.9 |
@@ -233,19 +238,9 @@ WER can exceed 100% when a model inserts more words than the reference contains,
 
 </details>
 
-Both tables match the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag. All 23 columns of the original report are in [summary.md](https://github.com/cizekmilan/czech-asr-llm-pipeline/blob/thesis-submission/benchmarks/asr_eval/output/summary.md), [summary.tsv](https://github.com/cizekmilan/czech-asr-llm-pipeline/blob/thesis-submission/benchmarks/asr_eval/output/summary.tsv) and the [Excel workbook](docs/vysledky_benchmarku.xlsx).
+\* Tested after the thesis. The local models among them received whole phone calls without segmentation, like the other standalone local models, and their WER there is high.
 
-### Added after the thesis
-
-The benchmark keeps growing. These systems were tested in November 2026 on the same data and with the same metrics, so their WER can be compared with the results above:
-
-| System | Common Voice 17 WER | Phone calls WER |
-| --- | ---: | ---: |
-| ElevenLabs Scribe v3 | – | **22.05%** |
-| NVIDIA Nemotron-3.5-Transcribe 30B | 6.65% | 75.90% |
-| Qwen3-ASR-CS 1.7B (Czech variant) | 10.69% | 87.10% |
-
-With them the picture changes a little. On the phone calls Scribe v3 takes first place, just ahead of Google Chirp 3 (22.52%), and the pipeline moves to third. On Common Voice 17 the pipeline still leads and Nemotron comes third, right behind Parakeet (6.27%). On the phone calls, Nemotron and Qwen3-ASR-CS received whole recordings without segmentation, like the other local models, and both have a high WER there.
+All 23 columns of the original report are in [summary.md](benchmarks/asr_eval/output/summary.md), [summary.tsv](benchmarks/asr_eval/output/summary.tsv) and the [Excel workbook](docs/vysledky_benchmarku.xlsx). The workbook includes two detailed benchmark sheets and a summary sheet.
 
 ## `my_asr`: the transcription service
 
