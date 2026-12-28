@@ -64,16 +64,32 @@ install_system() {
   else
     echo -e "${YELLOW}[INFO] Python 3.12 je již nainstalován.${CRESET}" >&2
   fi
+
+  # systémový Python (např. Ubuntu 24.04) nemusí mít modul venv, bez něj by vytvoření prostředí selhalo
+  if ! python3.12 -c "import ensurepip" >/dev/null 2>&1; then
+    apt -y install python3.12-venv
+  fi
 }
 
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR" || exit 1
+
+# systémové balíčky musí být nainstalované dřív, než se vytvoří venv (potřebuje python3.12)
+check_env
+install_system
+
 source "$SCRIPT_DIR/_venv.sh"
 ensure_venv
 
 # aktivace prostředí
 source "$PY_ENV_NAME/bin/activate"
+
+  # případná aktualizace
+  pip install --upgrade pip
+
+  # instalace potřebných balíčků a závislostí (mj. huggingface-cli a ct2-transformers-converter použité níže)
+  pip install -r requirements.txt
 
   # kvůli CUDA/CT2 použije cuDNN z venv místo nekompatibilních systémových knihoven
   set_libcudnn_path
@@ -81,12 +97,6 @@ source "$PY_ENV_NAME/bin/activate"
   # selektivní GPU výběr
   # na whisperu 0: RTX 4000 Ada 20GB, 1: RTX 5060 Ti 16GB
   #export CUDA_VISIBLE_DEVICES=0
-
-  #pip install --upgrade pip
-
-
-  check_env
-  install_system
 
   # modely, které nejsou v CT2 formátu a je třeba je převést
   MODELS_HF=(
