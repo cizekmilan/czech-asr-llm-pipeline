@@ -1,99 +1,73 @@
 # my_asr
 
-`my_asr` je prototyp ASR API s dlouho běžícími workery. Přijímá audio přes REST API, ukládá úlohy do SQLite/Redis fronty a vrací přepis po zpracování workerem.
+The `my_asr` project is a prototype of an ASR API with long-running workers. It accepts audio through a REST API, stores jobs in an SQLite/Redis queue and returns the transcript once a worker has processed it.
 
-## Hlavní části
+## Main parts
 
-- `api.py` – HTTP API a vytváření, dotazování a rušení úloh.
-- `worker.py` – načítání modelů a zpracování úloh z fronty.
-- `asr_pipeline.py` – ASR modely, jejich cache a skládání variant přepisu.
-- `llm_refiner.py` – volitelný postprocessing kandidátních přepisů pomocí LLM.
-- `db.py`, `job_queue.py`, `enums.py` – databáze, fronta a společné konstanty.
-- `deploy/` – systemd jednotky a deployment skripty.
-- `tests/` – unit testy; spouštějí se z adresáře `my_asr` příkazem `python -m unittest discover -s tests`.
-- `scripts/` – pomocné skripty pro API, Redis a SQLite a demo klient `submit_and_wait.sh` (spouštět z adresáře `scripts`, používají `../.env`); demo nahrávky jsou v `scripts/demo_data/`.
+- `api.py` – the HTTP API: creating, querying and canceling jobs.
+- `worker.py` – loads the models and processes jobs from the queue.
+- `asr_pipeline.py` – the ASR models, their cache and the assembly of transcript variants.
+- `llm_refiner.py` – optional post-processing of candidate transcripts with an LLM.
+- `db.py`, `job_queue.py`, `enums.py` – the database, the queue and shared constants.
+- `deploy/` – systemd units and deployment scripts.
+- `tests/` – unit tests; run them from the `my_asr` folder with `python -m unittest discover -s tests`.
+- `scripts/` – helper scripts for the API, Redis and SQLite, and the demo client `submit_and_wait.sh` (run them from the `scripts` folder, they use `../.env`); demo recordings are in `scripts/demo_data/`.
 
-## Diarizace a možnosti požadavku
+## Diarization and request options
 
-Požadavek může obsahovat volbu `diarization`. Výchozí hodnota je `true`. Při `diarization=false` se diarizace vůbec neprovádí a výstup neobsahuje mluvčí; tento režim používáme také pro benchmarky ASR.
+A request may contain the `diarization` option. The default value is `true`. With `diarization=false`, no diarization is performed at all and the output contains no speakers. This mode is also used for the ASR benchmarks.
 
-Volba `num_speakers` udává počet mluvčích pro diarizaci (výchozí `2`, `0` = počet odhadne pyannote).
+The `num_speakers` option gives the number of speakers for diarization (default `2`, `0` = pyannote estimates the number).
 
-Diarizace probíhá samostatně přes pyannote (`DIARIZATION_MODEL`, výchozí `pyannote/speaker-diarization-community-1`, vyžaduje pyannote.audio 4.x; gated repozitář na Hugging Face, potřebuje `HF_TOKEN`) a do ASR ani LLM nezasahuje. Telemetrie pyannote je ve službě vypnutá (`PYANNOTE_METRICS_ENABLED=false`). LLM zpřesní text stejně jako bez diarizace a mluvčí se přiřadí až k výsledku (`diarization.py`): slova Parakeetu dostanou mluvčího podle časového překryvu s úseky z pyannote, finální text LLM se na ně zarovná slovo po slovu a rozdělí se v místech změny mluvčího. Výstup má jeden řádek na promluvu ve tvaru `[SPEAKER_00] text`; mluvčí jsou číslováni v pořadí, v jakém poprvé promluví.
+Diarization runs separately through pyannote (`DIARIZATION_MODEL`, by default `pyannote/speaker-diarization-community-1`, which requires pyannote.audio 4.x; it is a gated repository on Hugging Face and needs `HF_TOKEN`) and does not interfere with ASR or the LLM. Pyannote telemetry is turned off in the service (`PYANNOTE_METRICS_ENABLED=false`). The LLM refines the text in the same way as without diarization, and speakers are assigned only to the result (`diarization.py`): Parakeet's words get a speaker according to their time overlap with the pyannote segments, the final LLM text is aligned to them word by word and split where the speaker changes. The output has one line per speaker turn in the form `[SPEAKER_00] text`. Speakers are numbered in the order in which they first speak.
 
-Další volitelné parametry se ukládají do jediného databázového pole `options_json`, aby pro každou novou volbu nebylo nutné přidávat sloupec.
+Other optional parameters are stored in a single database field, `options_json`, so that a new option does not require a new column.
 
-## Cache výsledků
+## Result cache
 
-Cache výsledků je řízena proměnnou `USE_CACHE` v prostředí a výchozí hodnota je
-`false`. API po přijetí každého validního audia vždy spočítá a uloží jeho
-SHA-256 otisk. Při `USE_CACHE=true` se podle něj vyhledá dokončený výsledek
-se stejným obsahem a stejnými volbami v `options_json`.
-Při zásahu cache vznikne
-nový job rovnou ve stavu `completed`, s příznakem `cache_hit=true`, a worker ani
-LLM se znovu nespouští.
+The result cache is controlled by the `USE_CACHE` environment variable and the default value is `false`. After receiving any valid audio, the API always computes and stores its SHA-256 hash. With `USE_CACHE=true`, the hash is used to look up a finished result with the same content and the same options in `options_json`. On a cache hit, a new job is created directly in the `completed` state with the flag `cache_hit=true`, and neither the worker nor the LLM runs again.
 
-Endpoint `/stats` vždy vrací také `cache_hits` a `cache_hit_rate`. Počet zásahů
-se eviduje i při pozdějším vypnutí cache; v takovém případě se pouze nevytvářejí
-nové zásahy.
+The `/stats` endpoint always returns `cache_hits` and `cache_hit_rate` as well. The number of hits is kept even if the cache is turned off later. In that case, no new hits are added.
 
-Pro benchmarky a porovnávání změn pipeline má zůstat cache vypnutá:
+For benchmarks and for comparing changes in the pipeline, the cache should stay turned off:
 
 ```dotenv
 USE_CACHE=false
 ```
 
-Cache neřeší souběžně přijaté identické uploady; pokud dorazí
-ve stejný okamžik, mohou být oba ještě před dokončením prvního výsledku zařazeny
-do fronty.
+The cache does not handle identical uploads received at the same time. If they arrive at the same moment, both may be queued before the first result is finished.
 
-## Modely a VRAM
+## Models and VRAM
 
-Worker načítá modely při startu a sdílí již načtený model mezi úlohami. Aktuální experimentální konfigurace používá Parakeet TDT a Faster-Whisper large-v3, případně třetí variantu Faster-Whisper v režimu `translate`. Součástí využité VRAM je také model `BAAI/bge-m3`, pokud je aktivní metrika SemDist.
+The worker loads the models at startup and shares a loaded model between jobs. The current experimental configuration uses Parakeet TDT and Faster-Whisper large-v3, optionally with a third variant, Faster-Whisper in `translate` mode. The VRAM in use also includes the `BAAI/bge-m3` model if the SemDist metric is active.
 
-Parakeet TDT v3 v aktuálním použití nepřijímá explicitní jazykový parametr; spoléhá se na automatickou detekci. Faster-Whisper jazyk předává explicitně podle konfigurace.
+In the current setup, Parakeet TDT v3 does not accept an explicit language parameter and relies on automatic detection. Faster-Whisper is given the language explicitly according to the configuration.
 
-## Společné VAD úseky (experimentální)
+## Shared VAD chunks (experimental)
 
-Audio se nejprve rozdělí pomocí Silero VAD na
-úseky řeči (každý nejvýše 60 s) a tytéž úseky přepisují oba modely. Sousední
-úseky se spojují do celků nejvýše `SHARED_CHUNK_MAX_SEC` (29 s, jedno okno
-Whisperu), ne však přes pauzu delší než `SHARED_CHUNK_MAX_GAP_SEC` (2 s). Celky
-kratší než `SHARED_CHUNK_MIN_SEC` (5 s) se připojí k bližšímu sousedovi, pokud
-je pauza do `SHARED_CHUNK_SHORT_MAX_GAP_SEC` (5 s). Krátké samostatné úseky
-vedly u Parakeet k chybné automatické detekci jazyka a u Whisperu k halucinacím.
+The audio is first split by Silero VAD into speech regions (each at most 60 s long) and both models transcribe the same regions. Neighboring regions are merged into chunks of at most `SHARED_CHUNK_MAX_SEC` (29 s, one Whisper window), but not across a pause longer than `SHARED_CHUNK_MAX_GAP_SEC` (2 s). Chunks shorter than `SHARED_CHUNK_MIN_SEC` (5 s) are attached to the closer neighbor if the pause is at most `SHARED_CHUNK_SHORT_MAX_GAP_SEC` (5 s). Short standalone regions led to wrong automatic language detection in Parakeet and to hallucinations in Whisper.
 
+- Parakeet TDT receives individual chunks, never the whole recording, so VRAM does not grow with the length of the audio. Chunks are passed in groups in one `transcribe()` call, but the model processes them `PARAKEET_BATCH_SIZE` at a time.
+- Faster-Whisper receives the whole audio and a list of chunks in `clip_timestamps`. It decodes only these chunks, does not use its own VAD, and the context (`condition_on_previous_text`) carries over chunk boundaries.
+- The LLM refiner pairs the variants by the chunk they come from, not by word times. The target segment for the LLM is a chunk, and chunks without a transcript are left out.
 
-- Parakeet TDT dostává jednotlivé úseky, nikdy celou nahrávku; VRAM tak neroste
-  s délkou audia. Úseky se předávají po skupinách v jednom volání
-  `transcribe()`, model je ale zpracovává po `PARAKEET_BATCH_SIZE` kusech.
-- Faster-Whisper dostává celé audio a seznam úseků v `clip_timestamps`;
-  dekóduje jen tyto úseky, vlastní VAD nepoužije a kontext
-  (`condition_on_previous_text`) se přenáší i přes hranice úseků.
-- LLM refiner páruje varianty podle úseku, ve kterém vznikly, nikoli podle
-  časů slov. Cílovým segmentem pro LLM je úsek; úseky bez přepisu se vynechají.
-
-Režim lze vypnout pro A/B srovnání s původním párováním podle časů slov:
+The mode can be turned off for an A/B comparison with the original pairing by word times:
 
 ```dotenv
-ASR_SHARED_CHUNKS=true          # false = původní chování
-PARAKEET_CHUNKS_PER_CALL=32     # úseků v jednom volání transcribe()
-PARAKEET_BATCH_SIZE=1           # úseků zpracovaných modelem najednou
-SHARED_CHUNK_MAX_SEC=29         # max. délka spojeného úseku
-SHARED_CHUNK_MAX_GAP_SEC=2.0    # max. pauza, přes kterou se úseky spojují
-SHARED_CHUNK_MIN_SEC=5          # kratší úsek se připojí k sousedovi
-SHARED_CHUNK_SHORT_MAX_GAP_SEC=5.0  # max. pauza pro připojení krátkého úseku
+ASR_SHARED_CHUNKS=true          # false = original behavior
+PARAKEET_CHUNKS_PER_CALL=32     # chunks in one transcribe() call
+PARAKEET_BATCH_SIZE=1           # chunks processed by the model at once
+SHARED_CHUNK_MAX_SEC=29         # max. length of a merged chunk
+SHARED_CHUNK_MAX_GAP_SEC=2.0    # max. pause across which regions are merged
+SHARED_CHUNK_MIN_SEC=5          # a shorter chunk is attached to a neighbor
+SHARED_CHUNK_SHORT_MAX_GAP_SEC=5.0  # max. pause for attaching a short chunk
 ```
 
 ## LLM refiner
 
-V režimu bez diarizace dostává refiner kandidátní přepisy jednotlivých ASR modelů a výsledný text musí zůstat v cílovém jazyce. Prompt má konzervativní charakter: preferuje existující variantu, při shodě ji přebírá beze změny, nepřidává obsah a zachovává hovorové výrazy. Anglická varianta vzniklá překladem slouží pouze jako pomocný významový hint.
+In the mode without diarization, the refiner receives candidate transcripts from the individual ASR models and the resulting text must stay in the target language. The prompt is conservative: it prefers an existing variant, takes it over unchanged when the variants agree, adds no content and keeps colloquial expressions. The English variant created by translation serves only as a hint about the meaning.
 
-Delší přepis se do LLM posílá postupně v časových oknech. Výchozí nastavení
-opravuje nejvýše 180 sekund textu a přidává 60 sekund kontextu před cílovou
-částí i za ní. Každé časové okno se navíc podle potřeby rozdělí na dávky
-nejvýše 20 cílových segmentů; každá dávka má vlastní kontext ±60 sekund.
-Hodnoty lze změnit v `.env` (při nasazení v `deploy/.env-prod`):
+A longer transcript is sent to the LLM step by step in time windows. By default, one window corrects at most 180 seconds of text and adds 60 seconds of context before and after the target part. If needed, each time window is further divided into batches of at most 20 target segments, and each batch has its own context of ±60 seconds. The values can be changed in `.env` (for a deployed service in `deploy/.env-prod`):
 
 ```dotenv
 LLM_WINDOW_SECONDS=180
@@ -101,31 +75,25 @@ LLM_CONTEXT_SECONDS=60
 LLM_MAX_TARGET_SEGMENTS=20
 ```
 
-Každý segment je cílem právě v jednom okně. Sousední segmenty slouží pouze jako
-kontext; LLM je nesmí vracet ani měnit. Výstupy se skládají podle globálních ID
-segmentů a kontroluje se, zda žádný cílový segment nechybí. Pokud se v cílovém
-okně bez diarizace všechny ASR varianty přesně shodují, volání LLM se vynechá.
-Pokud LLM vrátí neúplný seznam, refiner zachová platné odpovědi a jednou
-zopakuje volání jen pro chybějící cíle se stejným kontextem. Nevalidní JSON
-nebo struktura odpovědi vyvolá jedno opakování celého požadavku. Pokud oprava
-selže, úloha skončí chybou; přepis se tiše nenahrazuje výstupem ASR modelu.
+Each segment is a target in exactly one window. Neighboring segments serve only as context, and the LLM must not return or change them. The outputs are put together by global segment IDs, and the refiner checks that no target segment is missing. If all ASR variants in the target window match exactly in the mode without diarization, the LLM call is skipped. If the LLM returns an incomplete list, the refiner keeps the valid answers and repeats the call once, only for the missing targets and with the same context. Invalid JSON or an invalid response structure triggers one repetition of the whole request. If the correction fails, the job ends with an error. The transcript is never silently replaced by the output of an ASR model.
 
-## Deployment a systemd
+## Deployment and systemd
 
-Worker se spouští jednotkou `deploy/whisper-worker@.service`. Po instalaci je jednotka na serveru typicky v `/etc/systemd/system/whisper-worker@.service` a instance workeru se spouští například jako `whisper-worker@1.service`.
+Installation with the scripts in `deploy/` is described in the [main README](../README.md#installing-as-a-system-service).
 
-Výchozí grafická karta má index `0`. U nasazené služby lze `CUDA_VISIBLE_DEVICES` přepsat v `deploy/.env-prod`; při nasazení se tento soubor kopíruje do `/opt/whisper/.env`, který načítá systemd jednotka. Skript `_test_worker.sh` používá také výchozí index `0`; přepsat ho lze například příkazem `CUDA_VISIBLE_DEVICES=1 ./_test_worker.sh`.
+The worker is started by the unit `deploy/whisper-worker@.service`. After installation, the unit is typically in `/etc/systemd/system/whisper-worker@.service` on the server and a worker instance is started, for example, as `whisper-worker@1.service`.
+
+The default graphics card has the index `0`. For a deployed service, you can override `CUDA_VISIBLE_DEVICES` in `deploy/.env-prod`. During deployment, this file is copied to `/opt/whisper/.env`, which is loaded by the systemd unit. The `_test_worker.sh` script also uses the default index `0`, and you can override it, for example, with `CUDA_VISIBLE_DEVICES=1 ./_test_worker.sh`.
 
 ### Proxy
 
-Pokud síť vyžaduje HTTP proxy, nastavuje se přímo v systemd šabloně pomocí `HTTP_PROXY`, `HTTPS_PROXY`, případně `FTP_PROXY` a `NO_PROXY`. Pokud proxy není potřebná nebo přestane fungovat, je nutné tyto řádky odstranit nebo zakomentovat. Jinak worker může při startu selhat na `ProxyError` při načítání modelu z Hugging Face.
+If your network requires an HTTP proxy, set it directly in the systemd template with `HTTP_PROXY`, `HTTPS_PROXY` and, if needed, `FTP_PROXY` and `NO_PROXY`. If the proxy is not needed or stops working, remove these lines or comment them out. Otherwise the worker may fail at startup with a `ProxyError` when loading a model from Hugging Face.
 
-Po změně jednotky proveď:
+After changing the unit, run:
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl restart whisper-worker@1.service
 ```
 
-Při více workerech restartuj všechny příslušné instance a ověř jejich stav přes `systemctl status` a logy v `/var/log/whisper/worker-*.log`.
-
+With more workers, restart all the instances concerned and check their state with `systemctl status` and the logs in `/var/log/whisper/worker-*.log`.

@@ -2,7 +2,7 @@
 
 Vygenerováno skriptem `analyze.py` z `output/`. Korpusové WER a CER v %, nižší = lepší.
 
-## Tabulka 13 – průměr ± SD tří opakování
+## Tabulka 15 – průměr ± SD tří opakování
 
 | Dataset (n) | Varianta | Běhů | WER [%] | CER [%] | SemDist |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Vygenerováno skriptem `analyze.py` z `output/`. Korpusové WER a CER v %, niž�
 | Vlastní (183) | loudnorm | 3 | 26,428 ± 0,095 | 16,634 ± 0,108 | 0,08631 ± 0,00081 |
 | Vlastní (183) | afftdn + loudnorm | 3 | 26,578 ± 0,164 | 16,633 ± 0,119 | 0,08504 ± 0,00115 |
 
-## Tabulka 14 – párové srovnání se samotnou konverzí (bootstrap 10 000 výběrů, seed 42)
+## Tabulka 16 – párové srovnání se samotnou konverzí (bootstrap 10 000 výběrů, seed 42)
 
 Kladný rozdíl = zhoršení oproti samotné konverzi.
 
@@ -24,4 +24,4 @@ Kladný rozdíl = zhoršení oproti samotné konverzi.
 | Vlastní (183) | loudnorm | 0,012 | +0,58 (+0,12 až +1,05) | < 0,001 | +0,84 (+0,37 až +1,35) |
 | Vlastní (183) | afftdn + loudnorm | 0,001 | +0,73 (+0,29 až +1,17) | < 0,001 | +0,84 (+0,37 až +1,33) |
 
-Hodnoty v DP (tab. 14) vznikly dřívějším během bootstrapu s jiným náhodným výběrem; meze intervalů a p se proto mohou lišit v řádu setin, závěry jsou shodné.
+Hodnoty v DP (tab. 16) vznikly dřívějším během bootstrapu s jiným náhodným výběrem; meze intervalů a p se proto mohou lišit v řádu setin, závěry jsou shodné.

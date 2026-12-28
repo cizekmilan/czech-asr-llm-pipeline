@@ -1,49 +1,37 @@
-# Experiment: šířka paprsku (beam_size) Whisperu v pipeline my_asr
+# Experiment: Whisper beam size in the my_asr pipeline
 
-Ověřuje, zda má šířka paprsku při dekódování modelu Whisper large-v3 (Faster Whisper) v pipeline
-my_asr vliv na kvalitu výsledného přepisu. Pipeline používá `beam_size=9` (`my_asr/asr_pipeline.py`),
-výchozí hodnota knihovny je 5. Srovnání slouží k doplnění věty o šířce paprsku v kap. 7 diplomové práce.
+The experiment checks whether the beam size used when decoding with Whisper large-v3 (Faster Whisper) in the my_asr pipeline affects the quality of the final transcript. The pipeline uses `beam_size=9` (`my_asr/asr_pipeline.py`), the default value of the library is 5. The comparison supports the sentence about beam size in chapter 7 of the thesis.
 
-| běh | beam_size | čas spuštění |
+| run | beam_size | started |
 |---|---|---|
-| `20261110_011001_local_starnet_asr_api_beam9` | 9 (stav nasazení) | 10. 11. 2026 01:10 |
-| `20261110_032408_local_starnet_asr_api_beam5` | 5 | 10. 11. 2026 03:24 |
+| `20261110_011001_local_starnet_asr_api_beam9` | 9 (as deployed) | 2026-11-10 01:10 |
+| `20261110_032408_local_starnet_asr_api_beam5` | 5 | 2026-11-10 03:24 |
 
-Dataset: vlastní dataset telefonních hovorů (183 hovorů, `data/local/raw`), základní režim služby bez
-diarizace, jeden worker proces, cache vypnutá. Ostatní nastavení pipeline (segmentace, Parakeet,
-LLM post-processing) se mezi běhy neměnilo.
+Dataset: own dataset of phone calls (183 calls, `data/local/raw`), basic mode of the service without diarization, one worker process, cache turned off. The other settings of the pipeline (segmentation, Parakeet, LLM post-processing) did not change between the runs.
 
-## Průběh
+## Procedure
 
-Oba běhy proběhly na serveru po sobě jedním příkazem (root):
+Both runs were performed on the server one after the other with a single command (root):
 
-1. v nasazeném `/opt/whisper/asr_pipeline.py` se nastavila hodnota `beam_size`,
-2. restartoval se worker `whisper-worker@1`,
-3. spustil se `benchmarks/asr_eval/eval_asr.py` s configem běhu (kopie je v `output/<běh>/config.yaml`,
-   liší se jen názvem běhu; API lokálně na `http://127.0.0.1:8001`, klíč z `STARNET_ASR_API_KEY`),
-4. po skončení (i při přerušení) se původní `asr_pipeline.py` vrátil a worker restartoval.
+1. the `beam_size` value was set in the deployed `/opt/whisper/asr_pipeline.py`,
+2. the worker `whisper-worker@1` was restarted,
+3. `benchmarks/asr_eval/eval_asr.py` was started with the configuration of the run (a copy is in `output/<run>/config.yaml`, only the run name differs; local API at `http://127.0.0.1:8001`, key from `STARNET_ASR_API_KEY`),
+4. at the end (even after an interruption), the original `asr_pipeline.py` was restored and the worker restarted.
 
-## Vyhodnocení
+## Evaluation
+
+The evaluation works with the stored outputs:
 
     python compare.py > results.md
 
-`compare.py` přepočítá korpusové WER a CER z `predictions.jsonl` (jiwer nad `reference_norm` /
-`prediction_norm`), SemDist jako průměr přes hovory, RTFx z `metrics.json` a rozdíl WER/CER ověří
-párovým bootstrapem přes celé hovory (10 000 výběrů, seed 42). Výsledky jsou ve `results.md`.
+The `compare.py` script recalculates corpus-level WER and CER from `predictions.jsonl` (jiwer over `reference_norm` / `prediction_norm`), SemDist as the mean over calls and RTFx from `metrics.json`, and tests the difference in WER/CER with a paired bootstrap over whole calls (10,000 resamples, seed 42). The results are in `results.md` (in Czech).
 
-## Interpretace
+## Interpretation
 
-Rozdíl mezi beam_size 9 a 5 je zanedbatelný (WER 26,03 % vs. 26,08 %, rozdíl +0,05 p. b., 95% CI
-−0,50 až +0,60, p ≈ 0,85) a je menší než kolísání výsledku mezi opakovanými běhy se stejným nastavením
-(nedeterminismus LLM; tři běhy „none“ v `../preprocessing_experiment`: 25,85 ± 0,11 %). Ani rychlost se
-průkazně nelišila (RTFx 4,22 vs. 4,08) – celkovou dobu zpracování určují hlavně volání LLM a fronta
-úloh, nikoli dekódování Whisperu.
+The difference between beam_size 9 and 5 is negligible (WER 26.03% vs. 26.08%, difference +0.05 percentage points, 95% CI −0.50 to +0.60, p ≈ 0.85). It is smaller than the variation between repeated runs with the same settings (nondeterminism of the LLM; three "none" runs in `../preprocessing_experiment`: 25.85 ± 0.11%). The speed did not differ significantly either (RTFx 4.22 vs. 4.08). The total processing time is determined mainly by the LLM calls and the job queue, not by Whisper decoding.
 
-Omezení: `predictions.jsonl` obsahuje jen výsledný přepis pipeline, varianty jednotlivých ASR modelů
-(a tedy WER samotného Whisperu bez vlivu LLM) se v běhu neukládají. Každá hodnota beam_size má jen
-jeden běh.
+Limitations: `predictions.jsonl` contains only the final transcript of the pipeline. The variants of the individual ASR models (and therefore the WER of Whisper alone, without the effect of the LLM) are not stored during the run. There is only one run for each beam_size value.
 
-## Výstupy
+## Outputs
 
-`output/<běh>/` obsahuje běžné výstupy asr_eval (`config.yaml`, `metrics.json`, `metrics.md`,
-`predictions.jsonl`, `segments.jsonl`, `resources.json`, `failed.jsonl`).
+The `output/<run>/` folder contains the usual asr_eval outputs (`config.yaml`, `metrics.json`, `metrics.md`, `predictions.jsonl`, `segments.jsonl`, `resources.json`, `failed.jsonl`).

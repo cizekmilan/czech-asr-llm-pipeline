@@ -1,45 +1,45 @@
-# E000 – baseline modelů bez tuningu
+# E000 – baseline of the models without tuning
 
-Společné referenční evaluace originálních Whisper modelů bez fine-tuningu. Výsledky slouží jako baseline pro experimenty 001–008.
+These are the shared reference evaluations of the original Whisper models without fine-tuning. The results serve as the baseline for experiments 001–008.
 
-## Souhrnná tabulka
+## Summary table
 
-| ID | Dataset | Split | Vzorků | Model | WER | CER | WER norm. | CER norm. | Čas běhu |
+All values come from full splits:
+
+| ID | Dataset | Split | Samples | Model | WER | CER | WER norm. | CER norm. | Run time |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|
-| E000-1 | Common Voice 17 | `test` | 9 067 | `openai/whisper-large-v3` | 12,19 % | 3,24 % | 9,61 % | 2,74 % | 10 735 s** |
-| E000-2 | Common Voice 17 | `test` | 9 067 | `openai/whisper-small` | 42,48 % | 12,50 % | 39,70 % | 11,80 % | 10 735 s** |
-| E000-3 | Common Voice 17 | `test` | 9 067 | `openai/whisper-medium` | 24,23 % | 6,84 % | 21,35 % | 6,24 % | 10 735 s** |
-| E000-6 | Common Voice 17 | `validation` | 9 009 | `openai/whisper-small` | 40,09 % | 11,01 % | 37,16 % | 10,23 % | 1 518 s |
-| E000-7 | Common Voice 17 | `validation` | 9 009 | `openai/whisper-medium` | 22,85 % | 6,27 % | 20,05 % | 5,65 % | 7 950 s |
-| E000-8 | Common Voice 17 | `validation` | 9 009 | `openai/whisper-large-v3` | 11,76 % | 3,06 % | 9,21 % | 2,55 % | 9 415 s |
-| E000-4 | ParCzech4Speech | `validation` | 20 428 | `openai/whisper-large-v3` | 16,48 % | 5,83 % | 8,75 % | 4,44 % | 27 545 s** |
-| E000-5 | ParCzech4Speech | `validation` | 20 428 | `openai/whisper-small` | 59,93 % | 31,01 % | 51,99 % | 28,84 % | 27 545 s** |
+| E000-1 | Common Voice 17 | `test` | 9,067 | `openai/whisper-large-v3` | 12.19% | 3.24% | 9.61% | 2.74% | 10,735 s** |
+| E000-2 | Common Voice 17 | `test` | 9,067 | `openai/whisper-small` | 42.48% | 12.50% | 39.70% | 11.80% | 10,735 s |
+| E000-3 | Common Voice 17 | `test` | 9,067 | `openai/whisper-medium` | 24.23% | 6.84% | 21.35% | 6.24% | 10,735 s** |
+| E000-6 | Common Voice 17 | `validation` | 9,009 | `openai/whisper-small` | 40.09% | 11.01% | 37.16% | 10.23% | 1,518 s |
+| E000-7 | Common Voice 17 | `validation` | 9,009 | `openai/whisper-medium` | 22.85% | 6.27% | 20.05% | 5.65% | 7,950 s |
+| E000-8 | Common Voice 17 | `validation` | 9,009 | `openai/whisper-large-v3` | 11.76% | 3.06% | 9.21% | 2.55% | 9,415 s |
+| E000-4 | ParCzech4Speech | `validation` | 20,428 | `openai/whisper-large-v3` | 16.48% | 5.83% | 8.75% | 4.44% | 27,545 s** |
+| E000-5 | ParCzech4Speech | `validation` | 20,428 | `openai/whisper-small` | 59.93% | 31.01% | 51.99% | 28.84% | 27,545 s** |
 
+\*\* This is the total run time of all three models, the log does not list the times of the individual models. The run took 10,735 s for CV17 and 27,545 s for ParCzech.
 
-** Čas je celkový čas běhu všech tří modelů; jednotlivé časy modelů log neuvádí. U CV17 trval běh 10 735 s; u ParCzech 27 545 s.
+## Interpretation
 
-## Interpretace
+- The CV17 baseline is evaluated on the whole test split of 9,067 samples.
+- To compare the course of training, a CV17 baseline on the whole validation split of 9,009 samples is included for all three models as well.
+- The ParCzech baseline is evaluated on the whole validation split of 20,428 samples.
+- The `large-v3` model is much better than `small` on both datasets.
+- These results are suitable as a starting point for comparing the benefit of tuning on the same dataset and split.
+- For comparisons, use mainly the normalized WER. The raw WER and CER complete the picture of how normalization affects the results.
 
-- CV17 baseline je hodnocena na celém používaném testovacím splitu o 9 067 vzorcích.
-- Pro porovnání průběhu trénování je doplněna také CV17 baseline na celém validačním splitu o 9 009 vzorcích pro všechny tři modely.
-- ParCzech baseline je hodnocena na celém validačním splitu o 20 428 vzorcích.
+## Agreed evaluation procedure
 
-- `large-v3` je na obou datasetech výrazně lepší než `small`.
-- Tyto výsledky jsou vhodné jako výchozí bod pro porovnání přínosu tuningu na stejném datasetu a splitu.
-- Při srovnání používat především normalizovaný WER; raw WER a CER doplňují obraz o vlivu normalizace.
+The main validation baseline for comparing the course of fine-tuning covers the whole CV17 validation split (9,009 samples) for Whisper-small, Whisper-medium and Whisper-large-v3. It is compared with the validation WER after each epoch. For older experiments with a limited validation subset, the size of the subset is given with the result, and separate baselines for these subsets are not computed.
 
-## Dohodnutý evaluační postup
+The CV17 test split (9,067 samples) remains a separate, independent final evaluation. ParCzech uses the validation split as its main evaluation split, because there is no corresponding separate test result for it.
 
-Pro porovnání průběhu fine-tuningu je k dispozici hlavní validační baseline na celém validačním splitu CV17 (9 009 vzorků) pro modely Whisper-small, Whisper-medium a Whisper-large-v3. Baseline se porovnává s validačními WER po jednotlivých epochách. U starších experimentů s omezeným validačním podvýběrem uvádíme jeho velikost u výsledku; samostatné baseline pro tyto podvýběry nedopočítáváme.
-
-CV17 test (9 067 vzorků) zůstává odděleným, nezávislým závěrečným hodnocením. ParCzech používá jako hlavní hodnoticí split validation, protože pro něj nemáme odpovídající samostatný testovací výsledek.
-
-## Zdrojové soubory
+## Source files
 
 - CV17 test: `cv17_test_baseline_small.*`, `cv17_test_baseline_medium.*`, `cv17_test_baseline_large-v3.*`
 - CV17 validation: `cv17_validation_baseline_small.*`, `cv17_validation_baseline_medium.*`, `cv17_validation_baseline_large-v3.*`
-- ParCzech per-sample reporty:
+- ParCzech per-sample reports:
   - `parczech_validation_baseline_large-v3.*`
   - `parczech_validation_baseline_small.*`
 
-Modely nejsou součástí gitu; jsou uloženy v externím modelovém úložišti.
+The models are not part of Git. They are stored in an external model storage.

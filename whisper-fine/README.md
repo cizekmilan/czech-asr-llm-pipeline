@@ -1,17 +1,11 @@
-# Fine-tuning Whisperu
+# Fine-tuning Whisper
 
+This folder contains the scripts for training and evaluating Whisper models on Czech data. The experiments are in `experiments/`.
 
-## Konfigurace a přístupové údaje
+## Configuration and credentials
 
-Soubor `.env` obsahuje lokální konfiguraci, například `MODELS_DIR`.
-Hodnota `HF_TOKEN` patří do společného souboru `api_keys.sh` o úroveň výše
-než kořen repozitáře; na stroji whisper je to `DP2026/api_keys.sh`.
+The `.env` file contains local configuration, for example `MODELS_DIR`. The `HF_TOKEN` value belongs in the shared `api_keys.sh` file one level above the root of the repository (`DP2026/api_keys.sh` on the original machine), see [API keys and models](../README.md#api-keys-and-models).
 
-Instalační skripty a spouštěče tréninku, evaluace, Optuny a statistik Common Voice
-načtou tento soubor stejným způsobem jako benchmarky; pokud neexistuje, použijí proměnné prostředí.
-Před pokračováním ověří, že je `HF_TOKEN` nastaven, a token exportují pro Python a CLI Hugging Face.
-Instalace a převod do CT2 dál používají `MODELS_DIR` z `.env`; Python skripty
-si lokální konfiguraci načítají pomocí `load_dotenv()`.
+The installation scripts and the launchers for training, evaluation, Optuna and Common Voice statistics load this file in the same way as the benchmarks. If it does not exist, they use environment variables. Before continuing, they check that `HF_TOKEN` is set and export the token for Python and the Hugging Face CLI. Installation and conversion to CT2 still use `MODELS_DIR` from `.env`, and the Python scripts load the local configuration with `load_dotenv()`.
 
-Při přímém spuštění Python skriptu mimo připravený shellový spouštěč načti
-`api_keys.sh` a exportuj `HF_TOKEN` do prostředí předem.
+If you run a Python script directly, without the prepared shell launcher, load `api_keys.sh` and export `HF_TOKEN` to the environment first.

@@ -1,16 +1,16 @@
 # ASR Eval Benchmark
 
-Benchmark porovnává lokální ASR modely, inference enginy a cloudové služby nad stejnými daty. Ukládá přepisy, textové metriky a časy zpracování. U lokálních běhů může sledovat také RAM, CPU a GPU VRAM; u vzdálených služeb měří čas API volání.
+The benchmark compares local ASR models, inference engines and cloud services on the same data. It stores transcripts, text metrics and processing times. For local runs it can also track RAM, CPU and GPU VRAM. For remote services it measures the time of the API call.
 
-## Spuštění
+## Running it
 
-Příkazy spouštěj z adresáře `benchmarks/asr_eval`:
+Run the commands from the `benchmarks/asr_eval` folder:
 
 ```bash
 ./run.sh --run configs/local_openai_whisper_large_v3.yaml
 ```
 
-Základní možnosti:
+Basic options:
 
 ```bash
 ./run.sh --help
@@ -20,15 +20,15 @@ Základní možnosti:
 python eval_asr.py --config configs/local_openai_whisper_large_v3.yaml
 ```
 
-Bez názvu konfigurace projde `run.sh` všechny YAML soubory v `configs/` a spustí ty, pro které ještě není výstup. Při zadání konfigurace nebo vzoru se existující výstup také přeskočí. Pro nový běh stejné konfigurace smaž její výstupní adresář v `output/`. Skript při běžném spuštění ponechává nejnovější dokončený výstup dané konfigurace a starší dokončené kopie odstraňuje.
+Without a configuration name, `run.sh` goes through all YAML files in `configs/` and runs those that have no output yet. When you pass a configuration or a pattern, existing outputs are skipped as well. To run the same configuration again, delete its output folder in `output/`. During a normal run the script keeps the latest finished output of each configuration and removes older finished copies.
 
-`--dry-run` vypíše plán, ale `run.sh` i v tomto režimu připraví virtuální prostředí a nainstaluje požadované balíčky. Nejde tedy o režim bez vedlejších účinků. `--no-cloud` vynechá cloudové konfigurace i `starnet_asr_api`. Skript nastavuje `CUDA_VISIBLE_DEVICES=0`; pro jinou kartu uprav hodnotu v `run.sh`.
+The `--dry-run` option prints the plan, but even in this mode `run.sh` prepares the virtual environment and installs the required packages, so it is not free of side effects. The `--no-cloud` option leaves out the cloud configurations and also `starnet_asr_api`. The script sets `CUDA_VISIBLE_DEVICES=0`. For another card, change the value in `run.sh`.
 
-Konfigurace jsou v `configs/`. Běžné konfigurace zpracují celý dataset. Zakomentované pole `max_samples` slouží ke zkrácení zkušebního běhu.
+The configurations are in `configs/`. Regular configurations process the whole dataset. The commented-out `max_samples` field shortens a trial run.
 
-## Vstupní data a adresáře
+## Input data and folders
 
-Lokální WAVy a referenční přepisy se ukládají do `data/local/raw/`:
+Local WAV files and reference transcripts are stored in `data/local/raw/`:
 
 ```text
 data/local/raw/
@@ -38,13 +38,13 @@ data/local/raw/
   record02_ref.txt
 ```
 
-Ke každému WAVu musí být textový soubor se stejným názvem a příponou `_ref.txt`. Manifest se nepoužívá. Dataset lze doplnit dalšími dvojicemi WAV a reference.
+Every WAV file needs a text file with the same name and the suffix `_ref.txt`. No manifest is used. You can extend the dataset with more pairs of a WAV file and its reference.
 
-`data/local/converted/` obsahuje odvozené mono soubory se vzorkováním 16 kHz. Jde o znovu vytvořitelnou cache, nikoli o zdrojová data. Výstupy jednotlivých běhů se ukládají do `output/`. Cloudové přepisy a jejich metadata jsou v `data/cloud/<dataset>/<service>/<model>/`.
+The `data/local/converted/` folder holds derived mono files sampled at 16 kHz. It is a cache that can be created again, not source data. The outputs of individual runs are stored in `output/`. Cloud transcripts and their metadata are in `data/cloud/<dataset>/<service>/<model>/`.
 
 ```text
 output/
-  YYYYMMDD_HHMMSS_<nazev>/
+  YYYYMMDD_HHMMSS_<name>/
     config.yaml
     predictions.jsonl
     segments.jsonl
@@ -54,15 +54,15 @@ output/
     failed.jsonl
 ```
 
-Cloudový runner vytváří WAV segmenty jen dočasně a po požadavku je odstraní. Surové odpovědi služeb se běžně neukládají.
+The cloud runner creates WAV segments only temporarily and removes them after the request. Raw responses of the services are not normally stored.
 
-## Datasety a příprava audia
+## Datasets and audio preparation
 
-Benchmark přijímá lokální dataset `local_dir` i Common Voice z Hugging Face. Oba předávají runnerům mono audio se vzorkováním 16 kHz a datovým typem `float32`.
+The benchmark accepts a local dataset (`local_dir`) and Common Voice from Hugging Face. Both pass mono audio sampled at 16 kHz to the runners, with the `float32` data type.
 
-Lokální loader projde `data/local/raw/`, najde WAV soubory a načte odpovídající `*_ref.txt`. Pokud má WAV jiné vzorkování nebo více kanálů, připraví se mono varianta 16 kHz v `data/local/converted/`. Starší odvozený soubor se při změně zdrojového WAVu vytvoří znovu. Lokální modely však výsledek ASR necachují: při každém běhu provedou novou inferenci.
+The local loader goes through `data/local/raw/`, finds the WAV files and loads the matching `*_ref.txt`. If a WAV file has a different sampling rate or more channels, a mono 16 kHz version is prepared in `data/local/converted/`. An outdated derived file is created again when the source WAV changes. Local models do not cache the ASR result, though: every run performs a new inference.
 
-Příklad konfigurace pro Common Voice 17:
+Example configuration for Common Voice 17:
 
 ```yaml
 dataset:
@@ -75,148 +75,148 @@ dataset:
   # max_samples: 20
 ```
 
-Dataset se načítá přes `datasets.load_dataset`. Při `streaming: true` se vzorky načítají postupně. Audio může být dostupné pouze jako pole v paměti, bez cesty k WAV souboru. Benchmark je proto převzorkuje v paměti pomocí `scipy.signal.resample_poly`; do `data/local/converted/` se nezapisuje. Referenční text se načítá ze sloupce určeného v `text_column`, u Common Voice obvykle ze sloupce `sentence`. Pro názvy výstupů a cache slouží krátké `dataset.name`, například `cv17`.
+The dataset is loaded with `datasets.load_dataset`. With `streaming: true`, samples are loaded one by one. The audio may be available only as an array in memory, without a path to a WAV file. The benchmark therefore resamples it in memory with `scipy.signal.resample_poly` and writes nothing to `data/local/converted/`. The reference text is read from the column given in `text_column`, which is usually `sentence` for Common Voice. The short `dataset.name`, for example `cv17`, is used in the names of outputs and in the cache.
 
-Dataset určuje původ audia a reference. Runner určuje model nebo inference engine, který audio přepíše. Jednu kombinaci tvoří konfigurace v `configs/`, například Common Voice s `openai_whisper` nebo lokální data s `faster_whisper`.
+The dataset determines where the audio and the reference come from. The runner determines which model or inference engine transcribes the audio. One combination is one configuration in `configs/`, for example Common Voice with `openai_whisper` or local data with `faster_whisper`.
 
-## Runnery
+## Runners
 
-Dostupné adaptéry zahrnují:
+The available adapters include:
 
-- `openai_whisper` – referenční knihovna OpenAI Whisper,
-- `faster_whisper` – Whisper přes CTranslate2,
-- `whisper_hf` – Transformers a Hugging Face,
-- `whisper_cpp` – externí binárka whisper.cpp,
-- `voxtral_local` – lokální Mistral Voxtral přes Transformers,
-- `parakeet_tdt` a `parakeet_rnnt` – NVIDIA NeMo Parakeet,
+- `openai_whisper` – the OpenAI Whisper reference library,
+- `faster_whisper` – Whisper through CTranslate2,
+- `whisper_hf` – Transformers and Hugging Face,
+- `whisper_cpp` – the external whisper.cpp binary,
+- `voxtral_local` – local Mistral Voxtral through Transformers,
+- `parakeet_tdt` and `parakeet_rnnt` – NVIDIA NeMo Parakeet,
 - `canary` – NVIDIA Canary,
-- `nemotron_transcribe` – lokální NVIDIA Nemotron-3.5-Transcribe přes Transformers,
-- `qwen3_asr` – Qwen3-ASR přes Transformers,
-- `qwen3_asr_transformers` – Qwen3-ASR-CS přes nativní multimodální API Transformers,
-- `starnet_asr_api` – vlastní ASR služba přes REST API,
-- `cloud_*` – Google, OpenAI, Mistral, ElevenLabs a UWebASR; ElevenLabs zahrnuje Scribe v2 a v3.
+- `nemotron_transcribe` – local NVIDIA Nemotron-3.5-Transcribe through Transformers,
+- `qwen3_asr` – Qwen3-ASR through Transformers,
+- `qwen3_asr_transformers` – Qwen3-ASR-CS through the native multimodal API of Transformers,
+- `starnet_asr_api` – this project's own ASR service through its REST API,
+- `cloud_*` – Google, OpenAI, Mistral, ElevenLabs and UWebASR; ElevenLabs covers Scribe v2 and v3.
 
-`nemotron_transcribe` vyžaduje `transformers>=5.22`. Sdílené prostředí instalované pomocí `run.sh` omezuje Transformers na verzi pod 5, proto Nemotron spouštěj v samostatném prostředí s požadovanou verzí.
+The `nemotron_transcribe` runner requires `transformers>=5.22`. The shared environment installed by `run.sh` limits Transformers to versions below 5, so run Nemotron in a separate environment with the required version.
 
-`qwen3_asr_transformers` vyžaduje `transformers>=5.13`. Protože `run.sh` při každém spuštění obnovuje společné závislosti s verzí pod 5, Qwen konfigurace spouštěj v samostatném prostředí.
+The `qwen3_asr_transformers` runner requires `transformers>=5.13`. Since `run.sh` restores the shared dependencies with a version below 5 on every start, run the Qwen configurations in a separate environment.
 
-## Segmentace
+## Segmentation
 
-Metoda `fixed` rozdělí audio na stejně dlouhé úseky podle `max_segment_seconds`. Například hodnota 30 vytvoří úseky 0–30 s, 30–60 s a další; poslední může být kratší. Metoda nevyhledává ticho a hranice může připadnout doprostřed slova.
+The `fixed` method splits the audio into parts of equal length given by `max_segment_seconds`. A value of 30, for example, creates the parts 0–30 s, 30–60 s and so on, and the last one may be shorter. The method does not look for silence, so a boundary may fall in the middle of a word.
 
-`silero_vad` hledá oblasti řeči pomocí předtrénovaného modelu Silero VAD. Konfigurační parametry `threshold`, `min_speech_duration_ms`, `min_silence_duration_ms` a `speech_pad_ms` řídí citlivost, minimální délku řeči a ticha a okrajové rozšíření segmentu. Příliš dlouhé oblasti se omezí pomocí `max_segment_seconds`. Pro tuto metodu jsou potřeba balíčky `silero-vad` a `torch`.
+The `silero_vad` method finds speech regions with the pretrained Silero VAD model. The parameters `threshold`, `min_speech_duration_ms`, `min_silence_duration_ms` and `speech_pad_ms` control the sensitivity, the minimum length of speech and silence, and the padding around a segment. Regions that are too long are limited by `max_segment_seconds`. This method needs the `silero-vad` and `torch` packages.
 
-Cloudové konfigurace používají zpravidla Silero VAD; pevné dělení zůstává dostupné jako kontrolní varianta. `faster_whisper` a cloudové runnery dostávají segmenty připravené benchmarkem. U `openai_whisper` je benchmarková segmentace vypnutá: knihovna dostane celé standardizované audio a dlouhé nahrávky zpracovává vlastními okny.
+Cloud configurations mostly use Silero VAD, and fixed splitting remains available as a control variant. The `faster_whisper` runner and the cloud runners receive segments prepared by the benchmark. For `openai_whisper` the benchmark segmentation is turned off: the library receives the whole standardized audio and processes long recordings with its own windows.
 
-Predikce jednotlivých segmentů se spojí do jednoho textu a porovnají se s celou referencí. `segment_coverage` udává podíl signálu předaný v segmentech; u pevného dělení se očekává hodnota blízká 1.
+The predictions of individual segments are joined into one text and compared with the whole reference. The `segment_coverage` value is the share of the signal passed on in segments. For fixed splitting a value close to 1 is expected.
 
-## Metriky a časy
+## Metrics and times
 
-Pro každý vzorek i celý běh se ukládají WER, CER, SemDist, RTF, RTFx a pokrytí segmenty. `RTF` je čas zpracování dělený délkou audia; `RTFx` je délka audia dělená časem zpracování.
+WER, CER, SemDist, RTF, RTFx and segment coverage are stored for each sample and for the whole run. `RTF` is the processing time divided by the audio length, `RTFx` is the audio length divided by the processing time.
 
-`total_inference_elapsed_sec` sčítá časy inference nebo API volání a používá se pro RTF/RTFx. `total_benchmark_elapsed_sec` měří skutečnou dobu běhu včetně načtení datasetu, přípravy, ukládání výstupů a čekání mezi vzorky. Čas načítání lokálního souboru se do RTFx nezapočítává.
+The `total_inference_elapsed_sec` value adds up the times of inference or API calls and is used for RTF/RTFx. The `total_benchmark_elapsed_sec` value measures the real duration of the run including dataset loading, preparation, writing outputs and waiting between samples. The time needed to load a local file does not count towards RTFx.
 
-U `starnet_asr_api` se pro čas zpracování používá `processing_seconds` vrácené serverem; nezahrnuje čekání klienta ve frontě. U ostatních cloudových služeb čas obaluje celé API volání, tedy i síťovou komunikaci a čekání na odpověď. Při použití platné cloudové cache se převezme původní čas API uložený v metadatech.
+For `starnet_asr_api`, the processing time is the `processing_seconds` value returned by the server, which does not include the time the client waits in the queue. For the other cloud services, the time covers the whole API call, including network communication and waiting for the response. When a valid cloud cache is used, the original API time stored in the metadata is taken over.
 
-## Cloudová cache a opakování běhů
+## Cloud cache and repeated runs
 
-Cache je oddělena podle datasetu, služby a modelu:
+The cache is separated by dataset, service and model:
 
 ```text
 data/cloud/<dataset>/<service>/<model>/
-  transcripts/   přepisy TXT
-  metadata/      JSON metadata ke každému přepisu
+  transcripts/   TXT transcripts
+  metadata/      JSON metadata for each transcript
 ```
 
-Metadata obsahují mimo jiné službu, model, jazyk, identifikátor vzorku, hranice segmentu, hash WAVu, hash reference a čas API požadavku. Při každém vzorku se kontroluje, zda přepis a metadata odpovídají aktuálnímu vstupu a konfiguraci.
+Among other things, the metadata contain the service, model, language, sample identifier, segment boundaries, hash of the WAV file, hash of the reference and the time of the API request. For every sample, the benchmark checks whether the transcript and metadata match the current input and configuration.
 
-Pokud se změní WAV, reference, služba, model, jazyk nebo hranice segmentu, cache přestane být platná a runner znovu zavolá API. Při změně WAVu se odstraní také staré přepisy a metadata segmentů, které již novému audiu neodpovídají. Změna reference sama nevyžaduje novou konverzi audia, ale vyvolá nové cloudové zpracování. Při platné cache se API nevolá a benchmark z uloženého přepisu znovu vypočítá metriky.
+If the WAV file, reference, service, model, language or segment boundaries change, the cache is no longer valid and the runner calls the API again. When the WAV file changes, old transcripts and metadata of segments that no longer match the new audio are removed as well. A change of the reference alone does not require a new audio conversion, but it does trigger new cloud processing. With a valid cache the API is not called and the benchmark recalculates the metrics from the stored transcript.
 
-Každý běh vytvoří nový adresář v `output/`. Lokální modely přepočítají přepis při každém spuštění. Pro nový report z cloudového běhu stačí smazat příslušné výstupy; cache zůstane zachována. Chceš-li cloudové API zavolat znovu, smaž adresář cache pro konkrétní kombinaci datasetu, služby a modelu. Smazání celé `data/cloud/` vynutí nové požadavky pro všechny služby a může způsobit další náklady.
+Every run creates a new folder in `output/`. Local models compute the transcript again on every start. For a new report from a cloud run, just delete the outputs concerned, the cache stays in place. If you want to call the cloud API again, delete the cache folder of that particular combination of dataset, service and model. Deleting the whole `data/cloud/` folder forces new requests for all services and may cause additional costs.
 
-Příklady mazání v PowerShellu, spouštěné z adresáře `benchmarks/asr_eval`:
+Examples of deleting in PowerShell, run from the `benchmarks/asr_eval` folder:
 
 ```powershell
 Remove-Item .\output\* -Recurse -Force
 Remove-Item .\data\cloud\local_starnet\elevenlabs\scribe_v2 -Recurse -Force
 ```
 
-Obdobně lze smazat konkrétní adresář modelu, například `google/chirp_3` nebo `mistral/voxtral-mini-2602`.
+You can delete the folder of any other model in the same way, for example `google/chirp_3` or `mistral/voxtral-mini-2602`.
 
-## Výstupy a jejich interpretace
+## Outputs and how to read them
 
-`config.yaml` je kopie použité konfigurace. `predictions.jsonl` obsahuje jeden záznam na úspěšně zpracovaný vzorek: identifikátor, cestu k audiu, délku, referenci, predikci, normalizované texty, metriky, časy a souhrn prostředků. Záznamy se zapisují průběžně. `segments.jsonl` obsahuje hranice, délku, predikci a čas jednotlivých segmentů.
+The `config.yaml` file is a copy of the configuration used. The `predictions.jsonl` file contains one record per successfully processed sample: identifier, audio path, length, reference, prediction, normalized texts, metrics, times and a resource summary. Records are written continuously. The `segments.jsonl` file contains the boundaries, length, prediction and time of each segment.
 
-`metrics.json` a `metrics.md` shrnují běh. WER, CER, MER, WIL a WIP se počítají souhrnně přes všechny úspěšné vzorky (corpus-level), nikoli jako průměr hodnot za jednotlivé vzorky. Každý vzorek tak přispívá úměrně počtu slov, u CER znaků ve své referenci. Jednotlivé výsledky jsou v `predictions.jsonl`. `mean_semdist` a `mean_semantic_similarity` jsou naopak průměrem přes vzorky. `metrics.md` se po dokončení vypíše také do konzole.
+The `metrics.json` and `metrics.md` files summarize the run. WER, CER, MER, WIL and WIP are computed over all successful samples together (corpus-level), not as an average of the values for individual samples. Each sample therefore contributes in proportion to the number of words in its reference, or characters in the case of CER. Individual results are in `predictions.jsonl`. In contrast, `mean_semdist` and `mean_semantic_similarity` are averages over samples. When the run finishes, `metrics.md` is also printed to the console.
 
-Soubor `resources.json` obsahuje měření prostředků po vzorcích. U lokálních modelů může zahrnovat špičkovou RAM, CPU a GPU VRAM. Monitor sleduje benchmarkový proces a jeho potomky, takže naměřená VRAM může zahrnovat i další modely načtené v procesu. Pokud se počítá SemDist, v paměti zůstává model `BAAI/bge-m3`; při `device: auto` se použije CUDA, je-li dostupná. Výsledná VRAM proto nemusí odpovídat samotnému ASR modelu.
+The `resources.json` file contains resource measurements per sample. For local models it can include peak RAM, CPU and GPU VRAM. The monitor watches the benchmark process and its children, so the measured VRAM may include other models loaded in the process. If SemDist is computed, the `BAAI/bge-m3` model stays in memory. With `device: auto` it uses CUDA when available. The resulting VRAM therefore may not correspond to the ASR model alone.
 
-U `starnet_asr_api` sleduje lokální monitor pouze klienta benchmarku. Neměří prostředky vzdáleného workeru; ty je třeba zjistit na serveru, například přes `/stats` nebo `/metrics`. Stejné nastavení SemDist zachovej při srovnávání lokálních modelů.
+For `starnet_asr_api`, the local monitor watches only the benchmark client. It does not measure the resources of the remote worker. Those have to be checked on the server, for example with `nvidia-smi`. Keep the same SemDist setting when comparing local models.
 
-`failed.jsonl` obsahuje vzorky, které se nepodařilo zpracovat, a text chyby. Běžná výjimka runneru se zaznamená a benchmark pokračuje. Neúspěšné vzorky nemají predikci ani textové metriky; `sample_count` a metriky zahrnují jen úspěšně dokončené vzorky. Při porovnávání proto kontroluj také `failed_count`. Souhrnná délka audia a RTF/RTFx se rovněž počítají jen z úspěšných vzorků, zatímco celkový čas běhu zahrnuje celý benchmark.
+The `failed.jsonl` file contains samples that could not be processed, together with the error text. An ordinary runner exception is recorded and the benchmark continues. Failed samples have no prediction and no text metrics, and `sample_count` and the metrics include only samples that finished successfully. When comparing runs, always check `failed_count` too. The total audio length and RTF/RTFx are also computed only from successful samples, while the total run time covers the whole benchmark.
 
-Pád procesu, například při nedostatku GPU paměti, ukončení systémem nebo ručním přerušení, se nemusí objevit v `failed.jsonl`. `predictions.jsonl` pak může obsahovat jen záznamy dokončené před pádem a souhrnné soubory mohou chybět nebo být neúplné.
+A process crash, for example when the GPU runs out of memory, the system kills the process or you interrupt it manually, may not show up in `failed.jsonl`. In that case `predictions.jsonl` may contain only the records finished before the crash, and the summary files may be missing or incomplete.
 
-## Starnet API a LLM refiner
+## Starnet API and the LLM refiner
 
-`starnet_asr_api` vrací výsledek serverové pipeline, nikoli nutně výstup jediného ASR modelu. Pipeline může vytvořit více variant, typicky z Parakeetu a Faster-Whisperu, a předat je LLM refineru. Text v `predictions.jsonl` a poli `transcription_text` proto může zahrnovat také konsolidaci modelu LLM.
+The `starnet_asr_api` runner returns the result of the server pipeline, not necessarily the output of a single ASR model. The pipeline can create several variants, typically from Parakeet and Faster-Whisper, and pass them to the LLM refiner. The text in `predictions.jsonl` and in the `transcription_text` field may therefore also include consolidation by the LLM.
 
-U dlouhých nahrávek dostává refiner mnoho textu a segmentů. Může části opakovat, vynechat, změnit jejich pořadí nebo doplnit obsah. Vyšší WER tak nemusí vzniknout pouze při akustickém rozpoznávání. Při hodnocení čisté kvality ASR je vhodné porovnat varianty před refinerem, případně uvést, že měření zahrnuje kombinaci ASR a následné konsolidace.
+For long recordings the refiner receives a lot of text and many segments. It may repeat or leave out parts, change their order or add content. A higher WER therefore does not have to come from acoustic recognition alone. To evaluate pure ASR quality, compare the variants before the refiner, or state that the measurement covers the combination of ASR and the consolidation that follows.
 
-Parakeet zpracovávající dlouhou časovou osu v jednom kuse může narazit na limit GPU paměti. Rozdělení na kratší úseky může špičkovou spotřebu snížit, ale mění počet požadavků a může ovlivnit přepis na hranicích segmentů.
+When Parakeet processes a long recording in one piece, it can hit the GPU memory limit. Splitting it into shorter parts can reduce peak usage, but it changes the number of requests and may affect the transcript at segment boundaries.
 
-## Dekódování
+## Decoding
 
-Základní parametry dekódování jsou nastavené v jednotlivých runnerech a do YAML se přidávají jen při potřebě override. Tam, kde to knihovna podporuje, se používá deterministický přepis: teplota 0, úloha transcribe, čeština a vypnuté náhodné vzorkování.
+The basic decoding parameters are set in the individual runners and are added to YAML only when an override is needed. Where the library supports it, transcription is deterministic: temperature 0, the transcribe task, Czech, and random sampling turned off.
 
-`openai_whisper` používá také `condition_on_previous_text=False`, `without_timestamps=True` a `beam_size=5`. `faster_whisper` má nastavené `temperature=0`, `beam_size=5`, `condition_on_previous_text=False` a `vad_filter=False`, protože segmentaci zajišťuje benchmark.
+The `openai_whisper` runner also uses `condition_on_previous_text=False`, `without_timestamps=True` and `beam_size=5`. The `faster_whisper` runner is set to `temperature=0`, `beam_size=5`, `condition_on_previous_text=False` and `vad_filter=False`, because the benchmark takes care of segmentation.
 
-Stejné hodnoty parametrů nemusí mít v různých enginech totožný účinek. Parametry se proto nesjednocují za cenu odlišného chování knihoven. Při interpretaci výsledků uváděj runner, model a verze použitých knihoven. Parametry nejsou laděny na testovacím splitu.
+The same parameter values may not have the same effect in different engines, so parameters are not unified at the cost of changing how a library behaves. When interpreting the results, state the runner, the model and the versions of the libraries used. The parameters are not tuned on the test split.
 
 ## NVIDIA Nemotron-3.5-Transcribe
 
-Konfigurace `configs/cv17_nemotron_transcribe_30b_a4b.yaml` a `configs/local_nemotron_transcribe_30b_a4b.yaml` spouštějí lokální model NVIDIA Nemotron-3.5-Transcribe. Běh na Common Voice 17 zpracoval 9 067 vzorků (WER 0.066, CER 0.022); běh nad vlastním datasetem 183 vzorků (WER 0.759, CER 0.529). Souhrnné výsledky jsou v `output/summary.md` a `output/summary.tsv`.
+The configurations `configs/cv17_nemotron_transcribe_30b_a4b.yaml` and `configs/local_nemotron_transcribe_30b_a4b.yaml` run the local NVIDIA Nemotron-3.5-Transcribe model. The run on Common Voice 17 processed 9,067 samples (WER 0.066, CER 0.022), the run on the project's own dataset 183 samples (WER 0.759, CER 0.529). Summary results are in `output/summary.md` and `output/summary.tsv`.
 
 ## ElevenLabs Scribe v3
 
-Konfigurace `configs/local_cloud_elevenlabs_scribe_v3.yaml` používá cloudový runner ElevenLabs nad vlastním datasetem. Zpracovala 183 vzorků bez selhání (WER 0.221, CER 0.139). Výstupy běhu jsou v `output/20261122_235332_local_cloud_elevenlabs_scribe_v3/`; přepisy v nich jsou pro veřejnou verzi redigované.
+The configuration `configs/local_cloud_elevenlabs_scribe_v3.yaml` uses the ElevenLabs cloud runner on the project's own dataset. It processed 183 samples without a failure (WER 0.221, CER 0.139). The outputs of the run are in `output/20261122_235332_local_cloud_elevenlabs_scribe_v3/`, with transcripts redacted for the public version.
 
-## Voxtral na Common Voice 17
+## Voxtral on Common Voice 17
 
-Pro lokální Voxtral jsou připravené konfigurace `configs/cv17_voxtral_mini.yaml` a `configs/cv17_voxtral_small.yaml`. Runner načítá model z `model_path` pomocí `AutoProcessor` a `VoxtralForConditionalGeneration`. Jazyk je nastaven na češtinu a generování je deterministické.
+The configurations `configs/cv17_voxtral_mini.yaml` and `configs/cv17_voxtral_small.yaml` are ready for local Voxtral. The runner loads the model from `model_path` with `AutoProcessor` and `VoxtralForConditionalGeneration`. The language is set to Czech and generation is deterministic.
 
-Voxtral Mini 3B je vhodný pro první test na jedné GPU. Voxtral Small 24B je výrazně náročnější; v plné přesnosti potřebuje přibližně 48 GB VRAM plus režii. Podle dostupného hardwaru může vyžadovat kvantizaci, CPU offload nebo větší GPU.
+Voxtral Mini 3B is suitable for a first test on a single GPU. Voxtral Small 24B is much more demanding and needs about 48 GB of VRAM plus overhead in full precision. Depending on the hardware available, it may require quantization, CPU offload or a larger GPU.
 
 ## whisper.cpp
 
-whisper.cpp se sestavuje jako samostatná binárka. Na stroji s CUDA lze použít například:
+The whisper.cpp engine is built as a separate binary. On a machine with CUDA you can use, for example:
 
 ```bash
-git clone https://github.com/danbev/whisper.cpp.git
+git clone https://github.com/ggml-org/whisper.cpp.git
 cd whisper.cpp
 cmake -B build -DGGML_CUDA=1 -DCMAKE_CUDA_ARCHITECTURES="86"
 cmake --build build -j --config Release
 ```
 
-Konfigurace runneru odkazuje na adresář s binárkou a na adresář modelů. Cesty uprav podle umístění instalace:
+The runner configuration points to the folder with the binary and to the folder with the models. Adjust the paths to your installation:
 
 ```yaml
 model:
   runner: whisper_cpp
   name: whisper.cpp-large-v3
   model: large-v3
-  binary_path: /cesta/k/whisper.cpp/build/bin
-  model_path: /cesta/k/whisper.cpp/models
+  binary_path: /path/to/whisper.cpp/build/bin
+  model_path: /path/to/whisper.cpp/models
   language: cs
 ```
 
-Pokud model `ggml-<model>.bin` chybí, runner zavolá skript `models/download-ggml-model.sh`. Benchmark nepotřebuje exportní kroky, například generování CoreML modelu. Pro češtinu se používají vícejazyčné modely jako `base`, `small`, `medium`, `large-v3` nebo `large-v3-turbo`, nikoli varianty s příponou `.en`. GPU se vybírá proměnnou prostředí `CUDA_VISIBLE_DEVICES`; `gpu_device` se do konfigurace nepřidává.
+If the model `ggml-<model>.bin` is missing, the runner calls the `models/download-ggml-model.sh` script. The benchmark does not need any export steps, such as generating a CoreML model. Czech requires multilingual models such as `base`, `small`, `medium`, `large-v3` or `large-v3-turbo`, not the variants with the `.en` suffix. The GPU is selected with the `CUDA_VISIBLE_DEVICES` environment variable. Do not add `gpu_device` to the configuration.
 
-## API klíče
+## API keys
 
-API klíče nepatří do konfigurací ani do repozitáře. `run.sh` načítá volitelný soubor `api_keys.sh` z adresáře nad repozitářem; není-li dostupný, použijí se proměnné prostředí. V `api_keys.sh` lze nastavit `STARNET_ASR_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`, `ELEVENLABS_API_KEY` a `GOOGLE_APPLICATION_CREDENTIALS`. Podrobnosti jsou v kořenovém `README.md`.
+API keys do not belong in configurations or in the repository. The `run.sh` script loads the optional `api_keys.sh` file from the folder above the repository. If the file is not available, environment variables are used. You can set `STARNET_ASR_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`, `ELEVENLABS_API_KEY` and `GOOGLE_APPLICATION_CREDENTIALS` in `api_keys.sh`. Details are in the [main README](../../README.md#api-keys-and-models).
 
-Přístup k souboru omez na vlastníka. Z kořenového adresáře repozitáře lze nastavit práva například takto:
+Restrict access to the file to its owner. From the root folder of the repository, you can set the permissions like this:
 
 ```bash
 cd ..

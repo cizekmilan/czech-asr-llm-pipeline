@@ -1,30 +1,20 @@
-# Počet cílových segmentů na jedno volání LLM
+# Number of target segments per LLM call
 
-Experiment z 24. 10. 2026 ověřuje, zda snížení počtu cílových segmentů v jednom
-volání LLM refineru (20 → 15 → 10) zlepší úplnost odpovědí. Postup, výsledky
-a závěr jsou v `llm-target-count-20261024.md`.
+This experiment from 24 October 2026 checks whether reducing the number of target segments in one call of the LLM refiner (20 → 15 → 10) makes the responses more complete. The procedure, results and conclusion are in `llm-target-count-20261024.md` (in Czech).
 
-## Soubory
+## Files
 
-- `llm_target_count_experiment.py` – reprodukční skript (verze, se kterou experiment proběhl),
-- `llm_target_count_experiment.sh` – wrapper ve sdíleném venv složky `experiments`,
-- `llm_target_count_20261024.jsonl` – jednotlivá volání (počty tokenů, doba, chybějící ID);
-  neobsahuje texty přepisů,
-- `llm_target_count_20261024_invalid_config.jsonl` – první neplatné spuštění
-  (chybný název modelu), do vyhodnocení nezahrnuto.
+- `llm_target_count_experiment.py` – reproduction script (the version used in the experiment),
+- `llm_target_count_experiment.sh` – wrapper that uses the shared venv of the `experiments` folder,
+- `llm_target_count_20261024.jsonl` – individual calls (token counts, duration, missing IDs); it does not contain transcript texts,
+- `llm_target_count_20261024_invalid_config.jsonl` – the first, invalid run (wrong model name), not included in the evaluation.
 
-## Spuštění
+## Running it
 
-Na serveru s nasazeným my_asr, z této složky:
+Run the script from this folder on the server with my_asr deployed:
 
     ./llm_target_count_experiment.sh
 
-Skript čte model a endpoint LLM z `/opt/whisper/.env` a importuje funkce
-z `my_asr/llm_refiner.py` (wrapper nastaví `PYTHONPATH`). Vstupní JSON okna
-bere ze zálohy worker logu `runtime_logs_before_llm_retry_deploy_20261024/worker-1.log`,
-která obsahuje přepisy hovorů, a proto není součástí repozitáře. Výstupní
-soubor se nepřepisuje (otevírá se v režimu `x`).
+The script reads the LLM model and endpoint from `/opt/whisper/.env` and imports functions from `my_asr/llm_refiner.py` (the wrapper sets `PYTHONPATH`). It takes the input JSON windows from a backup of the worker log, `runtime_logs_before_llm_retry_deploy_20261024/worker-1.log`, which contains call transcripts and is therefore not part of the repository. The output file is not overwritten (it is opened in `x` mode).
 
-Experiment proběhl s verzí refineru z 24. 10. 2026 a s `temperature=0.1`;
-pozdější verze my_asr používá `temperature=0` a rozhraní funkcí refineru
-se mohlo změnit.
+The experiment used the version of the refiner from 24 October 2026 and `temperature=0.1`. Later versions of my_asr use `temperature=0`, and the interface of the refiner functions may have changed.

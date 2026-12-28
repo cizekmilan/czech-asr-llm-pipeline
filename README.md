@@ -336,7 +336,7 @@ cd czech-asr-llm-pipeline/my_asr
 CUDA_VISIBLE_DEVICES=1 ./_test_worker.sh
 ```
 
-This is the quickest way to try the service. For permanent use, install it as a system service as described below. Configuration and segmentation parameters are covered in the [service guide](my_asr/README.md) (in Czech).
+This is the quickest way to try the service. For permanent use, install it as a system service as described below. Configuration and segmentation parameters are covered in the [service guide](my_asr/README.md).
 
 ### Installing as a system service
 
@@ -415,7 +415,7 @@ cd benchmarks/asr_eval
 ./run.sh --run configs/cv17_parakeet_tdt_0_6b_v3.yaml
 ```
 
-The `run.sh` script skips a configuration that already has results in `output/`. To repeat an archived run, remove its output folder first. Cloud services need an API key and some configurations a local model file, see [API keys and models](#api-keys-and-models). To test your own model, add a config, and a runner if the engine is new. Details are in the [benchmark guide](benchmarks/asr_eval/README.md) (in Czech).
+The `run.sh` script skips a configuration that already has results in `output/`. To repeat an archived run, remove its output folder first. Cloud services need an API key and some configurations a local model file, see [API keys and models](#api-keys-and-models). To test your own model, add a config, and a runner if the engine is new. Details are in the [benchmark guide](benchmarks/asr_eval/README.md).
 
 The [pipeline analysis](benchmarks/pipeline_analysis/README.md) scripts reproduce the bootstrap tests, the oracle and the error categories from the archived runs without any new inference.
 
@@ -579,7 +579,7 @@ The service and the benchmark are independent, each with its own environment and
 | [`experiments/`](experiments), [`prototypes/`](prototypes) | supporting experiments and early prototypes |
 | [`docs/`](docs) | results workbook, transcription rules and figures; `docs/figures/generate_charts.py` rebuilds the charts |
 
-Code comments and the guides in subfolders are in Czech. Model weights and API credentials are not included, see [API keys and models](#api-keys-and-models).
+Code comments, script output and the generated result reports are in Czech. Model weights and API credentials are not included, see [API keys and models](#api-keys-and-models).
 
 ## Citation
 

@@ -1,7 +1,7 @@
-"""Vyhodnocení experimentu s předzpracováním audia (kap. 7.6 DP, tab. 13 a 14).
+"""Vyhodnocení experimentu s předzpracováním audia (kap. 8.4 DP, tab. 15 a 16).
 
-Tab. 13: průměr a směrodatná odchylka (výběrová, n−1) korpusových metrik ze tří opakování každé varianty.
-Tab. 14: párové srovnání každé varianty se samotnou konverzí (none). Pro každý vzorek se spočte průměrný
+Tab. 15: průměr a směrodatná odchylka (výběrová, n−1) korpusových metrik ze tří opakování každé varianty.
+Tab. 16: párové srovnání každé varianty se samotnou konverzí (none). Pro každý vzorek se spočte průměrný
 počet chyb ze tří opakování; rozdíl korpusové WER/CER se vyhodnotí párovým bootstrapem přes vzorky
 (10 000 výběrů s opakováním, Bisani & Ney 2004). p = dvoustranná bootstrapová hodnota.
 
@@ -49,7 +49,7 @@ def main():
 
     print(f"# Výsledky experimentu s předzpracováním audia (session `{a.session}`)\n")
     print("Vygenerováno skriptem `analyze.py` z `output/`. Korpusové WER a CER v %, nižší = lepší.\n")
-    print("## Tabulka 13 – průměr ± SD tří opakování\n")
+    print("## Tabulka 15 – průměr ± SD tří opakování\n")
     print("| Dataset (n) | Varianta | Běhů | WER [%] | CER [%] | SemDist |\n|---|---|---|---|---|---|")
     data = {}
     for ds, dsn in DATASETS:
@@ -64,7 +64,7 @@ def main():
             print(f"| {dsn} ({n:,}) | {vn} | {len(runs)} | {fmt(statistics.mean(wers),3)} ± {fmt(statistics.stdev(wers),3)} "
                   f"| {fmt(statistics.mean(cers),3)} ± {fmt(statistics.stdev(cers),3)} "
                   f"| {fmt(statistics.mean(sds),5)} ± {fmt(statistics.stdev(sds),5)} |".replace(f"({n:,})", f"({n:,})".replace(",", " ")))
-    print(f"\n## Tabulka 14 – párové srovnání se samotnou konverzí (bootstrap {a.n:,} výběrů, seed {a.seed})\n".replace(",", " ", 1))
+    print(f"\n## Tabulka 16 – párové srovnání se samotnou konverzí (bootstrap {a.n:,} výběrů, seed {a.seed})\n".replace(",", " ", 1))
     print("Kladný rozdíl = zhoršení oproti samotné konverzi.\n")
     print("| Dataset (n) | Varianta | p(WER) | Δ WER [p. b.] (95% CI) | p(CER) | Δ CER [p. b.] (95% CI) |\n|---|---|---|---|---|---|")
     rng = np.random.default_rng(a.seed)
@@ -90,7 +90,7 @@ def main():
             fp = lambda p: "< 0,001" if p < 0.001 else fmt(p, 3)
             print(f"| {dsn} ({len(ids):,}) ".replace(",", " ") + f"| {vn} | {fp(pw)} | {sg(dw)} ({sg(lw)} až {sg(hw)}) "
                   f"| {fp(pc)} | {sg(dc)} ({sg(lc)} až {sg(hc)}) |")
-    print("\nHodnoty v DP (tab. 14) vznikly dřívějším během bootstrapu s jiným náhodným výběrem; meze intervalů "
+    print("\nHodnoty v DP (tab. 16) vznikly dřívějším během bootstrapu s jiným náhodným výběrem; meze intervalů "
           "a p se proto mohou lišit v řádu setin, závěry jsou shodné.")
 
 
