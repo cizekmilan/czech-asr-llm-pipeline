@@ -28,7 +28,7 @@ It started as the practical part of a master's thesis at the University of Ostra
 > [!NOTE]
 > **This is a living project.** The `main` branch keeps changing as [development continues](#discussion-and-next-steps) and new models are tested. The exact state that belongs to the thesis is preserved in the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag.
 
-**Contents:** [How it works](#how-it-works) · [What made the difference](#what-made-the-difference) · [Results](#results) · [my_asr](#my_asr-the-transcription-service) · [asr_eval](#asr_eval-the-benchmark) · [API keys and models](#api-keys-and-models) · [Experiments](#additional-experiments) · [Fine-tuning](#fine-tuning-whisper-for-czech) · [Next steps](#discussion-and-next-steps) · [Limitations](#limitations) · [Repository layout](#repository-layout) · [Citation](#citation)
+**Contents:** [How it works](#how-it-works) · [What made the difference](#what-made-the-difference) · [Results](#results) · [my_asr](#my_asr-the-transcription-service) · [asr_eval](#asr_eval-the-benchmark) · [API keys and models](#api-keys-and-models) · [Experiments](#additional-experiments) · [Fine-tuning](#fine-tuning-whisper-for-czech) · [Next steps](#discussion-and-next-steps) · [Other languages](#adapting-to-another-language) · [Limitations](#limitations) · [Repository layout](#repository-layout) · [Citation](#citation)
 
 ## How it works
 
@@ -549,6 +549,17 @@ A promising follow-up is to train a small model for this decision. It could take
 - **Two-channel recordings.** With each side of the call in its own channel, speakers would be known without diarization and overlapping speech would be easier to transcribe.
 
 Ideas, questions and results from your own data are welcome in [Issues](https://github.com/cizekmilan/czech-asr-llm-pipeline/issues).
+
+## Adapting to another language
+
+The pipeline was built and evaluated for Czech, but only a few places depend on the language. Trying it with another one, for example Slovak or English, should take little more than a configuration change:
+
+- **Transcription language.** The service uses the default `language="cs"` of `run_asr_pipeline()` in [`asr_pipeline.py`](my_asr/asr_pipeline.py). The value is passed to Whisper and to the LLM.
+- **LLM prompt.** The prompts in [`llm_refiner.py`](my_asr/llm_refiner.py) are written in English and are not specific to Czech. The LLM takes the output language from the `language` field of its input, so the prompt does not need to change.
+- **Models.** Parakeet TDT 0.6B v3 covers 25 European languages and detects the language on its own, Whisper large-v3 covers about 100. VAD, diarization and preprocessing do not depend on the language. For a language that Parakeet does not support, replace it with another model and update the prompt rules that mention Parakeet.
+- **Evaluation.** To measure the result, change `data_dir: cs` in a Common Voice configuration such as [`cv17_starnet_asr_api.yaml`](benchmarks/asr_eval/configs/cv17_starnet_asr_api.yaml) to another language code, and `language: cs` in the configurations of standalone Whisper runs.
+
+The segmentation parameters and the prompt rules, such as the default preference for Parakeet, come from Czech results. Check them with the benchmark before relying on them in another language.
 
 ## Limitations
 
