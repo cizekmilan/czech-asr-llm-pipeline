@@ -103,7 +103,9 @@ On read speech the LLM step removes 29% of the errors. On phone calls the improv
 
 ## Results
 
-All systems receive the same recordings and references, and the same text normalization is applied before scoring. WER and CER are computed over the whole corpus. Lower is better.
+All systems receive the same recordings and references, and the same text normalization (Whisper's `BasicTextNormalizer`) is applied before scoring. Lower is better.
+
+**WER and CER are corpus-level**: the errors of all recordings are added up and divided by the total number of reference words or characters. Averaging the WER of individual recordings gives higher numbers, because a one-word sentence then counts as much as a long one. On Common Voice 17 it would be 5.0% instead of 4.43% for the pipeline and 7.0% instead of 6.27% for Parakeet, so check the method before comparing with other results.
 
 The charts and tables show the current state of the benchmark. Three systems marked with an asterisk (\*) were tested in November 2026, after the thesis benchmark was closed: NVIDIA Nemotron-3.5-Transcribe, Qwen3-ASR-CS and ElevenLabs Scribe v3. The thesis itself does not include them, its results are preserved in the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag.
 
