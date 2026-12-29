@@ -16,6 +16,8 @@ dataset:
 model:
   runner: nemotron_transcribe
   name: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+  # volitelně lze použít lokální adresář se staženým modelem
+  model_path: models/hf/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
   device: auto
 
 segmentation:

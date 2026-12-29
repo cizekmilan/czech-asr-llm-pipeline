@@ -177,6 +177,20 @@ The same parameter values may not have the same effect in different engines, so 
 
 The configurations `configs/cv17_nemotron_transcribe_30b_a4b.yaml` and `configs/local_nemotron_transcribe_30b_a4b.yaml` run the local NVIDIA Nemotron-3.5-Transcribe model. The run on Common Voice 17 processed 9,067 samples (WER 0.066, CER 0.022), the run on the project's own dataset 183 samples (WER 0.759, CER 0.529). Summary results are in `output/summary.md` and `output/summary.tsv`.
 
+The model needs a large GPU. Peak VRAM usage, including the SemDist model, was 62.6 GiB on Common Voice 17 and 69.4 GiB on the project's own dataset.
+
+The configurations expect a local copy of the model in `models/hf/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`. Remove `model_path` to load it from Hugging Face instead.
+
+Do not start it with `run.sh`, which installs Transformers below version 5 again on every start. Prepare a separate environment and run the benchmark directly from the `benchmarks/asr_eval` folder:
+
+```bash
+python3.12 -m venv ~/venv-nemotron
+source ~/venv-nemotron/bin/activate
+pip install -r requirements.txt
+pip install "transformers>=5.22"
+CUDA_VISIBLE_DEVICES=0 python eval_asr.py --config configs/cv17_nemotron_transcribe_30b_a4b.yaml
+```
+
 ## ElevenLabs Scribe v3
 
 The configuration `configs/local_cloud_elevenlabs_scribe_v3.yaml` uses the ElevenLabs cloud runner on the project's own dataset. It processed 183 samples without a failure (WER 0.221, CER 0.139). The outputs of the run are in `output/20261122_235332_local_cloud_elevenlabs_scribe_v3/`, with transcripts redacted for the public version.
