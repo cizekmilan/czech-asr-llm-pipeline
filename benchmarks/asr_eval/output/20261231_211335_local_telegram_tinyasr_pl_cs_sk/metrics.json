@@ -1,0 +1,42 @@
+{
+  "run_name": "local_telegram_tinyasr_pl_cs_sk",
+  "dataset": {
+    "type": "local_dir",
+    "name": "local_starnet",
+    "path": "data/local/raw",
+    "audio_extensions": [
+      ".wav"
+    ],
+    "recursive": false
+  },
+  "model": {
+    "runner": "telegram_tinyasr",
+    "name": "telegram-tinyasr",
+    "binary_path": "DP2026/tinyasr/.tinyasr-benchmark/tinyasr_server",
+    "model_path": "DP2026/tinyasr/.tinyasr-benchmark/pl-cs-sk.tzf",
+    "vad_path": "DP2026/tinyasr/.tinyasr-benchmark/silero_vad.onnx",
+    "language": "cs",
+    "beam_size": 4,
+    "threads": 4
+  },
+  "gpu_name": "N/A",
+  "sample_count": 183,
+  "failed_count": 0,
+  "total_audio_duration_sec": 31110.702375,
+  "total_inference_elapsed_sec": 839.0675474870002,
+  "mean_segment_coverage": 1.0,
+  "rtf": 0.026970382647524528,
+  "rtfx": 37.077709021372925,
+  "wer": 0.2805767028228795,
+  "mer": 0.2787811441500542,
+  "wil": 0.35327484979326684,
+  "wip": 0.6467251502067332,
+  "cer": 0.20094238606257844,
+  "mean_semdist": 0.08779885925230432,
+  "mean_semantic_similarity": 0.9122011407476956,
+  "mean_rtfx": 37.145744772957826,
+  "peak_rss_mb": 1234.1953125,
+  "peak_cpu_percent": 63.0,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 887
+}

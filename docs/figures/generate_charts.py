@@ -43,6 +43,7 @@ SYSTEMS = {
     "voxtral_mini": ("Mistral Voxtral Mini 3B", "", LOCAL),
     "qwen3_asr_1_7b": ("Qwen3-ASR 1.7B", "", LOCAL),
     "qwen3_asr_0_6b": ("Qwen3-ASR 0.6B", "", LOCAL),
+    "telegram_tinyasr_pl_cs_sk": ("Telegram TinyASR*", "", LOCAL),
     "cloud_google_chirp3": ("Google Chirp 3", "", CLOUD),
     "cloud_elevenlabs_scribe_v2": ("ElevenLabs Scribe v2", "", CLOUD),
     "cloud_openai_gpt_transcribe": ("OpenAI GPT Transcribe", "", CLOUD),

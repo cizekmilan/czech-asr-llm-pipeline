@@ -107,7 +107,7 @@ All systems receive the same recordings and references, and the same text normal
 
 **WER and CER are corpus-level**: the errors of all recordings are added up and divided by the total number of reference words or characters. Averaging the WER of individual recordings gives higher numbers, because a one-word sentence then counts as much as a long one. On Common Voice 17 it would be 5.0% instead of 4.43% for the pipeline and 7.0% instead of 6.27% for Parakeet, so check the method before comparing with other results.
 
-The charts and tables show the current state of the benchmark. Three systems marked with an asterisk (\*) were tested in November 2026, after the thesis benchmark was closed: NVIDIA Nemotron-3.5-Transcribe, Qwen3-ASR-CS and ElevenLabs Scribe v3. The thesis itself does not include them, its results are preserved in the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag.
+The charts and tables show the current state of the benchmark. Four systems marked with an asterisk (\*) were tested after the thesis benchmark was closed: NVIDIA Nemotron-3.5-Transcribe, Qwen3-ASR-CS, ElevenLabs Scribe v3 and Telegram TinyASR. The thesis itself does not include them, its results are preserved in the [`thesis-submission`](https://github.com/cizekmilan/czech-asr-llm-pipeline/tree/thesis-submission) tag.
 
 ### Common Voice 17: read speech
 
@@ -115,12 +115,13 @@ The charts and tables show the current state of the benchmark. Three systems mar
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/cv17_wer_dark.svg">
-  <img src="docs/figures/cv17_wer.svg" alt="Bar chart of word error rate on Common Voice 17. The my_asr pipeline has 4.43%, followed by Parakeet TDT 0.6B v3 with 6.27%, Nemotron-3.5-Transcribe with 6.65% and Canary 1B v2 with 7.72%">
+  <img src="docs/figures/cv17_wer.svg" alt="Bar chart of word error rate on Common Voice 17. The my_asr pipeline has 4.43%, followed by Telegram TinyASR with 5.30% and Parakeet TDT 0.6B v3 with 6.27%">
 </picture>
 
 | | WER | CER | SemDist |
 | --- | ---: | ---: | ---: |
 | **`my_asr` pipeline** | **4.43%** | **1.23%** | **0.016** |
+| Telegram TinyASR* | 5.30% | 1.53% | 0.019 |
 | Parakeet TDT 0.6B v3 (best standalone model) | 6.27% | 1.66% | 0.023 |
 | Whisper large-v3 (Faster Whisper) | 9.39% | 2.54% | 0.034 |
 | *Oracle: always picking the better of the two variants* | *4.08%* | *0.95%* | |
@@ -136,11 +137,11 @@ The second dataset consists of 183 real customer-support calls (8.6 hours) recor
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/calls_wer_dark.svg">
-  <img src="docs/figures/calls_wer.svg" alt="Bar chart of word error rate on phone calls. ElevenLabs Scribe v3 has 22.05%, Google Chirp 3 22.52%, the my_asr pipeline 25.93%, ElevenLabs Scribe v2 26.65%, OpenAI GPT Transcribe 29.74% and the best standalone local model, Whisper large-v3 in Faster Whisper, 32.16%">
+  <img src="docs/figures/calls_wer.svg" alt="Bar chart of word error rate on phone calls. ElevenLabs Scribe v3 has 22.05%, Google Chirp 3 22.52%, the my_asr pipeline 25.93%, ElevenLabs Scribe v2 26.65%, Telegram TinyASR 28.06% and OpenAI GPT Transcribe 29.74%">
 </picture>
 
 - **Competitive with commercial services, without sending audio anywhere.** The pipeline is significantly better than OpenAI GPT Transcribe (−3.8 points). The differences from ElevenLabs Scribe v2 (−0.7) and Google Chirp 3 (+3.4) are not statistically significant on this dataset. The newer Scribe v3 is significantly better, by 3.9 points (95% CI 2.8 to 4.9).
-- **Best self-hosted result, 19% fewer errors than the best standalone self-hosted model.** Here the gain comes mainly from segmentation, not from the LLM, see [What made the difference](#what-made-the-difference).
+- **Best self-hosted result, 8% fewer errors than Telegram TinyASR.** Here the gain comes mainly from segmentation, not from the LLM, see [What made the difference](#what-made-the-difference).
 
 ### Accuracy vs. speed
 
@@ -160,11 +161,12 @@ The tables below list every tested system, sorted by WER. RTFx is speed relative
 † For `my_asr` they cover only the API client, not the server. One worker needs at most 10.7 GiB of VRAM on the server.
 
 <details>
-<summary><b>Common Voice 17: all 28 systems</b></summary>
+<summary><b>Common Voice 17: all 29 systems</b></summary>
 
 | Engine | Model | WER | CER | MER | WIL | WIP | SemDist | RTFx | Inference [s] | Peak CPU [%] | Peak RAM [GiB] | Peak VRAM [GiB] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **my_asr (REST API)** | **Parakeet + Whisper + gpt-oss-120b** | **0.044** | **0.012** | **0.044** | **0.079** | **0.921** | **0.016** | **2.1** | 19,903 | 49.5† | 1.5† | – |
+| telegram_tinyasr | Telegram TinyASR* | 0.053 | 0.015 | 0.053 | 0.094 | 0.906 | 0.019 | 14.5 | 2,842 | 43.9 | 1.6 | – |
 | parakeet_tdt | nvidia/parakeet-tdt-0.6b-v3 | 0.063 | 0.017 | 0.062 | 0.112 | 0.888 | 0.023 | 59.0 | 707 | 345.3 | 3.4 | 5.4 |
 | nemotron_transcribe | nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B \* | 0.066 | 0.022 | 0.066 | 0.116 | 0.884 | 0.030 | 4.8 | 8,644 | 240.2 | 3.1 | 62.6 |
 | canary | nvidia/canary-1b-v2 | 0.077 | 0.021 | 0.077 | 0.136 | 0.864 | 0.029 | 18.1 | 2,305 | 282.9 | 5.0 | 10.3 |
@@ -196,7 +198,7 @@ The tables below list every tested system, sorted by WER. RTFx is speed relative
 </details>
 
 <details>
-<summary><b>Phone calls: all 35 systems</b></summary>
+<summary><b>Phone calls: all 36 systems</b></summary>
 
 | Engine | Model | WER | CER | MER | WIL | WIP | SemDist | RTFx | Inference [s] | Peak CPU [%] | Peak RAM [GiB] | Peak VRAM [GiB] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -204,6 +206,7 @@ The tables below list every tested system, sorted by WER. RTFx is speed relative
 | cloud_google | chirp_3 | 0.225 | 0.140 | 0.218 | 0.304 | 0.696 | 0.068 | 5.1 | 6,137 | – | – | – |
 | **my_asr (REST API)** | **Parakeet + Whisper + gpt-oss-120b** | **0.259** | **0.160** | **0.256** | **0.360** | **0.640** | **0.089** | **4.0** | 7,794 | 30.5† | 0.9† | – |
 | cloud_elevenlabs | scribe_v2 | 0.266 | 0.156 | 0.254 | 0.391 | 0.609 | 0.097 | 4.2 | 7,376 | – | – | – |
+| telegram_tinyasr | Telegram TinyASR* | 0.281 | 0.201 | 0.279 | 0.353 | 0.647 | 0.088 | 37.1 | 839 | 63.0 | 1.2 | – |
 | cloud_openai | gpt-transcribe | 0.297 | 0.196 | 0.294 | 0.410 | 0.590 | 0.102 | 4.9 | 6,410 | – | – | – |
 | cloud_uwebasr | uwebasr_lindat_malach_cs | 0.317 | 0.196 | 0.310 | 0.442 | 0.558 | 0.112 | 1.4 | 22,923 | – | – | – |
 | faster_whisper | large-v3-ct2 | 0.322 | 0.226 | 0.318 | 0.414 | 0.586 | 0.110 | 26.9 | 1,155 | 790.5 | 1.9 | 4.5 |

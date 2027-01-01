@@ -94,6 +94,7 @@ The available adapters include:
 - `qwen3_asr` – Qwen3-ASR through Transformers,
 - `qwen3_asr_transformers` – Qwen3-ASR-CS through the native multimodal API of Transformers,
 - `starnet_asr_api` – this project's own ASR service through its REST API,
+- `telegram_tinyasr` – Telegram TinyASR through its persistent C wrapper,
 - `cloud_*` – Google, OpenAI, Mistral, ElevenLabs and UWebASR; ElevenLabs covers Scribe v2 and v3.
 
 The `nemotron_transcribe` runner requires `transformers>=5.22`. The shared environment installed by `run.sh` limits Transformers to versions below 5, so run Nemotron in a separate environment with the required version.
@@ -225,6 +226,20 @@ model:
 ```
 
 If the model `ggml-<model>.bin` is missing, the runner calls the `models/download-ggml-model.sh` script. The benchmark does not need any export steps, such as generating a CoreML model. Czech requires multilingual models such as `base`, `small`, `medium`, `large-v3` or `large-v3-turbo`, not the variants with the `.en` suffix. The GPU is selected with the `CUDA_VISIBLE_DEVICES` environment variable. Do not add `gpu_device` to the configuration.
+
+## Telegram TinyASR
+
+Telegram TinyASR is not a Transformers model. It uses its own Rust/C runtime
+and the multilingual `pl-cs-sk.tzf` model. The repository contains a helper
+under `prototypes/tinyasr/` that downloads the upstream project, installs the
+user-local Rust toolchain, compiles the persistent server and prepares the
+Czech model and VAD files.
+
+The benchmark runner loads the model once and sends complete 16 kHz recordings
+to the server. TinyASR performs its own VAD and internal splitting, so the
+benchmark segmentation is disabled. Run `prototypes/tinyasr/install.sh` first,
+then use `configs/cv17_telegram_tinyasr_pl_cs_sk.yaml` or
+`configs/local_telegram_tinyasr_pl_cs_sk.yaml`.
 
 ## API keys
 

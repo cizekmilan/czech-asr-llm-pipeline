@@ -1,0 +1,43 @@
+{
+  "run_name": "cv17_telegram_tinyasr_pl_cs_sk",
+  "dataset": {
+    "type": "common_voice",
+    "name": "cv17",
+    "dataset": "fixie-ai/common_voice_17_0",
+    "data_dir": "cs",
+    "split": "test",
+    "streaming": true,
+    "audio_column": "audio",
+    "text_column": "sentence"
+  },
+  "model": {
+    "runner": "telegram_tinyasr",
+    "name": "telegram-tinyasr",
+    "binary_path": "DP2026/tinyasr/.tinyasr-benchmark/tinyasr_server",
+    "model_path": "DP2026/tinyasr/.tinyasr-benchmark/pl-cs-sk.tzf",
+    "vad_path": "DP2026/tinyasr/.tinyasr-benchmark/silero_vad.onnx",
+    "language": "cs",
+    "beam_size": 4,
+    "threads": 4
+  },
+  "gpu_name": "N/A",
+  "sample_count": 9067,
+  "failed_count": 0,
+  "total_audio_duration_sec": 41714.47959183674,
+  "total_inference_elapsed_sec": 2842.117853484015,
+  "mean_segment_coverage": 1.0000000636273507,
+  "rtf": 0.068132645577585,
+  "rtfx": 14.677251874232088,
+  "wer": 0.05301509066569308,
+  "mer": 0.05279903037648663,
+  "wil": 0.09379821607371164,
+  "wip": 0.9062017839262884,
+  "cer": 0.015320320614576596,
+  "mean_semdist": 0.01884798682733895,
+  "mean_semantic_similarity": 0.9811520131726611,
+  "mean_rtfx": 14.47152542727824,
+  "peak_rss_mb": 1589.15625,
+  "peak_cpu_percent": 43.9,
+  "peak_vram_mb": null,
+  "total_benchmark_elapsed_sec": 4146
+}

@@ -19,6 +19,7 @@ cv17	qwen3_asr	Qwen/Qwen3-ASR-0.6B	cv17_qwen3_asr_0_6b	9067	0	0,149	0,438	0,426	
 cv17	qwen3_asr	Qwen/Qwen3-ASR-1.7B	cv17_qwen3_asr_1_7b	9067	0	0,068	0,217	0,214	0,358	0,642	0,916	0,084	1,00	0,146	6,8	7,4	41714	7091	6097	291,1	3,0	5,1
 cv17	qwen3_asr_transformers	inferRouter/qwen3-asr-cs-1.7b	cv17_qwen3_asr_cs_1_7b	9067	0	0,038	0,107	0,106	0,183	0,817	0,952	0,048	1,00	0,166	6,0	6,3	41714	7970	6942	231,1	2,9	4,7
 cv17	starnet_asr_api	starnet-asr-api (my_asr)	cv17_starnet_asr_api	9067	0	0,012	0,044	0,044	0,079	0,921	0,984	0,016	1,00	0,477	2,1	2,6	41714	29360	19903	49,5	1,5	N/A
+cv17	telegram_tinyasr	telegram-tinyasr	cv17_telegram_tinyasr_pl_cs_sk	9067	0	0,015	0,053	0,053	0,094	0,906	0,981	0,019	1,00	0,068	14,7	14,5	41714	4146	2842	43,9	1,6	N/A
 cv17	voxtral_local	mistralai/Voxtral-Mini-3B-2507	cv17_voxtral_mini	9067	0	0,055	0,150	0,149	0,259	0,741	0,952	0,048	1,00	0,139	7,2	7,3	41714	6816	5816	245,5	2,9	9,9
 cv17	voxtral_local	mistralai/Voxtral-Small-24B-2507	cv17_voxtral_small	9067	0	0,036	0,097	0,097	0,172	0,828	0,966	0,034	1,00	0,253	4,0	3,9	41714	11616	10557	243,1	2,9	46,7
 cv17	whisper_cpp	whisper.cpp-base	cv17_whisper_cpp_base	9067	0	0,196	0,643	0,606	0,825	0,175	0,734	0,266	1,00	0,183	5,5	5,4	41714	8975	7651	56,0	2,0	0,9
@@ -54,6 +55,7 @@ local	qwen3_asr	Qwen/Qwen3-ASR-0.6B	local_qwen3_asr_0_6b	183	0	0,875	1,076	0,885
 local	qwen3_asr	Qwen/Qwen3-ASR-1.7B	local_qwen3_asr_1_7b	183	0	0,645	0,877	0,757	0,904	0,096	0,747	0,253	1,00	0,304	3,3	5,3	31111	9495	9456	563,8	3,0	25,8
 local	qwen3_asr_transformers	inferRouter/qwen3-asr-cs-1.7b	local_qwen3_asr_cs_1_7b	183	0	0,738	0,871	0,683	0,818	0,182	0,785	0,215	1,00	0,266	3,8	10,8	31111	8303	8260	571,4	2,6	23,0
 local	starnet_asr_api	starnet-asr-api (my_asr)	local_starnet_asr_api	183	0	0,160	0,259	0,256	0,360	0,640	0,911	0,089	1,00	0,251	4,0	4,0	31111	8440	7794	30,5	0,9	N/A
+local	telegram_tinyasr	telegram-tinyasr	local_telegram_tinyasr_pl_cs_sk	183	0	0,201	0,281	0,279	0,353	0,647	0,912	0,088	1,00	0,027	37,1	37,1	31111	887	839	63,0	1,2	N/A
 local	voxtral_local	mistralai/Voxtral-Mini-3B-2507	local_voxtral_mini	183	0	2,190	2,479	0,911	0,978	0,022	0,786	0,214	1,00	0,526	1,9	3,4	31111	16410	16360	450,9	3,2	69,4
 local	voxtral_local	mistralai/Voxtral-Small-24B-2507	local_voxtral_small	183	0	1,817	2,107	0,897	0,974	0,026	0,813	0,187	1,00	0,698	1,4	3,1	31111	21766	21711	476,1	3,2	79,3
 local	whisper_cpp	whisper.cpp-base	local_whisper_cpp_base	183	0	0,604	0,831	0,809	0,937	0,063	0,683	0,317	1,00	0,016	63,9	65,0	31111	504	487	49,7	1,5	1,0

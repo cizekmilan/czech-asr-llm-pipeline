@@ -1,0 +1,23 @@
+# ASR Eval Summary
+
+- Run: `local_telegram_tinyasr_pl_cs_sk`
+- Model: `telegram-tinyasr`
+- GPU name: `N/A`
+- Samples: 183
+- Failed: 0
+- WER: 0.2806
+- MER: 0.2788
+- WIL: 0.3533
+- WIP: 0.6467
+- CER: 0.2009
+- Mean SemDist: 0.0878
+- Mean semantic similarity: 0.9122
+- Total RTF: 0.0270
+- Total RTFx: 37.0777
+- Mean RTFx: 37.1457
+- Mean segment coverage: 1.0000
+- Peak RSS MiB: 1234.2
+- Peak CPU %: 63.0
+- Peak VRAM MiB: N/A
+- Total inference seconds: 839.068
+- Total benchmark seconds: 887 (14m47s)
