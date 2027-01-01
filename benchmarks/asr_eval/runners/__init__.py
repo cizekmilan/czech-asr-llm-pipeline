@@ -25,6 +25,7 @@ RUNNER_MODULES = {
     "cloud_elevenlabs": "runners.cloud_elevenlabs",
     "cloud_uwebasr": "runners.cloud_uwebasr",
     "starnet_asr_api": "runners.starnet_asr_api",
+    "telegram_tinyasr": "runners.tinyasr",
 }
 
 

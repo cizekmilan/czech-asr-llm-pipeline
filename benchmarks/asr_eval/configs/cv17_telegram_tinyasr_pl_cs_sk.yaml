@@ -1,0 +1,43 @@
+run:
+  name: cv17_telegram_tinyasr_pl_cs_sk
+  output_root: output
+
+dataset:
+  type: common_voice
+  name: cv17
+  dataset: fixie-ai/common_voice_17_0
+  data_dir: cs
+  split: test
+  streaming: true
+  # max_samples: 20
+  audio_column: audio
+  text_column: sentence
+
+model:
+  # oficiální model: TelegramMessenger/TinyASR
+  runner: telegram_tinyasr
+  name: telegram-tinyasr
+  binary_path: DP2026/tinyasr/.tinyasr-benchmark/tinyasr_server
+  model_path: DP2026/tinyasr/.tinyasr-benchmark/pl-cs-sk.tzf
+  vad_path: DP2026/tinyasr/.tinyasr-benchmark/silero_vad.onnx
+  language: cs
+  beam_size: 4
+  threads: 4
+
+segmentation:
+  # TinyASR dostává celé 16kHz audio a interně ho zpracuje po částech
+  enabled: false
+  method: none
+  max_segment_seconds: 0
+
+monitoring:
+  enabled: true
+  interval_seconds: 0.5
+
+metrics:
+  normalize_text: true
+  advanced_metrics: true
+  semdist:
+    enabled: true
+    model_name: BAAI/bge-m3
+    device: auto
